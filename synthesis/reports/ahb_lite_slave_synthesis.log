@@ -1,0 +1,894 @@
+
+ /----------------------------------------------------------------------------\
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |  Copyright (C) 2012 - 2026  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |  Distributed under an ISC-like license, type "license" to see terms        |
+ \----------------------------------------------------------------------------/
+ Yosys 0.68+ (git sha1 a5af9d690, Release, GNU /usr/bin/c++ 11.4.0) [github.com/The-OpenROAD-Project/yosys at HEAD]
+
+-- Running command `
+read_verilog -sv rtl/ahb_lite/ahb_lite_slave.sv
+hierarchy -check -top ahb_lite_slave
+proc
+opt
+check
+stat
+write_verilog synthesis/yosys/ahb_lite_slave_netlist.v
+' --
+
+1. Executing Verilog-2005 frontend: rtl/ahb_lite/ahb_lite_slave.sv
+Parsing SystemVerilog input from `rtl/ahb_lite/ahb_lite_slave.sv' to AST representation.
+Generating RTLIL representation for module `\ahb_lite_slave'.
+Warning: Replacing memory \memory with list of registers. See rtl/ahb_lite/ahb_lite_slave.sv:47
+Successfully finished Verilog frontend.
+
+2. Executing HIERARCHY pass (managing design hierarchy).
+
+2.1. Analyzing design hierarchy..
+Top module:  \ahb_lite_slave
+
+2.2. Analyzing design hierarchy..
+Top module:  \ahb_lite_slave
+Removed 0 unused modules.
+
+3. Executing PROC pass (convert processes to netlists).
+
+3.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+3.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Removed 1 dead cases from process $proc$rtl/ahb_lite/ahb_lite_slave.sv:127$105 in module ahb_lite_slave.
+Marked 3 switch rules as full_case in process $proc$rtl/ahb_lite/ahb_lite_slave.sv:127$105 in module ahb_lite_slave.
+Removed 1 dead cases from process $proc$rtl/ahb_lite/ahb_lite_slave.sv:39$10 in module ahb_lite_slave.
+Marked 14 switch rules as full_case in process $proc$rtl/ahb_lite/ahb_lite_slave.sv:39$10 in module ahb_lite_slave.
+Removed a total of 2 dead cases.
+
+3.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 0 redundant assignments.
+Promoted 20 assignments to connections.
+
+3.4. Executing PROC_INIT pass (extract init attributes).
+
+3.5. Executing PROC_ARST pass (detect async resets in processes).
+Found async reset \HRESETn in `\ahb_lite_slave.$proc$rtl/ahb_lite/ahb_lite_slave.sv:39$10'.
+
+3.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~17 debug messages>
+
+3.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\ahb_lite_slave.$proc$rtl/ahb_lite/ahb_lite_slave.sv:127$105'.
+     1/9: $3$mem2reg_rd$\memory$rtl/ahb_lite/ahb_lite_slave.sv:143$9_DATA[31:0]$113
+     2/9: $2\HRDATA[31:0]
+     3/9: $2$mem2reg_rd$\memory$rtl/ahb_lite/ahb_lite_slave.sv:143$9_DATA[31:0]$112
+     4/9: $2$mem2reg_rd$\memory$rtl/ahb_lite/ahb_lite_slave.sv:143$9_ADDR[3:0]$111
+     5/9: $1\HREADY[0:0]
+     6/9: $1$mem2reg_rd$\memory$rtl/ahb_lite/ahb_lite_slave.sv:143$9_DATA[31:0]$109
+     7/9: $1$mem2reg_rd$\memory$rtl/ahb_lite/ahb_lite_slave.sv:143$9_ADDR[3:0]$108
+     8/9: $1\HRESP[0:0]
+     9/9: $1\HRDATA[31:0]
+Creating decoders for process `\ahb_lite_slave.$proc$rtl/ahb_lite/ahb_lite_slave.sv:39$10'.
+     1/137: $0\memory[15][31:0] [31:24]
+     2/137: $5$mem2reg_wr$\memory$rtl/ahb_lite/ahb_lite_slave.sv:99$6_DATA[31:0]$102
+     3/137: $5$mem2reg_wr$\memory$rtl/ahb_lite/ahb_lite_slave.sv:102$7_DATA[31:0]$104
+     4/137: $5$mem2reg_wr$\memory$rtl/ahb_lite/ahb_lite_slave.sv:102$7_ADDR[3:0]$103
+     5/137: $0\memory[15][31:0] [15:8]
+     6/137: $0\memory[14][31:0] [23:16]
+     7/137: $0\memory[13][31:0] [23:16]
+     8/137: $0\memory[12][31:0] [23:16]
+     9/137: $0\memory[11][31:0] [23:16]
+    10/137: $0\memory[10][31:0] [23:16]
+    11/137: $0\memory[9][31:0] [23:16]
+    12/137: $0\memory[8][31:0] [23:16]
+    13/137: $0\memory[7][31:0] [23:16]
+    14/137: $0\memory[6][31:0] [23:16]
+    15/137: $0\memory[5][31:0] [23:16]
+    16/137: $0\memory[4][31:0] [23:16]
+    17/137: $0\memory[3][31:0] [23:16]
+    18/137: $0\memory[2][31:0] [23:16]
+    19/137: $0\memory[1][31:0] [23:16]
+    20/137: $0\memory[0][31:0] [23:16]
+    21/137: $0\memory[15][31:0] [7:0]
+    22/137: $0\memory[14][31:0] [31:24]
+    23/137: $0\memory[13][31:0] [31:24]
+    24/137: $0\memory[12][31:0] [31:24]
+    25/137: $0\memory[11][31:0] [31:24]
+    26/137: $0\memory[10][31:0] [31:24]
+    27/137: $0\memory[9][31:0] [31:24]
+    28/137: $0\memory[8][31:0] [31:24]
+    29/137: $0\memory[7][31:0] [31:24]
+    30/137: $0\memory[6][31:0] [31:24]
+    31/137: $0\memory[5][31:0] [31:24]
+    32/137: $0\memory[4][31:0] [31:24]
+    33/137: $0\memory[3][31:0] [31:24]
+    34/137: $0\memory[2][31:0] [31:24]
+    35/137: $0\memory[1][31:0] [31:24]
+    36/137: $0\memory[0][31:0] [31:24]
+    37/137: $0\memory[15][31:0] [23:16]
+    38/137: $0\memory[14][31:0] [7:0]
+    39/137: $0\memory[13][31:0] [7:0]
+    40/137: $0\memory[12][31:0] [7:0]
+    41/137: $0\memory[11][31:0] [7:0]
+    42/137: $0\memory[10][31:0] [7:0]
+    43/137: $0\memory[9][31:0] [7:0]
+    44/137: $0\memory[8][31:0] [7:0]
+    45/137: $0\memory[7][31:0] [7:0]
+    46/137: $0\memory[6][31:0] [7:0]
+    47/137: $0\memory[5][31:0] [7:0]
+    48/137: $0\memory[4][31:0] [7:0]
+    49/137: $0\memory[3][31:0] [7:0]
+    50/137: $0\memory[2][31:0] [7:0]
+    51/137: $0\memory[1][31:0] [7:0]
+    52/137: $0\memory[0][31:0] [7:0]
+    53/137: $5$mem2reg_wr$\memory$rtl/ahb_lite/ahb_lite_slave.sv:99$6_ADDR[3:0]$101
+    54/137: $5$mem2reg_wr$\memory$rtl/ahb_lite/ahb_lite_slave.sv:83$2_DATA[31:0]$93
+    55/137: $5$mem2reg_wr$\memory$rtl/ahb_lite/ahb_lite_slave.sv:92$5_DATA[31:0]$99
+    56/137: $5$mem2reg_wr$\memory$rtl/ahb_lite/ahb_lite_slave.sv:92$5_ADDR[3:0]$98
+    57/137: $5$mem2reg_wr$\memory$rtl/ahb_lite/ahb_lite_slave.sv:89$4_DATA[31:0]$97
+    58/137: $5$mem2reg_wr$\memory$rtl/ahb_lite/ahb_lite_slave.sv:89$4_ADDR[3:0]$96
+    59/137: $5$mem2reg_wr$\memory$rtl/ahb_lite/ahb_lite_slave.sv:86$3_DATA[31:0]$95
+    60/137: $5$mem2reg_wr$\memory$rtl/ahb_lite/ahb_lite_slave.sv:86$3_ADDR[3:0]$94
+    61/137: $4$mem2reg_wr$\memory$rtl/ahb_lite/ahb_lite_slave.sv:92$5_DATA[31:0]$85
+    62/137: $4$mem2reg_wr$\memory$rtl/ahb_lite/ahb_lite_slave.sv:92$5_ADDR[3:0]$84
+    63/137: $4$mem2reg_wr$\memory$rtl/ahb_lite/ahb_lite_slave.sv:89$4_DATA[31:0]$83
+    64/137: $4$mem2reg_wr$\memory$rtl/ahb_lite/ahb_lite_slave.sv:89$4_ADDR[3:0]$82
+    65/137: $4$mem2reg_wr$\memory$rtl/ahb_lite/ahb_lite_slave.sv:86$3_DATA[31:0]$81
+    66/137: $4$mem2reg_wr$\memory$rtl/ahb_lite/ahb_lite_slave.sv:86$3_ADDR[3:0]$80
+    67/137: $4$mem2reg_wr$\memory$rtl/ahb_lite/ahb_lite_slave.sv:83$2_DATA[31:0]$79
+    68/137: $4$mem2reg_wr$\memory$rtl/ahb_lite/ahb_lite_slave.sv:83$2_ADDR[3:0]$78
+    69/137: $4$mem2reg_wr$\memory$rtl/ahb_lite/ahb_lite_slave.sv:107$8_DATA[31:0]$91
+    70/137: $4$mem2reg_wr$\memory$rtl/ahb_lite/ahb_lite_slave.sv:107$8_ADDR[3:0]$90
+    71/137: $4$mem2reg_wr$\memory$rtl/ahb_lite/ahb_lite_slave.sv:102$7_DATA[31:0]$89
+    72/137: $4$mem2reg_wr$\memory$rtl/ahb_lite/ahb_lite_slave.sv:102$7_ADDR[3:0]$88
+    73/137: $4$mem2reg_wr$\memory$rtl/ahb_lite/ahb_lite_slave.sv:99$6_DATA[31:0]$87
+    74/137: $4$mem2reg_wr$\memory$rtl/ahb_lite/ahb_lite_slave.sv:99$6_ADDR[3:0]$86
+    75/137: $3$mem2reg_wr$\memory$rtl/ahb_lite/ahb_lite_slave.sv:107$8_DATA[31:0]$77
+    76/137: $3$mem2reg_wr$\memory$rtl/ahb_lite/ahb_lite_slave.sv:107$8_ADDR[3:0]$76
+    77/137: $3$mem2reg_wr$\memory$rtl/ahb_lite/ahb_lite_slave.sv:102$7_DATA[31:0]$75
+    78/137: $3$mem2reg_wr$\memory$rtl/ahb_lite/ahb_lite_slave.sv:102$7_ADDR[3:0]$74
+    79/137: $3$mem2reg_wr$\memory$rtl/ahb_lite/ahb_lite_slave.sv:99$6_DATA[31:0]$73
+    80/137: $3$mem2reg_wr$\memory$rtl/ahb_lite/ahb_lite_slave.sv:99$6_ADDR[3:0]$72
+    81/137: $3$mem2reg_wr$\memory$rtl/ahb_lite/ahb_lite_slave.sv:92$5_DATA[31:0]$71
+    82/137: $3$mem2reg_wr$\memory$rtl/ahb_lite/ahb_lite_slave.sv:92$5_ADDR[3:0]$70
+    83/137: $3$mem2reg_wr$\memory$rtl/ahb_lite/ahb_lite_slave.sv:89$4_DATA[31:0]$69
+    84/137: $3$mem2reg_wr$\memory$rtl/ahb_lite/ahb_lite_slave.sv:89$4_ADDR[3:0]$68
+    85/137: $3$mem2reg_wr$\memory$rtl/ahb_lite/ahb_lite_slave.sv:86$3_DATA[31:0]$67
+    86/137: $3$mem2reg_wr$\memory$rtl/ahb_lite/ahb_lite_slave.sv:86$3_ADDR[3:0]$66
+    87/137: $3$mem2reg_wr$\memory$rtl/ahb_lite/ahb_lite_slave.sv:83$2_DATA[31:0]$65
+    88/137: $3$mem2reg_wr$\memory$rtl/ahb_lite/ahb_lite_slave.sv:83$2_ADDR[3:0]$64
+    89/137: $2$mem2reg_wr$\memory$rtl/ahb_lite/ahb_lite_slave.sv:107$8_DATA[31:0]$53
+    90/137: $2$mem2reg_wr$\memory$rtl/ahb_lite/ahb_lite_slave.sv:107$8_ADDR[3:0]$52
+    91/137: $2$mem2reg_wr$\memory$rtl/ahb_lite/ahb_lite_slave.sv:102$7_DATA[31:0]$51
+    92/137: $2$mem2reg_wr$\memory$rtl/ahb_lite/ahb_lite_slave.sv:102$7_ADDR[3:0]$50
+    93/137: $2$mem2reg_wr$\memory$rtl/ahb_lite/ahb_lite_slave.sv:99$6_DATA[31:0]$49
+    94/137: $2$mem2reg_wr$\memory$rtl/ahb_lite/ahb_lite_slave.sv:99$6_ADDR[3:0]$48
+    95/137: $2$mem2reg_wr$\memory$rtl/ahb_lite/ahb_lite_slave.sv:92$5_DATA[31:0]$47
+    96/137: $2$mem2reg_wr$\memory$rtl/ahb_lite/ahb_lite_slave.sv:92$5_ADDR[3:0]$46
+    97/137: $2$mem2reg_wr$\memory$rtl/ahb_lite/ahb_lite_slave.sv:89$4_DATA[31:0]$45
+    98/137: $2$mem2reg_wr$\memory$rtl/ahb_lite/ahb_lite_slave.sv:89$4_ADDR[3:0]$44
+    99/137: $2$mem2reg_wr$\memory$rtl/ahb_lite/ahb_lite_slave.sv:86$3_DATA[31:0]$43
+   100/137: $2$mem2reg_wr$\memory$rtl/ahb_lite/ahb_lite_slave.sv:86$3_ADDR[3:0]$42
+   101/137: $2$mem2reg_wr$\memory$rtl/ahb_lite/ahb_lite_slave.sv:83$2_DATA[31:0]$41
+   102/137: $2$mem2reg_wr$\memory$rtl/ahb_lite/ahb_lite_slave.sv:83$2_ADDR[3:0]$40
+   103/137: $1$mem2reg_wr$\memory$rtl/ahb_lite/ahb_lite_slave.sv:107$8_DATA[31:0]$39
+   104/137: $1$mem2reg_wr$\memory$rtl/ahb_lite/ahb_lite_slave.sv:107$8_ADDR[3:0]$38
+   105/137: $1$mem2reg_wr$\memory$rtl/ahb_lite/ahb_lite_slave.sv:102$7_DATA[31:0]$37
+   106/137: $1$mem2reg_wr$\memory$rtl/ahb_lite/ahb_lite_slave.sv:102$7_ADDR[3:0]$36
+   107/137: $1$mem2reg_wr$\memory$rtl/ahb_lite/ahb_lite_slave.sv:99$6_DATA[31:0]$35
+   108/137: $1$mem2reg_wr$\memory$rtl/ahb_lite/ahb_lite_slave.sv:99$6_ADDR[3:0]$34
+   109/137: $1$mem2reg_wr$\memory$rtl/ahb_lite/ahb_lite_slave.sv:92$5_DATA[31:0]$33
+   110/137: $1$mem2reg_wr$\memory$rtl/ahb_lite/ahb_lite_slave.sv:92$5_ADDR[3:0]$32
+   111/137: $1$mem2reg_wr$\memory$rtl/ahb_lite/ahb_lite_slave.sv:89$4_DATA[31:0]$31
+   112/137: $1$mem2reg_wr$\memory$rtl/ahb_lite/ahb_lite_slave.sv:89$4_ADDR[3:0]$30
+   113/137: $1$mem2reg_wr$\memory$rtl/ahb_lite/ahb_lite_slave.sv:86$3_DATA[31:0]$29
+   114/137: $1$mem2reg_wr$\memory$rtl/ahb_lite/ahb_lite_slave.sv:86$3_ADDR[3:0]$28
+   115/137: $1$mem2reg_wr$\memory$rtl/ahb_lite/ahb_lite_slave.sv:83$2_DATA[31:0]$27
+   116/137: $1$mem2reg_wr$\memory$rtl/ahb_lite/ahb_lite_slave.sv:83$2_ADDR[3:0]$26
+   117/137: $1\i[31:0]
+   118/137: $0\memory[12][31:0] [15:8]
+   119/137: $0\memory[11][31:0] [15:8]
+   120/137: $0\memory[10][31:0] [15:8]
+   121/137: $0\memory[9][31:0] [15:8]
+   122/137: $0\memory[8][31:0] [15:8]
+   123/137: $0\memory[7][31:0] [15:8]
+   124/137: $0\memory[6][31:0] [15:8]
+   125/137: $0\memory[5][31:0] [15:8]
+   126/137: $0\memory[4][31:0] [15:8]
+   127/137: $0\memory[3][31:0] [15:8]
+   128/137: $0\memory[2][31:0] [15:8]
+   129/137: $0\memory[1][31:0] [15:8]
+   130/137: $0\memory[0][31:0] [15:8]
+   131/137: $0\memory[14][31:0] [15:8]
+   132/137: $0\memory[13][31:0] [15:8]
+   133/137: $5$mem2reg_wr$\memory$rtl/ahb_lite/ahb_lite_slave.sv:83$2_ADDR[3:0]$92
+   134/137: $0\state[2:0]
+   135/137: $0\saved_size[2:0]
+   136/137: $0\saved_write[0:0]
+   137/137: $0\saved_addr[31:0]
+
+3.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `\ahb_lite_slave.\HRDATA' from process `\ahb_lite_slave.$proc$rtl/ahb_lite/ahb_lite_slave.sv:127$105'.
+No latch inferred for signal `\ahb_lite_slave.\HREADY' from process `\ahb_lite_slave.$proc$rtl/ahb_lite/ahb_lite_slave.sv:127$105'.
+No latch inferred for signal `\ahb_lite_slave.\HRESP' from process `\ahb_lite_slave.$proc$rtl/ahb_lite/ahb_lite_slave.sv:127$105'.
+
+3.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\ahb_lite_slave.\i' using process `\ahb_lite_slave.$proc$rtl/ahb_lite/ahb_lite_slave.sv:39$10'.
+  created $adff cell `$procdff$3865' with positive edge clock and positive level reset.
+Creating register for signal `\ahb_lite_slave.\saved_addr' using process `\ahb_lite_slave.$proc$rtl/ahb_lite/ahb_lite_slave.sv:39$10'.
+  created $adff cell `$procdff$3870' with positive edge clock and positive level reset.
+Creating register for signal `\ahb_lite_slave.\saved_write' using process `\ahb_lite_slave.$proc$rtl/ahb_lite/ahb_lite_slave.sv:39$10'.
+  created $adff cell `$procdff$3875' with positive edge clock and positive level reset.
+Creating register for signal `\ahb_lite_slave.\saved_size' using process `\ahb_lite_slave.$proc$rtl/ahb_lite/ahb_lite_slave.sv:39$10'.
+  created $adff cell `$procdff$3880' with positive edge clock and positive level reset.
+Creating register for signal `\ahb_lite_slave.\state' using process `\ahb_lite_slave.$proc$rtl/ahb_lite/ahb_lite_slave.sv:39$10'.
+  created $adff cell `$procdff$3885' with positive edge clock and positive level reset.
+Creating register for signal `\ahb_lite_slave.\memory[0]' using process `\ahb_lite_slave.$proc$rtl/ahb_lite/ahb_lite_slave.sv:39$10'.
+  created $adff cell `$procdff$3890' with positive edge clock and positive level reset.
+Creating register for signal `\ahb_lite_slave.\memory[1]' using process `\ahb_lite_slave.$proc$rtl/ahb_lite/ahb_lite_slave.sv:39$10'.
+  created $adff cell `$procdff$3895' with positive edge clock and positive level reset.
+Creating register for signal `\ahb_lite_slave.\memory[2]' using process `\ahb_lite_slave.$proc$rtl/ahb_lite/ahb_lite_slave.sv:39$10'.
+  created $adff cell `$procdff$3900' with positive edge clock and positive level reset.
+Creating register for signal `\ahb_lite_slave.\memory[3]' using process `\ahb_lite_slave.$proc$rtl/ahb_lite/ahb_lite_slave.sv:39$10'.
+  created $adff cell `$procdff$3905' with positive edge clock and positive level reset.
+Creating register for signal `\ahb_lite_slave.\memory[4]' using process `\ahb_lite_slave.$proc$rtl/ahb_lite/ahb_lite_slave.sv:39$10'.
+  created $adff cell `$procdff$3910' with positive edge clock and positive level reset.
+Creating register for signal `\ahb_lite_slave.\memory[5]' using process `\ahb_lite_slave.$proc$rtl/ahb_lite/ahb_lite_slave.sv:39$10'.
+  created $adff cell `$procdff$3915' with positive edge clock and positive level reset.
+Creating register for signal `\ahb_lite_slave.\memory[6]' using process `\ahb_lite_slave.$proc$rtl/ahb_lite/ahb_lite_slave.sv:39$10'.
+  created $adff cell `$procdff$3920' with positive edge clock and positive level reset.
+Creating register for signal `\ahb_lite_slave.\memory[7]' using process `\ahb_lite_slave.$proc$rtl/ahb_lite/ahb_lite_slave.sv:39$10'.
+  created $adff cell `$procdff$3925' with positive edge clock and positive level reset.
+Creating register for signal `\ahb_lite_slave.\memory[8]' using process `\ahb_lite_slave.$proc$rtl/ahb_lite/ahb_lite_slave.sv:39$10'.
+  created $adff cell `$procdff$3930' with positive edge clock and positive level reset.
+Creating register for signal `\ahb_lite_slave.\memory[9]' using process `\ahb_lite_slave.$proc$rtl/ahb_lite/ahb_lite_slave.sv:39$10'.
+  created $adff cell `$procdff$3935' with positive edge clock and positive level reset.
+Creating register for signal `\ahb_lite_slave.\memory[10]' using process `\ahb_lite_slave.$proc$rtl/ahb_lite/ahb_lite_slave.sv:39$10'.
+  created $adff cell `$procdff$3940' with positive edge clock and positive level reset.
+Creating register for signal `\ahb_lite_slave.\memory[11]' using process `\ahb_lite_slave.$proc$rtl/ahb_lite/ahb_lite_slave.sv:39$10'.
+  created $adff cell `$procdff$3945' with positive edge clock and positive level reset.
+Creating register for signal `\ahb_lite_slave.\memory[12]' using process `\ahb_lite_slave.$proc$rtl/ahb_lite/ahb_lite_slave.sv:39$10'.
+  created $adff cell `$procdff$3950' with positive edge clock and positive level reset.
+Creating register for signal `\ahb_lite_slave.\memory[13]' using process `\ahb_lite_slave.$proc$rtl/ahb_lite/ahb_lite_slave.sv:39$10'.
+  created $adff cell `$procdff$3955' with positive edge clock and positive level reset.
+Creating register for signal `\ahb_lite_slave.\memory[14]' using process `\ahb_lite_slave.$proc$rtl/ahb_lite/ahb_lite_slave.sv:39$10'.
+  created $adff cell `$procdff$3960' with positive edge clock and positive level reset.
+Creating register for signal `\ahb_lite_slave.\memory[15]' using process `\ahb_lite_slave.$proc$rtl/ahb_lite/ahb_lite_slave.sv:39$10'.
+  created $adff cell `$procdff$3965' with positive edge clock and positive level reset.
+Creating register for signal `\ahb_lite_slave.$mem2reg_wr$\memory$rtl/ahb_lite/ahb_lite_slave.sv:83$2_ADDR' using process `\ahb_lite_slave.$proc$rtl/ahb_lite/ahb_lite_slave.sv:39$10'.
+  created $adff cell `$procdff$3970' with positive edge clock and positive level reset.
+Creating register for signal `\ahb_lite_slave.$mem2reg_wr$\memory$rtl/ahb_lite/ahb_lite_slave.sv:83$2_DATA' using process `\ahb_lite_slave.$proc$rtl/ahb_lite/ahb_lite_slave.sv:39$10'.
+  created $adff cell `$procdff$3975' with positive edge clock and positive level reset.
+Creating register for signal `\ahb_lite_slave.$mem2reg_wr$\memory$rtl/ahb_lite/ahb_lite_slave.sv:86$3_ADDR' using process `\ahb_lite_slave.$proc$rtl/ahb_lite/ahb_lite_slave.sv:39$10'.
+  created $adff cell `$procdff$3980' with positive edge clock and positive level reset.
+Creating register for signal `\ahb_lite_slave.$mem2reg_wr$\memory$rtl/ahb_lite/ahb_lite_slave.sv:86$3_DATA' using process `\ahb_lite_slave.$proc$rtl/ahb_lite/ahb_lite_slave.sv:39$10'.
+  created $adff cell `$procdff$3985' with positive edge clock and positive level reset.
+Creating register for signal `\ahb_lite_slave.$mem2reg_wr$\memory$rtl/ahb_lite/ahb_lite_slave.sv:89$4_ADDR' using process `\ahb_lite_slave.$proc$rtl/ahb_lite/ahb_lite_slave.sv:39$10'.
+  created $adff cell `$procdff$3990' with positive edge clock and positive level reset.
+Creating register for signal `\ahb_lite_slave.$mem2reg_wr$\memory$rtl/ahb_lite/ahb_lite_slave.sv:89$4_DATA' using process `\ahb_lite_slave.$proc$rtl/ahb_lite/ahb_lite_slave.sv:39$10'.
+  created $adff cell `$procdff$3995' with positive edge clock and positive level reset.
+Creating register for signal `\ahb_lite_slave.$mem2reg_wr$\memory$rtl/ahb_lite/ahb_lite_slave.sv:92$5_ADDR' using process `\ahb_lite_slave.$proc$rtl/ahb_lite/ahb_lite_slave.sv:39$10'.
+  created $adff cell `$procdff$4000' with positive edge clock and positive level reset.
+Creating register for signal `\ahb_lite_slave.$mem2reg_wr$\memory$rtl/ahb_lite/ahb_lite_slave.sv:92$5_DATA' using process `\ahb_lite_slave.$proc$rtl/ahb_lite/ahb_lite_slave.sv:39$10'.
+  created $adff cell `$procdff$4005' with positive edge clock and positive level reset.
+Creating register for signal `\ahb_lite_slave.$mem2reg_wr$\memory$rtl/ahb_lite/ahb_lite_slave.sv:99$6_ADDR' using process `\ahb_lite_slave.$proc$rtl/ahb_lite/ahb_lite_slave.sv:39$10'.
+  created $adff cell `$procdff$4010' with positive edge clock and positive level reset.
+Creating register for signal `\ahb_lite_slave.$mem2reg_wr$\memory$rtl/ahb_lite/ahb_lite_slave.sv:99$6_DATA' using process `\ahb_lite_slave.$proc$rtl/ahb_lite/ahb_lite_slave.sv:39$10'.
+  created $adff cell `$procdff$4015' with positive edge clock and positive level reset.
+Creating register for signal `\ahb_lite_slave.$mem2reg_wr$\memory$rtl/ahb_lite/ahb_lite_slave.sv:102$7_ADDR' using process `\ahb_lite_slave.$proc$rtl/ahb_lite/ahb_lite_slave.sv:39$10'.
+  created $adff cell `$procdff$4020' with positive edge clock and positive level reset.
+Creating register for signal `\ahb_lite_slave.$mem2reg_wr$\memory$rtl/ahb_lite/ahb_lite_slave.sv:102$7_DATA' using process `\ahb_lite_slave.$proc$rtl/ahb_lite/ahb_lite_slave.sv:39$10'.
+  created $adff cell `$procdff$4025' with positive edge clock and positive level reset.
+Creating register for signal `\ahb_lite_slave.$mem2reg_wr$\memory$rtl/ahb_lite/ahb_lite_slave.sv:107$8_ADDR' using process `\ahb_lite_slave.$proc$rtl/ahb_lite/ahb_lite_slave.sv:39$10'.
+  created $adff cell `$procdff$4030' with positive edge clock and positive level reset.
+Creating register for signal `\ahb_lite_slave.$mem2reg_wr$\memory$rtl/ahb_lite/ahb_lite_slave.sv:107$8_DATA' using process `\ahb_lite_slave.$proc$rtl/ahb_lite/ahb_lite_slave.sv:39$10'.
+  created $adff cell `$procdff$4035' with positive edge clock and positive level reset.
+
+3.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+3.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 3 empty switches in `\ahb_lite_slave.$proc$rtl/ahb_lite/ahb_lite_slave.sv:127$105'.
+Removing empty process `ahb_lite_slave.$proc$rtl/ahb_lite/ahb_lite_slave.sv:127$105'.
+Found and cleaned up 14 empty switches in `\ahb_lite_slave.$proc$rtl/ahb_lite/ahb_lite_slave.sv:39$10'.
+Removing empty process `ahb_lite_slave.$proc$rtl/ahb_lite/ahb_lite_slave.sv:39$10'.
+Cleaned up 17 empty switches.
+
+3.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module ahb_lite_slave.
+<suppressed ~266 debug messages>
+
+4. Executing OPT pass (performing simple optimizations).
+
+4.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module ahb_lite_slave.
+
+4.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\ahb_lite_slave'.
+Computing hashes of 1410 cells of `\ahb_lite_slave'.
+Finding duplicate cells in `\ahb_lite_slave'.
+Computing hashes of 734 cells of `\ahb_lite_slave'.
+Finding duplicate cells in `\ahb_lite_slave'.
+<suppressed ~2028 debug messages>
+Removed a total of 676 cells.
+
+4.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \ahb_lite_slave..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+    dead port 1/2 on $mux $procmux$3049.
+    dead port 2/2 on $mux $procmux$3049.
+    dead port 1/2 on $mux $procmux$3044.
+    dead port 2/2 on $mux $procmux$3044.
+    dead port 1/2 on $mux $procmux$3039.
+    dead port 2/2 on $mux $procmux$3039.
+    dead port 1/2 on $mux $procmux$3034.
+    dead port 2/2 on $mux $procmux$3034.
+    dead port 1/2 on $mux $procmux$3029.
+    dead port 2/2 on $mux $procmux$3029.
+    dead port 1/2 on $mux $procmux$3024.
+    dead port 2/2 on $mux $procmux$3024.
+    dead port 1/2 on $mux $procmux$3019.
+    dead port 2/2 on $mux $procmux$3019.
+    dead port 1/2 on $mux $procmux$3014.
+    dead port 2/2 on $mux $procmux$3014.
+    dead port 1/2 on $mux $procmux$3009.
+    dead port 2/2 on $mux $procmux$3009.
+    dead port 1/2 on $mux $procmux$3004.
+    dead port 2/2 on $mux $procmux$3004.
+    dead port 1/2 on $mux $procmux$2999.
+    dead port 2/2 on $mux $procmux$2999.
+    dead port 1/2 on $mux $procmux$2994.
+    dead port 2/2 on $mux $procmux$2994.
+    dead port 1/2 on $mux $procmux$2989.
+    dead port 2/2 on $mux $procmux$2989.
+    dead port 1/2 on $mux $procmux$2984.
+    dead port 2/2 on $mux $procmux$2984.
+    dead port 1/2 on $mux $procmux$2979.
+    dead port 2/2 on $mux $procmux$2979.
+    dead port 1/2 on $mux $procmux$2977.
+    dead port 2/2 on $mux $procmux$2977.
+    dead port 1/2 on $mux $procmux$2971.
+    dead port 2/2 on $mux $procmux$2971.
+    dead port 1/2 on $mux $procmux$2969.
+    dead port 2/2 on $mux $procmux$2969.
+    dead port 1/2 on $mux $procmux$2963.
+    dead port 2/2 on $mux $procmux$2963.
+    dead port 1/2 on $mux $procmux$2961.
+    dead port 2/2 on $mux $procmux$2961.
+    dead port 1/2 on $mux $procmux$2955.
+    dead port 2/2 on $mux $procmux$2955.
+    dead port 1/2 on $mux $procmux$2953.
+    dead port 2/2 on $mux $procmux$2953.
+    dead port 1/2 on $mux $procmux$2947.
+    dead port 2/2 on $mux $procmux$2947.
+    dead port 1/2 on $mux $procmux$2945.
+    dead port 2/2 on $mux $procmux$2945.
+    dead port 1/2 on $mux $procmux$2939.
+    dead port 2/2 on $mux $procmux$2939.
+    dead port 1/2 on $mux $procmux$2937.
+    dead port 2/2 on $mux $procmux$2937.
+    dead port 1/2 on $mux $procmux$2931.
+    dead port 2/2 on $mux $procmux$2931.
+    dead port 1/2 on $mux $procmux$2929.
+    dead port 2/2 on $mux $procmux$2929.
+    dead port 1/2 on $mux $procmux$2923.
+    dead port 2/2 on $mux $procmux$2923.
+    dead port 1/2 on $mux $procmux$2921.
+    dead port 2/2 on $mux $procmux$2921.
+    dead port 1/2 on $mux $procmux$2915.
+    dead port 2/2 on $mux $procmux$2915.
+    dead port 1/2 on $mux $procmux$2913.
+    dead port 2/2 on $mux $procmux$2913.
+    dead port 1/2 on $mux $procmux$2907.
+    dead port 2/2 on $mux $procmux$2907.
+    dead port 1/2 on $mux $procmux$2905.
+    dead port 2/2 on $mux $procmux$2905.
+    dead port 1/2 on $mux $procmux$2899.
+    dead port 2/2 on $mux $procmux$2899.
+    dead port 1/2 on $mux $procmux$2897.
+    dead port 2/2 on $mux $procmux$2897.
+    dead port 1/2 on $mux $procmux$2891.
+    dead port 2/2 on $mux $procmux$2891.
+    dead port 1/2 on $mux $procmux$2889.
+    dead port 2/2 on $mux $procmux$2889.
+    dead port 1/2 on $mux $procmux$2883.
+    dead port 2/2 on $mux $procmux$2883.
+    dead port 1/2 on $mux $procmux$2881.
+    dead port 2/2 on $mux $procmux$2881.
+    dead port 1/2 on $mux $procmux$2875.
+    dead port 2/2 on $mux $procmux$2875.
+    dead port 1/2 on $mux $procmux$2873.
+    dead port 2/2 on $mux $procmux$2873.
+    dead port 1/2 on $mux $procmux$2867.
+    dead port 2/2 on $mux $procmux$2867.
+    dead port 1/2 on $mux $procmux$2865.
+    dead port 2/2 on $mux $procmux$2865.
+    dead port 1/2 on $mux $procmux$2863.
+    dead port 2/2 on $mux $procmux$2863.
+    dead port 1/2 on $mux $procmux$2855.
+    dead port 2/2 on $mux $procmux$2855.
+    dead port 1/2 on $mux $procmux$2853.
+    dead port 2/2 on $mux $procmux$2853.
+    dead port 1/2 on $mux $procmux$2851.
+    dead port 2/2 on $mux $procmux$2851.
+    dead port 1/2 on $mux $procmux$2843.
+    dead port 2/2 on $mux $procmux$2843.
+    dead port 1/2 on $mux $procmux$2841.
+    dead port 2/2 on $mux $procmux$2841.
+    dead port 1/2 on $mux $procmux$2839.
+    dead port 2/2 on $mux $procmux$2839.
+    dead port 1/2 on $mux $procmux$2831.
+    dead port 2/2 on $mux $procmux$2831.
+    dead port 1/2 on $mux $procmux$2829.
+    dead port 2/2 on $mux $procmux$2829.
+    dead port 1/2 on $mux $procmux$2827.
+    dead port 2/2 on $mux $procmux$2827.
+    dead port 1/2 on $mux $procmux$3817.
+    dead port 2/2 on $mux $procmux$3817.
+    dead port 1/2 on $mux $procmux$2819.
+    dead port 2/2 on $mux $procmux$2819.
+    dead port 1/2 on $mux $procmux$2817.
+    dead port 2/2 on $mux $procmux$2817.
+    dead port 1/2 on $mux $procmux$2815.
+    dead port 2/2 on $mux $procmux$2815.
+    dead port 1/2 on $mux $procmux$2808.
+    dead port 2/2 on $mux $procmux$2808.
+    dead port 1/2 on $mux $procmux$2806.
+    dead port 2/2 on $mux $procmux$2806.
+    dead port 1/2 on $mux $procmux$2804.
+    dead port 2/2 on $mux $procmux$2804.
+    dead port 1/2 on $mux $procmux$3815.
+    dead port 2/2 on $mux $procmux$3815.
+    dead port 1/2 on $mux $procmux$2797.
+    dead port 2/2 on $mux $procmux$2797.
+    dead port 1/2 on $mux $procmux$2795.
+    dead port 2/2 on $mux $procmux$2795.
+    dead port 1/2 on $mux $procmux$2793.
+    dead port 2/2 on $mux $procmux$2793.
+    dead port 1/2 on $mux $procmux$3813.
+    dead port 2/2 on $mux $procmux$3813.
+    dead port 1/2 on $mux $procmux$2784.
+    dead port 2/2 on $mux $procmux$2784.
+    dead port 1/2 on $mux $procmux$2782.
+    dead port 2/2 on $mux $procmux$2782.
+    dead port 1/2 on $mux $procmux$2780.
+    dead port 2/2 on $mux $procmux$2780.
+    dead port 1/2 on $mux $procmux$2771.
+    dead port 2/2 on $mux $procmux$2771.
+    dead port 1/2 on $mux $procmux$2769.
+    dead port 2/2 on $mux $procmux$2769.
+    dead port 1/2 on $mux $procmux$2767.
+    dead port 2/2 on $mux $procmux$2767.
+    dead port 1/2 on $mux $procmux$2758.
+    dead port 2/2 on $mux $procmux$2758.
+    dead port 1/2 on $mux $procmux$2756.
+    dead port 2/2 on $mux $procmux$2756.
+    dead port 1/2 on $mux $procmux$2754.
+    dead port 2/2 on $mux $procmux$2754.
+    dead port 1/2 on $mux $procmux$2745.
+    dead port 2/2 on $mux $procmux$2745.
+    dead port 1/2 on $mux $procmux$2743.
+    dead port 2/2 on $mux $procmux$2743.
+    dead port 1/2 on $mux $procmux$2741.
+    dead port 2/2 on $mux $procmux$2741.
+    dead port 1/2 on $mux $procmux$2732.
+    dead port 2/2 on $mux $procmux$2732.
+    dead port 1/2 on $mux $procmux$2730.
+    dead port 2/2 on $mux $procmux$2730.
+    dead port 1/2 on $mux $procmux$2728.
+    dead port 2/2 on $mux $procmux$2728.
+    dead port 1/2 on $mux $procmux$2719.
+    dead port 2/2 on $mux $procmux$2719.
+    dead port 1/2 on $mux $procmux$2717.
+    dead port 2/2 on $mux $procmux$2717.
+    dead port 1/2 on $mux $procmux$2715.
+    dead port 2/2 on $mux $procmux$2715.
+    dead port 1/5 on $pmux $procmux$3808.
+    dead port 2/5 on $pmux $procmux$3808.
+    dead port 3/5 on $pmux $procmux$3808.
+    dead port 4/5 on $pmux $procmux$3808.
+    dead port 5/5 on $pmux $procmux$3808.
+    dead port 1/2 on $mux $procmux$2706.
+    dead port 2/2 on $mux $procmux$2706.
+    dead port 1/2 on $mux $procmux$2704.
+    dead port 2/2 on $mux $procmux$2704.
+    dead port 1/2 on $mux $procmux$2702.
+    dead port 2/2 on $mux $procmux$2702.
+    dead port 1/2 on $mux $procmux$2693.
+    dead port 2/2 on $mux $procmux$2693.
+    dead port 1/2 on $mux $procmux$2691.
+    dead port 2/2 on $mux $procmux$2691.
+    dead port 1/2 on $mux $procmux$2689.
+    dead port 2/2 on $mux $procmux$2689.
+    dead port 1/5 on $pmux $procmux$2684.
+    dead port 2/5 on $pmux $procmux$2684.
+    dead port 3/5 on $pmux $procmux$2684.
+    dead port 4/5 on $pmux $procmux$2684.
+    dead port 5/5 on $pmux $procmux$2684.
+    dead port 1/2 on $mux $procmux$2675.
+    dead port 2/2 on $mux $procmux$2675.
+    dead port 1/2 on $mux $procmux$2673.
+    dead port 2/2 on $mux $procmux$2673.
+    dead port 1/2 on $mux $procmux$2671.
+    dead port 2/2 on $mux $procmux$2671.
+    dead port 1/5 on $pmux $procmux$2666.
+    dead port 2/5 on $pmux $procmux$2666.
+    dead port 3/5 on $pmux $procmux$2666.
+    dead port 4/5 on $pmux $procmux$2666.
+    dead port 5/5 on $pmux $procmux$2666.
+    dead port 1/2 on $mux $procmux$2657.
+    dead port 2/2 on $mux $procmux$2657.
+    dead port 1/2 on $mux $procmux$2655.
+    dead port 2/2 on $mux $procmux$2655.
+    dead port 1/2 on $mux $procmux$2653.
+    dead port 2/2 on $mux $procmux$2653.
+    dead port 1/5 on $pmux $procmux$2648.
+    dead port 2/5 on $pmux $procmux$2648.
+    dead port 3/5 on $pmux $procmux$2648.
+    dead port 4/5 on $pmux $procmux$2648.
+    dead port 5/5 on $pmux $procmux$2648.
+    dead port 1/2 on $mux $procmux$2639.
+    dead port 2/2 on $mux $procmux$2639.
+    dead port 1/2 on $mux $procmux$2637.
+    dead port 2/2 on $mux $procmux$2637.
+    dead port 1/2 on $mux $procmux$2635.
+    dead port 2/2 on $mux $procmux$2635.
+    dead port 1/5 on $pmux $procmux$2630.
+    dead port 2/5 on $pmux $procmux$2630.
+    dead port 3/5 on $pmux $procmux$2630.
+    dead port 4/5 on $pmux $procmux$2630.
+    dead port 5/5 on $pmux $procmux$2630.
+    dead port 1/2 on $mux $procmux$2621.
+    dead port 2/2 on $mux $procmux$2621.
+    dead port 1/2 on $mux $procmux$2619.
+    dead port 2/2 on $mux $procmux$2619.
+    dead port 1/2 on $mux $procmux$2617.
+    dead port 2/2 on $mux $procmux$2617.
+    dead port 1/5 on $pmux $procmux$2612.
+    dead port 2/5 on $pmux $procmux$2612.
+    dead port 3/5 on $pmux $procmux$2612.
+    dead port 4/5 on $pmux $procmux$2612.
+    dead port 5/5 on $pmux $procmux$2612.
+    dead port 1/2 on $mux $procmux$2603.
+    dead port 2/2 on $mux $procmux$2603.
+    dead port 1/2 on $mux $procmux$2601.
+    dead port 2/2 on $mux $procmux$2601.
+    dead port 1/2 on $mux $procmux$2599.
+    dead port 2/2 on $mux $procmux$2599.
+    dead port 1/5 on $pmux $procmux$2594.
+    dead port 2/5 on $pmux $procmux$2594.
+    dead port 3/5 on $pmux $procmux$2594.
+    dead port 4/5 on $pmux $procmux$2594.
+    dead port 5/5 on $pmux $procmux$2594.
+    dead port 1/2 on $mux $procmux$2585.
+    dead port 2/2 on $mux $procmux$2585.
+    dead port 1/2 on $mux $procmux$2583.
+    dead port 2/2 on $mux $procmux$2583.
+    dead port 1/2 on $mux $procmux$2581.
+    dead port 2/2 on $mux $procmux$2581.
+    dead port 1/5 on $pmux $procmux$2576.
+    dead port 2/5 on $pmux $procmux$2576.
+    dead port 3/5 on $pmux $procmux$2576.
+    dead port 4/5 on $pmux $procmux$2576.
+    dead port 5/5 on $pmux $procmux$2576.
+    dead port 1/2 on $mux $procmux$2567.
+    dead port 2/2 on $mux $procmux$2567.
+    dead port 1/2 on $mux $procmux$2565.
+    dead port 2/2 on $mux $procmux$2565.
+    dead port 1/2 on $mux $procmux$2563.
+    dead port 2/2 on $mux $procmux$2563.
+    dead port 1/2 on $mux $procmux$2561.
+    dead port 2/2 on $mux $procmux$2561.
+    dead port 1/2 on $mux $procmux$254.
+    dead port 2/2 on $mux $procmux$254.
+    dead port 1/2 on $mux $procmux$252.
+    dead port 2/2 on $mux $procmux$252.
+    dead port 1/2 on $mux $procmux$250.
+    dead port 2/2 on $mux $procmux$250.
+    dead port 1/2 on $mux $procmux$248.
+    dead port 2/2 on $mux $procmux$248.
+    dead port 1/2 on $mux $procmux$239.
+    dead port 2/2 on $mux $procmux$239.
+    dead port 1/2 on $mux $procmux$237.
+    dead port 2/2 on $mux $procmux$237.
+    dead port 1/2 on $mux $procmux$235.
+    dead port 2/2 on $mux $procmux$235.
+    dead port 1/2 on $mux $procmux$233.
+    dead port 2/2 on $mux $procmux$233.
+    dead port 1/2 on $mux $procmux$224.
+    dead port 2/2 on $mux $procmux$224.
+    dead port 1/2 on $mux $procmux$222.
+    dead port 2/2 on $mux $procmux$222.
+    dead port 1/2 on $mux $procmux$220.
+    dead port 2/2 on $mux $procmux$220.
+    dead port 1/2 on $mux $procmux$218.
+    dead port 2/2 on $mux $procmux$218.
+    dead port 1/2 on $mux $procmux$176.
+    dead port 2/2 on $mux $procmux$176.
+    dead port 1/2 on $mux $procmux$171.
+    dead port 2/2 on $mux $procmux$171.
+    dead port 1/2 on $mux $procmux$161.
+    dead port 2/2 on $mux $procmux$161.
+    dead port 1/2 on $mux $procmux$159.
+    dead port 2/2 on $mux $procmux$159.
+    dead port 1/2 on $mux $procmux$153.
+    dead port 2/2 on $mux $procmux$153.
+    dead port 1/2 on $mux $procmux$151.
+    dead port 2/2 on $mux $procmux$151.
+    dead port 2/2 on $mux $procmux$145.
+    dead port 2/2 on $mux $procmux$137.
+    dead port 1/2 on $mux $procmux$135.
+Removed 303 multiplexer ports.
+<suppressed ~604 debug messages>
+
+4.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \ahb_lite_slave.
+    New ctrl vector for $pmux cell $procmux$179: $auto$opt_reduce.cc:137:opt_pmux$4037
+    New ctrl vector for $pmux cell $procmux$165: $auto$opt_reduce.cc:137:opt_pmux$4039
+    New input vector for $reduce_or cell $auto$opt_reduce.cc:131:opt_pmux$4038: { $procmux$3824_CMP $procmux$3823_CMP $procmux$3822_CMP }
+  Optimizing cells in module \ahb_lite_slave.
+Performed a total of 3 changes.
+
+4.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\ahb_lite_slave'.
+Computing hashes of 595 cells of `\ahb_lite_slave'.
+Finding duplicate cells in `\ahb_lite_slave'.
+Computing hashes of 531 cells of `\ahb_lite_slave'.
+Finding duplicate cells in `\ahb_lite_slave'.
+<suppressed ~192 debug messages>
+Removed a total of 64 cells.
+
+4.6. Executing OPT_DFF pass (perform DFF optimizations).
+Adding EN signal on $procdff$3905 ($adff) from module ahb_lite_slave (D = $procmux$1525_Y, Q = \memory[3] [31:24]).
+Adding EN signal on $procdff$3905 ($adff) from module ahb_lite_slave (D = $procmux$774_Y, Q = \memory[3] [23:16]).
+Adding EN signal on $procdff$3905 ($adff) from module ahb_lite_slave (D = $procmux$3493_Y, Q = \memory[3] [15:8]).
+Adding EN signal on $procdff$3905 ($adff) from module ahb_lite_slave (D = $procmux$2303_Y, Q = \memory[3] [7:0]).
+Adding EN signal on $procdff$3960 ($adff) from module ahb_lite_slave (D = $procmux$1052_Y, Q = \memory[14] [31:24]).
+Adding EN signal on $procdff$3960 ($adff) from module ahb_lite_slave (D = $procmux$290_Y, Q = \memory[14] [23:16]).
+Adding EN signal on $procdff$3960 ($adff) from module ahb_lite_slave (D = $procmux$3748_Y, Q = \memory[14] [15:8]).
+Adding EN signal on $procdff$3960 ($adff) from module ahb_lite_slave (D = $procmux$1797_Y, Q = \memory[14] [7:0]).
+Adding EN signal on $procdff$3925 ($adff) from module ahb_lite_slave (D = $procmux$1311_Y, Q = \memory[7] [31:24]).
+Adding EN signal on $procdff$3925 ($adff) from module ahb_lite_slave (D = $procmux$556_Y, Q = \memory[7] [23:16]).
+Adding EN signal on $procdff$3925 ($adff) from module ahb_lite_slave (D = $procmux$3271_Y, Q = \memory[7] [15:8]).
+Adding EN signal on $procdff$3925 ($adff) from module ahb_lite_slave (D = $procmux$2077_Y, Q = \memory[7] [7:0]).
+Adding EN signal on $procdff$3870 ($adff) from module ahb_lite_slave (D = \HADDR, Q = \saved_addr).
+Adding EN signal on $procdff$3950 ($adff) from module ahb_lite_slave (D = $procmux$1111_Y, Q = \memory[12] [31:24]).
+Adding EN signal on $procdff$3950 ($adff) from module ahb_lite_slave (D = $procmux$351_Y, Q = \memory[12] [23:16]).
+Adding EN signal on $procdff$3950 ($adff) from module ahb_lite_slave (D = $procmux$3061_Y, Q = \memory[12] [15:8]).
+Adding EN signal on $procdff$3950 ($adff) from module ahb_lite_slave (D = $procmux$1862_Y, Q = \memory[12] [7:0]).
+Adding EN signal on $procdff$3910 ($adff) from module ahb_lite_slave (D = $procmux$1467_Y, Q = \memory[4] [31:24]).
+Adding EN signal on $procdff$3910 ($adff) from module ahb_lite_slave (D = $procmux$715_Y, Q = \memory[4] [23:16]).
+Adding EN signal on $procdff$3910 ($adff) from module ahb_lite_slave (D = $procmux$3433_Y, Q = \memory[4] [15:8]).
+Adding EN signal on $procdff$3910 ($adff) from module ahb_lite_slave (D = $procmux$2242_Y, Q = \memory[4] [7:0]).
+Adding EN signal on $procdff$3875 ($adff) from module ahb_lite_slave (D = \HWRITE, Q = \saved_write).
+Adding EN signal on $procdff$3935 ($adff) from module ahb_lite_slave (D = $procmux$1222_Y, Q = \memory[9] [31:24]).
+Adding EN signal on $procdff$3935 ($adff) from module ahb_lite_slave (D = $procmux$465_Y, Q = \memory[9] [23:16]).
+Adding EN signal on $procdff$3935 ($adff) from module ahb_lite_slave (D = $procmux$3178_Y, Q = \memory[9] [15:8]).
+Adding EN signal on $procdff$3935 ($adff) from module ahb_lite_slave (D = $procmux$1982_Y, Q = \memory[9] [7:0]).
+Adding EN signal on $procdff$3880 ($adff) from module ahb_lite_slave (D = \HSIZE, Q = \saved_size).
+Adding EN signal on $procdff$3915 ($adff) from module ahb_lite_slave (D = $procmux$1412_Y, Q = \memory[5] [31:24]).
+Adding EN signal on $procdff$3915 ($adff) from module ahb_lite_slave (D = $procmux$659_Y, Q = \memory[5] [23:16]).
+Adding EN signal on $procdff$3915 ($adff) from module ahb_lite_slave (D = $procmux$3376_Y, Q = \memory[5] [15:8]).
+Adding EN signal on $procdff$3915 ($adff) from module ahb_lite_slave (D = $procmux$2184_Y, Q = \memory[5] [7:0]).
+Adding EN signal on $procdff$3885 ($adff) from module ahb_lite_slave (D = $procmux$3821_Y, Q = \state).
+Adding EN signal on $procdff$3940 ($adff) from module ahb_lite_slave (D = $procmux$1182_Y, Q = \memory[10] [31:24]).
+Adding EN signal on $procdff$3940 ($adff) from module ahb_lite_slave (D = $procmux$424_Y, Q = \memory[10] [23:16]).
+Adding EN signal on $procdff$3940 ($adff) from module ahb_lite_slave (D = $procmux$3136_Y, Q = \memory[10] [15:8]).
+Adding EN signal on $procdff$3940 ($adff) from module ahb_lite_slave (D = $procmux$1939_Y, Q = \memory[10] [7:0]).
+Adding EN signal on $procdff$3920 ($adff) from module ahb_lite_slave (D = $procmux$1360_Y, Q = \memory[6] [31:24]).
+Adding EN signal on $procdff$3920 ($adff) from module ahb_lite_slave (D = $procmux$606_Y, Q = \memory[6] [23:16]).
+Adding EN signal on $procdff$3920 ($adff) from module ahb_lite_slave (D = $procmux$3322_Y, Q = \memory[6] [15:8]).
+Adding EN signal on $procdff$3920 ($adff) from module ahb_lite_slave (D = $procmux$2129_Y, Q = \memory[6] [7:0]).
+Adding EN signal on $procdff$3890 ($adff) from module ahb_lite_slave (D = $procmux$1717_Y, Q = \memory[0] [31:24]).
+Adding EN signal on $procdff$3890 ($adff) from module ahb_lite_slave (D = $procmux$969_Y, Q = \memory[0] [23:16]).
+Adding EN signal on $procdff$3890 ($adff) from module ahb_lite_slave (D = $procmux$3691_Y, Q = \memory[0] [15:8]).
+Adding EN signal on $procdff$3890 ($adff) from module ahb_lite_slave (D = $procmux$2504_Y, Q = \memory[0] [7:0]).
+Adding EN signal on $procdff$3930 ($adff) from module ahb_lite_slave (D = $procmux$1265_Y, Q = \memory[8] [31:24]).
+Adding EN signal on $procdff$3930 ($adff) from module ahb_lite_slave (D = $procmux$509_Y, Q = \memory[8] [23:16]).
+Adding EN signal on $procdff$3930 ($adff) from module ahb_lite_slave (D = $procmux$3223_Y, Q = \memory[8] [15:8]).
+Adding EN signal on $procdff$3930 ($adff) from module ahb_lite_slave (D = $procmux$2028_Y, Q = \memory[8] [7:0]).
+Adding EN signal on $procdff$3945 ($adff) from module ahb_lite_slave (D = $procmux$1145_Y, Q = \memory[11] [31:24]).
+Adding EN signal on $procdff$3945 ($adff) from module ahb_lite_slave (D = $procmux$386_Y, Q = \memory[11] [23:16]).
+Adding EN signal on $procdff$3945 ($adff) from module ahb_lite_slave (D = $procmux$3097_Y, Q = \memory[11] [15:8]).
+Adding EN signal on $procdff$3945 ($adff) from module ahb_lite_slave (D = $procmux$1899_Y, Q = \memory[11] [7:0]).
+Adding EN signal on $procdff$3955 ($adff) from module ahb_lite_slave (D = $procmux$1080_Y, Q = \memory[13] [31:24]).
+Adding EN signal on $procdff$3955 ($adff) from module ahb_lite_slave (D = $procmux$319_Y, Q = \memory[13] [23:16]).
+Adding EN signal on $procdff$3955 ($adff) from module ahb_lite_slave (D = $procmux$3778_Y, Q = \memory[13] [15:8]).
+Adding EN signal on $procdff$3955 ($adff) from module ahb_lite_slave (D = $procmux$1828_Y, Q = \memory[13] [7:0]).
+Adding EN signal on $procdff$3965 ($adff) from module ahb_lite_slave (D = $procmux$194_Y, Q = \memory[15] [31:24]).
+Adding EN signal on $procdff$3965 ($adff) from module ahb_lite_slave (D = $procmux$1771_Y, Q = \memory[15] [23:16]).
+Adding EN signal on $procdff$3965 ($adff) from module ahb_lite_slave (D = $procmux$263_Y, Q = \memory[15] [15:8]).
+Adding EN signal on $procdff$3965 ($adff) from module ahb_lite_slave (D = $procmux$1024_Y, Q = \memory[15] [7:0]).
+Adding EN signal on $procdff$3895 ($adff) from module ahb_lite_slave (D = $procmux$1650_Y, Q = \memory[1] [31:24]).
+Adding EN signal on $procdff$3895 ($adff) from module ahb_lite_slave (D = $procmux$901_Y, Q = \memory[1] [23:16]).
+Adding EN signal on $procdff$3895 ($adff) from module ahb_lite_slave (D = $procmux$3622_Y, Q = \memory[1] [15:8]).
+Adding EN signal on $procdff$3895 ($adff) from module ahb_lite_slave (D = $procmux$2434_Y, Q = \memory[1] [7:0]).
+Adding EN signal on $procdff$3900 ($adff) from module ahb_lite_slave (D = $procmux$1586_Y, Q = \memory[2] [31:24]).
+Adding EN signal on $procdff$3900 ($adff) from module ahb_lite_slave (D = $procmux$836_Y, Q = \memory[2] [23:16]).
+Adding EN signal on $procdff$3900 ($adff) from module ahb_lite_slave (D = $procmux$3556_Y, Q = \memory[2] [15:8]).
+Adding EN signal on $procdff$3900 ($adff) from module ahb_lite_slave (D = $procmux$2367_Y, Q = \memory[2] [7:0]).
+Handling D = Q on $procdff$3865 ($adff) from module ahb_lite_slave (removing D path).
+Setting constant 0-bit at position 0 on $procdff$3865 ($dlatch) from module ahb_lite_slave.
+Setting constant 0-bit at position 1 on $procdff$3865 ($dlatch) from module ahb_lite_slave.
+Setting constant 0-bit at position 2 on $procdff$3865 ($dlatch) from module ahb_lite_slave.
+Setting constant 0-bit at position 3 on $procdff$3865 ($dlatch) from module ahb_lite_slave.
+Setting constant 1-bit at position 4 on $procdff$3865 ($dlatch) from module ahb_lite_slave.
+Setting constant 0-bit at position 5 on $procdff$3865 ($dlatch) from module ahb_lite_slave.
+Setting constant 0-bit at position 6 on $procdff$3865 ($dlatch) from module ahb_lite_slave.
+Setting constant 0-bit at position 7 on $procdff$3865 ($dlatch) from module ahb_lite_slave.
+Setting constant 0-bit at position 8 on $procdff$3865 ($dlatch) from module ahb_lite_slave.
+Setting constant 0-bit at position 9 on $procdff$3865 ($dlatch) from module ahb_lite_slave.
+Setting constant 0-bit at position 10 on $procdff$3865 ($dlatch) from module ahb_lite_slave.
+Setting constant 0-bit at position 11 on $procdff$3865 ($dlatch) from module ahb_lite_slave.
+Setting constant 0-bit at position 12 on $procdff$3865 ($dlatch) from module ahb_lite_slave.
+Setting constant 0-bit at position 13 on $procdff$3865 ($dlatch) from module ahb_lite_slave.
+Setting constant 0-bit at position 14 on $procdff$3865 ($dlatch) from module ahb_lite_slave.
+Setting constant 0-bit at position 15 on $procdff$3865 ($dlatch) from module ahb_lite_slave.
+Setting constant 0-bit at position 16 on $procdff$3865 ($dlatch) from module ahb_lite_slave.
+Setting constant 0-bit at position 17 on $procdff$3865 ($dlatch) from module ahb_lite_slave.
+Setting constant 0-bit at position 18 on $procdff$3865 ($dlatch) from module ahb_lite_slave.
+Setting constant 0-bit at position 19 on $procdff$3865 ($dlatch) from module ahb_lite_slave.
+Setting constant 0-bit at position 20 on $procdff$3865 ($dlatch) from module ahb_lite_slave.
+Setting constant 0-bit at position 21 on $procdff$3865 ($dlatch) from module ahb_lite_slave.
+Setting constant 0-bit at position 22 on $procdff$3865 ($dlatch) from module ahb_lite_slave.
+Setting constant 0-bit at position 23 on $procdff$3865 ($dlatch) from module ahb_lite_slave.
+Setting constant 0-bit at position 24 on $procdff$3865 ($dlatch) from module ahb_lite_slave.
+Setting constant 0-bit at position 25 on $procdff$3865 ($dlatch) from module ahb_lite_slave.
+Setting constant 0-bit at position 26 on $procdff$3865 ($dlatch) from module ahb_lite_slave.
+Setting constant 0-bit at position 27 on $procdff$3865 ($dlatch) from module ahb_lite_slave.
+Setting constant 0-bit at position 28 on $procdff$3865 ($dlatch) from module ahb_lite_slave.
+Setting constant 0-bit at position 29 on $procdff$3865 ($dlatch) from module ahb_lite_slave.
+Setting constant 0-bit at position 30 on $procdff$3865 ($dlatch) from module ahb_lite_slave.
+Setting constant 0-bit at position 31 on $procdff$3865 ($dlatch) from module ahb_lite_slave.
+Setting constant 1-bit at position 0 on $procdff$3970 ($adff) from module ahb_lite_slave.
+Setting constant 1-bit at position 1 on $procdff$3970 ($adff) from module ahb_lite_slave.
+Setting constant 1-bit at position 2 on $procdff$3970 ($adff) from module ahb_lite_slave.
+Setting constant 1-bit at position 3 on $procdff$3970 ($adff) from module ahb_lite_slave.
+Setting constant 1-bit at position 0 on $procdff$3975 ($adff) from module ahb_lite_slave.
+Setting constant 1-bit at position 1 on $procdff$3975 ($adff) from module ahb_lite_slave.
+Setting constant 1-bit at position 2 on $procdff$3975 ($adff) from module ahb_lite_slave.
+Setting constant 1-bit at position 3 on $procdff$3975 ($adff) from module ahb_lite_slave.
+Setting constant 1-bit at position 4 on $procdff$3975 ($adff) from module ahb_lite_slave.
+Setting constant 1-bit at position 5 on $procdff$3975 ($adff) from module ahb_lite_slave.
+Setting constant 1-bit at position 6 on $procdff$3975 ($adff) from module ahb_lite_slave.
+Setting constant 1-bit at position 7 on $procdff$3975 ($adff) from module ahb_lite_slave.
+Setting constant 1-bit at position 8 on $procdff$3975 ($adff) from module ahb_lite_slave.
+Setting constant 1-bit at position 9 on $procdff$3975 ($adff) from module ahb_lite_slave.
+Setting constant 1-bit at position 10 on $procdff$3975 ($adff) from module ahb_lite_slave.
+Setting constant 1-bit at position 11 on $procdff$3975 ($adff) from module ahb_lite_slave.
+Setting constant 1-bit at position 12 on $procdff$3975 ($adff) from module ahb_lite_slave.
+Setting constant 1-bit at position 13 on $procdff$3975 ($adff) from module ahb_lite_slave.
+Setting constant 1-bit at position 14 on $procdff$3975 ($adff) from module ahb_lite_slave.
+Setting constant 1-bit at position 15 on $procdff$3975 ($adff) from module ahb_lite_slave.
+Setting constant 1-bit at position 16 on $procdff$3975 ($adff) from module ahb_lite_slave.
+Setting constant 1-bit at position 17 on $procdff$3975 ($adff) from module ahb_lite_slave.
+Setting constant 1-bit at position 18 on $procdff$3975 ($adff) from module ahb_lite_slave.
+Setting constant 1-bit at position 19 on $procdff$3975 ($adff) from module ahb_lite_slave.
+Setting constant 1-bit at position 20 on $procdff$3975 ($adff) from module ahb_lite_slave.
+Setting constant 1-bit at position 21 on $procdff$3975 ($adff) from module ahb_lite_slave.
+Setting constant 1-bit at position 22 on $procdff$3975 ($adff) from module ahb_lite_slave.
+Setting constant 1-bit at position 23 on $procdff$3975 ($adff) from module ahb_lite_slave.
+Setting constant 1-bit at position 24 on $procdff$3975 ($adff) from module ahb_lite_slave.
+Setting constant 1-bit at position 25 on $procdff$3975 ($adff) from module ahb_lite_slave.
+Setting constant 1-bit at position 26 on $procdff$3975 ($adff) from module ahb_lite_slave.
+Setting constant 1-bit at position 27 on $procdff$3975 ($adff) from module ahb_lite_slave.
+Setting constant 1-bit at position 28 on $procdff$3975 ($adff) from module ahb_lite_slave.
+Setting constant 1-bit at position 29 on $procdff$3975 ($adff) from module ahb_lite_slave.
+Setting constant 1-bit at position 30 on $procdff$3975 ($adff) from module ahb_lite_slave.
+Setting constant 1-bit at position 31 on $procdff$3975 ($adff) from module ahb_lite_slave.
+
+4.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \ahb_lite_slave..
+Removed 139 unused cells and 1361 unused wires.
+<suppressed ~140 debug messages>
+
+4.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module ahb_lite_slave.
+<suppressed ~64 debug messages>
+
+4.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+4.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \ahb_lite_slave..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~556 debug messages>
+
+4.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \ahb_lite_slave.
+Performed a total of 0 changes.
+
+4.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\ahb_lite_slave'.
+Computing hashes of 777 cells of `\ahb_lite_slave'.
+Finding duplicate cells in `\ahb_lite_slave'.
+Computing hashes of 542 cells of `\ahb_lite_slave'.
+Finding duplicate cells in `\ahb_lite_slave'.
+Computing hashes of 527 cells of `\ahb_lite_slave'.
+Finding duplicate cells in `\ahb_lite_slave'.
+<suppressed ~750 debug messages>
+Removed a total of 250 cells.
+
+4.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \ahb_lite_slave..
+Removed 0 unused cells and 250 unused wires.
+<suppressed ~1 debug messages>
+
+4.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module ahb_lite_slave.
+
+4.16. Rerunning OPT passes. (Maybe there is more to do..)
+
+4.17. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \ahb_lite_slave..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~588 debug messages>
+
+4.18. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \ahb_lite_slave.
+Performed a total of 0 changes.
+
+4.19. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\ahb_lite_slave'.
+Computing hashes of 527 cells of `\ahb_lite_slave'.
+Finding duplicate cells in `\ahb_lite_slave'.
+Removed a total of 0 cells.
+
+4.20. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.21. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \ahb_lite_slave..
+
+4.22. Executing OPT_EXPR pass (perform const folding).
+Optimizing module ahb_lite_slave.
+
+4.23. Finished fast OPT passes. (There is nothing left to do.)
+
+5. Executing CHECK pass (checking for obvious problems).
+Checking module ahb_lite_slave...
+Found and reported 0 problems.
+
+6. Printing statistics.
+
+=== ahb_lite_slave ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      486 wires
+     3341 wire bits
+       31 public wires
+      689 public wire bits
+       10 ports
+      106 port bits
+      527 cells
+       68   $adffe
+       27   $eq
+        1   $gt
+        2   $logic_and
+        4   $logic_not
+        3   $logic_or
+      246   $mux
+       55   $ne
+       66   $pmux
+       50   $reduce_and
+        3   $reduce_bool
+        2   $reduce_or
+
+7. Executing Verilog backend.
+
+7.1. Executing BMUXMAP pass.
+
+7.2. Executing DEMUXMAP pass.
+Dumping module `\ahb_lite_slave'.
+
+Warnings: 1 unique messages, 1 total
+End of script. Logfile hash: f4d40e8932, time: 0.12s, user: 0.09s, system: 0.04s, MEM: 30.62 MB peak
+Yosys 0.68+ (git sha1 a5af9d690, Release, GNU /usr/bin/c++ 11.4.0) [github.com/The-OpenROAD-Project/yosys at HEAD]
+Time spent: 16% 2x read_verilog (0 sec), 15% 3x opt_dff (0 sec), ...

@@ -1,0 +1,2 @@
+rtl/chi/chi_transaction_controller.sv:66: warning: @* is sensitive to all 4 words in array 'txn_ids'.
+rtl/chi/chi_transaction_controller.sv:80: warning: @* is sensitive to all 4 words in array 'txn_ids'.

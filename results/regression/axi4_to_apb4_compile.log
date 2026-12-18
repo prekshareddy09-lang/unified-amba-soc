@@ -1,0 +1,1 @@
+rtl/apb4/apb4_slave.sv:127: warning: @* is sensitive to all 4 words in array 'registers'.

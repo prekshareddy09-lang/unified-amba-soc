@@ -1,0 +1,424 @@
+
+ /----------------------------------------------------------------------------\
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |  Copyright (C) 2012 - 2026  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |  Distributed under an ISC-like license, type "license" to see terms        |
+ \----------------------------------------------------------------------------/
+ Yosys 0.68+ (git sha1 a5af9d690, Release, GNU /usr/bin/c++ 11.4.0) [github.com/The-OpenROAD-Project/yosys at HEAD]
+
+-- Running command `
+read_verilog -sv rtl/apb4/apb4_slave.sv
+hierarchy -check -top apb4_slave
+proc
+opt
+check
+stat
+write_verilog synthesis/yosys/apb4_slave_netlist.v
+' --
+
+1. Executing Verilog-2005 frontend: rtl/apb4/apb4_slave.sv
+Parsing SystemVerilog input from `rtl/apb4/apb4_slave.sv' to AST representation.
+Generating RTLIL representation for module `\apb4_slave'.
+Warning: Replacing memory \registers with list of registers. See rtl/apb4/apb4_slave.sv:94
+Successfully finished Verilog frontend.
+
+2. Executing HIERARCHY pass (managing design hierarchy).
+
+2.1. Analyzing design hierarchy..
+Top module:  \apb4_slave
+
+2.2. Analyzing design hierarchy..
+Top module:  \apb4_slave
+Removed 0 unused modules.
+
+3. Executing PROC pass (convert processes to netlists).
+
+3.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+3.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Removed 1 dead cases from process $proc$rtl/apb4/apb4_slave.sv:120$61 in module apb4_slave.
+Marked 2 switch rules as full_case in process $proc$rtl/apb4/apb4_slave.sv:120$61 in module apb4_slave.
+Marked 10 switch rules as full_case in process $proc$rtl/apb4/apb4_slave.sv:89$23 in module apb4_slave.
+Marked 2 switch rules as full_case in process $proc$rtl/apb4/apb4_slave.sv:69$17 in module apb4_slave.
+Marked 2 switch rules as full_case in process $proc$rtl/apb4/apb4_slave.sv:46$12 in module apb4_slave.
+Marked 1 switch rules as full_case in process $proc$rtl/apb4/apb4_slave.sv:33$8 in module apb4_slave.
+Removed a total of 1 dead cases.
+
+3.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 0 redundant assignments.
+Promoted 15 assignments to connections.
+
+3.4. Executing PROC_INIT pass (extract init attributes).
+
+3.5. Executing PROC_ARST pass (detect async resets in processes).
+Found async reset \PRESETn in `\apb4_slave.$proc$rtl/apb4/apb4_slave.sv:89$23'.
+Found async reset \PRESETn in `\apb4_slave.$proc$rtl/apb4/apb4_slave.sv:46$12'.
+
+3.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~16 debug messages>
+
+3.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\apb4_slave.$proc$rtl/apb4/apb4_slave.sv:120$61'.
+     1/4: $2$mem2reg_rd$\registers$rtl/apb4/apb4_slave.sv:127$7_DATA[31:0]$70
+     2/4: $1\PRDATA[31:0]
+     3/4: $1$mem2reg_rd$\registers$rtl/apb4/apb4_slave.sv:127$7_DATA[31:0]$69
+     4/4: $1$mem2reg_rd$\registers$rtl/apb4/apb4_slave.sv:127$7_ADDR[1:0]$68
+Creating decoders for process `\apb4_slave.$proc$rtl/apb4/apb4_slave.sv:89$23'.
+     1/42: $3$mem2reg_wr$\registers$rtl/apb4/apb4_slave.sv:105$6_ADDR[1:0]$59
+     2/42: $3$mem2reg_wr$\registers$rtl/apb4/apb4_slave.sv:105$6_DATA[31:0]$60
+     3/42: $0\registers[3][31:0] [31:24]
+     4/42: $0\registers[3][31:0] [23:16]
+     5/42: $0\registers[2][31:0] [23:16]
+     6/42: $0\registers[1][31:0] [23:16]
+     7/42: $0\registers[0][31:0] [23:16]
+     8/42: $3$mem2reg_wr$\registers$rtl/apb4/apb4_slave.sv:105$5_DATA[31:0]$58
+     9/42: $0\registers[2][31:0] [31:24]
+    10/42: $0\registers[3][31:0] [15:8]
+    11/42: $0\registers[2][31:0] [15:8]
+    12/42: $0\registers[1][31:0] [15:8]
+    13/42: $0\registers[0][31:0] [15:8]
+    14/42: $3$mem2reg_wr$\registers$rtl/apb4/apb4_slave.sv:105$4_DATA[31:0]$56
+    15/42: $0\registers[1][31:0] [31:24]
+    16/42: $0\registers[3][31:0] [7:0]
+    17/42: $0\registers[2][31:0] [7:0]
+    18/42: $0\registers[1][31:0] [7:0]
+    19/42: $0\registers[0][31:0] [7:0]
+    20/42: $3$mem2reg_wr$\registers$rtl/apb4/apb4_slave.sv:105$3_DATA[31:0]$54
+    21/42: $2\i[31:0]
+    22/42: $2$mem2reg_wr$\registers$rtl/apb4/apb4_slave.sv:105$6_DATA[31:0]$52
+    23/42: $2$mem2reg_wr$\registers$rtl/apb4/apb4_slave.sv:105$6_ADDR[1:0]$51
+    24/42: $2$mem2reg_wr$\registers$rtl/apb4/apb4_slave.sv:105$5_DATA[31:0]$50
+    25/42: $2$mem2reg_wr$\registers$rtl/apb4/apb4_slave.sv:105$5_ADDR[1:0]$49
+    26/42: $2$mem2reg_wr$\registers$rtl/apb4/apb4_slave.sv:105$4_DATA[31:0]$48
+    27/42: $2$mem2reg_wr$\registers$rtl/apb4/apb4_slave.sv:105$4_ADDR[1:0]$47
+    28/42: $2$mem2reg_wr$\registers$rtl/apb4/apb4_slave.sv:105$3_DATA[31:0]$46
+    29/42: $2$mem2reg_wr$\registers$rtl/apb4/apb4_slave.sv:105$3_ADDR[1:0]$45
+    30/42: $1$mem2reg_wr$\registers$rtl/apb4/apb4_slave.sv:105$6_DATA[31:0]$40
+    31/42: $1$mem2reg_wr$\registers$rtl/apb4/apb4_slave.sv:105$6_ADDR[1:0]$39
+    32/42: $1$mem2reg_wr$\registers$rtl/apb4/apb4_slave.sv:105$5_DATA[31:0]$38
+    33/42: $1$mem2reg_wr$\registers$rtl/apb4/apb4_slave.sv:105$5_ADDR[1:0]$37
+    34/42: $1$mem2reg_wr$\registers$rtl/apb4/apb4_slave.sv:105$4_DATA[31:0]$36
+    35/42: $1$mem2reg_wr$\registers$rtl/apb4/apb4_slave.sv:105$4_ADDR[1:0]$35
+    36/42: $1$mem2reg_wr$\registers$rtl/apb4/apb4_slave.sv:105$3_DATA[31:0]$34
+    37/42: $1$mem2reg_wr$\registers$rtl/apb4/apb4_slave.sv:105$3_ADDR[1:0]$33
+    38/42: $1\i[31:0]
+    39/42: $0\registers[0][31:0] [31:24]
+    40/42: $3$mem2reg_wr$\registers$rtl/apb4/apb4_slave.sv:105$5_ADDR[1:0]$57
+    41/42: $3$mem2reg_wr$\registers$rtl/apb4/apb4_slave.sv:105$4_ADDR[1:0]$55
+    42/42: $3$mem2reg_wr$\registers$rtl/apb4/apb4_slave.sv:105$3_ADDR[1:0]$53
+Creating decoders for process `\apb4_slave.$proc$rtl/apb4/apb4_slave.sv:69$17'.
+     1/3: $2\PSLVERR[0:0]
+     2/3: $1\PSLVERR[0:0]
+     3/3: $1\PREADY[0:0]
+Creating decoders for process `\apb4_slave.$proc$rtl/apb4/apb4_slave.sv:46$12'.
+     1/1: $0\wait_count[1:0]
+Creating decoders for process `\apb4_slave.$proc$rtl/apb4/apb4_slave.sv:33$8'.
+     1/1: $1\address_valid[0:0]
+
+3.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `\apb4_slave.\PRDATA' from process `\apb4_slave.$proc$rtl/apb4/apb4_slave.sv:120$61'.
+No latch inferred for signal `\apb4_slave.\PREADY' from process `\apb4_slave.$proc$rtl/apb4/apb4_slave.sv:69$17'.
+No latch inferred for signal `\apb4_slave.\PSLVERR' from process `\apb4_slave.$proc$rtl/apb4/apb4_slave.sv:69$17'.
+No latch inferred for signal `\apb4_slave.\address_valid' from process `\apb4_slave.$proc$rtl/apb4/apb4_slave.sv:33$8'.
+
+3.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\apb4_slave.\i' using process `\apb4_slave.$proc$rtl/apb4/apb4_slave.sv:89$23'.
+  created $adff cell `$procdff$339' with positive edge clock and positive level reset.
+Creating register for signal `\apb4_slave.\registers[0]' using process `\apb4_slave.$proc$rtl/apb4/apb4_slave.sv:89$23'.
+  created $adff cell `$procdff$344' with positive edge clock and positive level reset.
+Creating register for signal `\apb4_slave.\registers[1]' using process `\apb4_slave.$proc$rtl/apb4/apb4_slave.sv:89$23'.
+  created $adff cell `$procdff$349' with positive edge clock and positive level reset.
+Creating register for signal `\apb4_slave.\registers[2]' using process `\apb4_slave.$proc$rtl/apb4/apb4_slave.sv:89$23'.
+  created $adff cell `$procdff$354' with positive edge clock and positive level reset.
+Creating register for signal `\apb4_slave.\registers[3]' using process `\apb4_slave.$proc$rtl/apb4/apb4_slave.sv:89$23'.
+  created $adff cell `$procdff$359' with positive edge clock and positive level reset.
+Creating register for signal `\apb4_slave.$mem2reg_wr$\registers$rtl/apb4/apb4_slave.sv:105$3_ADDR' using process `\apb4_slave.$proc$rtl/apb4/apb4_slave.sv:89$23'.
+  created $adff cell `$procdff$364' with positive edge clock and positive level reset.
+Creating register for signal `\apb4_slave.$mem2reg_wr$\registers$rtl/apb4/apb4_slave.sv:105$3_DATA' using process `\apb4_slave.$proc$rtl/apb4/apb4_slave.sv:89$23'.
+  created $adff cell `$procdff$369' with positive edge clock and positive level reset.
+Creating register for signal `\apb4_slave.$mem2reg_wr$\registers$rtl/apb4/apb4_slave.sv:105$4_ADDR' using process `\apb4_slave.$proc$rtl/apb4/apb4_slave.sv:89$23'.
+  created $adff cell `$procdff$374' with positive edge clock and positive level reset.
+Creating register for signal `\apb4_slave.$mem2reg_wr$\registers$rtl/apb4/apb4_slave.sv:105$4_DATA' using process `\apb4_slave.$proc$rtl/apb4/apb4_slave.sv:89$23'.
+  created $adff cell `$procdff$379' with positive edge clock and positive level reset.
+Creating register for signal `\apb4_slave.$mem2reg_wr$\registers$rtl/apb4/apb4_slave.sv:105$5_ADDR' using process `\apb4_slave.$proc$rtl/apb4/apb4_slave.sv:89$23'.
+  created $adff cell `$procdff$384' with positive edge clock and positive level reset.
+Creating register for signal `\apb4_slave.$mem2reg_wr$\registers$rtl/apb4/apb4_slave.sv:105$5_DATA' using process `\apb4_slave.$proc$rtl/apb4/apb4_slave.sv:89$23'.
+  created $adff cell `$procdff$389' with positive edge clock and positive level reset.
+Creating register for signal `\apb4_slave.$mem2reg_wr$\registers$rtl/apb4/apb4_slave.sv:105$6_ADDR' using process `\apb4_slave.$proc$rtl/apb4/apb4_slave.sv:89$23'.
+  created $adff cell `$procdff$394' with positive edge clock and positive level reset.
+Creating register for signal `\apb4_slave.$mem2reg_wr$\registers$rtl/apb4/apb4_slave.sv:105$6_DATA' using process `\apb4_slave.$proc$rtl/apb4/apb4_slave.sv:89$23'.
+  created $adff cell `$procdff$399' with positive edge clock and positive level reset.
+Creating register for signal `\apb4_slave.\wait_count' using process `\apb4_slave.$proc$rtl/apb4/apb4_slave.sv:46$12'.
+  created $adff cell `$procdff$404' with positive edge clock and positive level reset.
+
+3.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+3.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 2 empty switches in `\apb4_slave.$proc$rtl/apb4/apb4_slave.sv:120$61'.
+Removing empty process `apb4_slave.$proc$rtl/apb4/apb4_slave.sv:120$61'.
+Found and cleaned up 9 empty switches in `\apb4_slave.$proc$rtl/apb4/apb4_slave.sv:89$23'.
+Removing empty process `apb4_slave.$proc$rtl/apb4/apb4_slave.sv:89$23'.
+Found and cleaned up 2 empty switches in `\apb4_slave.$proc$rtl/apb4/apb4_slave.sv:69$17'.
+Removing empty process `apb4_slave.$proc$rtl/apb4/apb4_slave.sv:69$17'.
+Found and cleaned up 2 empty switches in `\apb4_slave.$proc$rtl/apb4/apb4_slave.sv:46$12'.
+Removing empty process `apb4_slave.$proc$rtl/apb4/apb4_slave.sv:46$12'.
+Found and cleaned up 1 empty switch in `\apb4_slave.$proc$rtl/apb4/apb4_slave.sv:33$8'.
+Removing empty process `apb4_slave.$proc$rtl/apb4/apb4_slave.sv:33$8'.
+Cleaned up 16 empty switches.
+
+3.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module apb4_slave.
+<suppressed ~35 debug messages>
+
+4. Executing OPT pass (performing simple optimizations).
+
+4.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module apb4_slave.
+
+4.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\apb4_slave'.
+Computing hashes of 154 cells of `\apb4_slave'.
+Finding duplicate cells in `\apb4_slave'.
+Computing hashes of 114 cells of `\apb4_slave'.
+Finding duplicate cells in `\apb4_slave'.
+<suppressed ~120 debug messages>
+Removed a total of 40 cells.
+
+4.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \apb4_slave..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+    dead port 1/2 on $mux $procmux$299.
+    dead port 2/2 on $mux $procmux$299.
+    dead port 1/2 on $mux $procmux$284.
+    dead port 2/2 on $mux $procmux$284.
+    dead port 1/2 on $mux $procmux$281.
+    dead port 2/2 on $mux $procmux$281.
+    dead port 1/2 on $mux $procmux$278.
+    dead port 2/2 on $mux $procmux$278.
+    dead port 1/2 on $mux $procmux$275.
+    dead port 2/2 on $mux $procmux$275.
+    dead port 1/2 on $mux $procmux$272.
+    dead port 2/2 on $mux $procmux$272.
+    dead port 1/2 on $mux $procmux$269.
+    dead port 2/2 on $mux $procmux$269.
+    dead port 1/2 on $mux $procmux$266.
+    dead port 2/2 on $mux $procmux$266.
+    dead port 1/2 on $mux $procmux$263.
+    dead port 2/2 on $mux $procmux$263.
+    dead port 1/2 on $mux $procmux$257.
+    dead port 2/2 on $mux $procmux$257.
+    dead port 1/2 on $mux $procmux$255.
+    dead port 2/2 on $mux $procmux$255.
+    dead port 1/2 on $mux $procmux$203.
+    dead port 2/2 on $mux $procmux$203.
+    dead port 1/2 on $mux $procmux$201.
+    dead port 2/2 on $mux $procmux$201.
+    dead port 1/2 on $mux $procmux$150.
+    dead port 2/2 on $mux $procmux$150.
+    dead port 1/2 on $mux $procmux$148.
+    dead port 2/2 on $mux $procmux$148.
+    dead port 1/2 on $mux $procmux$98.
+    dead port 2/2 on $mux $procmux$98.
+    dead port 1/2 on $mux $procmux$96.
+    dead port 2/2 on $mux $procmux$96.
+    dead port 1/2 on $mux $procmux$92.
+    dead port 2/2 on $mux $procmux$92.
+    dead port 1/2 on $mux $procmux$90.
+    dead port 2/2 on $mux $procmux$90.
+    dead port 1/2 on $mux $procmux$86.
+    dead port 2/2 on $mux $procmux$86.
+    dead port 1/2 on $mux $procmux$83.
+    dead port 2/2 on $mux $procmux$83.
+    dead port 2/2 on $mux $procmux$77.
+    dead port 2/2 on $mux $procmux$319.
+    dead port 1/2 on $mux $procmux$313.
+    dead port 2/2 on $mux $procmux$313.
+    dead port 1/2 on $mux $procmux$311.
+    dead port 2/2 on $mux $procmux$311.
+    dead port 1/2 on $mux $procmux$307.
+    dead port 2/2 on $mux $procmux$307.
+    dead port 1/2 on $mux $procmux$305.
+    dead port 2/2 on $mux $procmux$305.
+    dead port 1/2 on $mux $procmux$301.
+    dead port 2/2 on $mux $procmux$301.
+Removed 54 multiplexer ports.
+<suppressed ~84 debug messages>
+
+4.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \apb4_slave.
+Performed a total of 0 changes.
+
+4.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\apb4_slave'.
+Computing hashes of 86 cells of `\apb4_slave'.
+Finding duplicate cells in `\apb4_slave'.
+Removed a total of 0 cells.
+
+4.6. Executing OPT_DFF pass (perform DFF optimizations).
+Adding EN signal on $procdff$349 ($adff) from module apb4_slave (D = \PWDATA [23:16], Q = \registers[1] [23:16]).
+Adding EN signal on $procdff$349 ($adff) from module apb4_slave (D = \PWDATA [15:8], Q = \registers[1] [15:8]).
+Adding EN signal on $procdff$349 ($adff) from module apb4_slave (D = \PWDATA [31:24], Q = \registers[1] [31:24]).
+Adding EN signal on $procdff$349 ($adff) from module apb4_slave (D = \PWDATA [7:0], Q = \registers[1] [7:0]).
+Adding EN signal on $procdff$359 ($adff) from module apb4_slave (D = \PWDATA [31:24], Q = \registers[3] [31:24]).
+Adding EN signal on $procdff$359 ($adff) from module apb4_slave (D = \PWDATA [23:16], Q = \registers[3] [23:16]).
+Adding EN signal on $procdff$359 ($adff) from module apb4_slave (D = \PWDATA [15:8], Q = \registers[3] [15:8]).
+Adding EN signal on $procdff$359 ($adff) from module apb4_slave (D = \PWDATA [7:0], Q = \registers[3] [7:0]).
+Adding EN signal on $procdff$404 ($adff) from module apb4_slave (D = $procmux$330_Y, Q = \wait_count).
+Adding EN signal on $procdff$339 ($adff) from module apb4_slave (D = 4, Q = \i).
+Adding EN signal on $procdff$354 ($adff) from module apb4_slave (D = \PWDATA [23:16], Q = \registers[2] [23:16]).
+Adding EN signal on $procdff$354 ($adff) from module apb4_slave (D = \PWDATA [31:24], Q = \registers[2] [31:24]).
+Adding EN signal on $procdff$354 ($adff) from module apb4_slave (D = \PWDATA [15:8], Q = \registers[2] [15:8]).
+Adding EN signal on $procdff$354 ($adff) from module apb4_slave (D = \PWDATA [7:0], Q = \registers[2] [7:0]).
+Adding EN signal on $procdff$344 ($adff) from module apb4_slave (D = \PWDATA [23:16], Q = \registers[0] [23:16]).
+Adding EN signal on $procdff$344 ($adff) from module apb4_slave (D = \PWDATA [15:8], Q = \registers[0] [15:8]).
+Adding EN signal on $procdff$344 ($adff) from module apb4_slave (D = \PWDATA [7:0], Q = \registers[0] [7:0]).
+Adding EN signal on $procdff$344 ($adff) from module apb4_slave (D = \PWDATA [31:24], Q = \registers[0] [31:24]).
+Setting constant 1-bit at position 0 on $procdff$374 ($adff) from module apb4_slave.
+Setting constant 1-bit at position 1 on $procdff$374 ($adff) from module apb4_slave.
+Setting constant 1-bit at position 0 on $procdff$379 ($adff) from module apb4_slave.
+Setting constant 1-bit at position 1 on $procdff$379 ($adff) from module apb4_slave.
+Setting constant 1-bit at position 2 on $procdff$379 ($adff) from module apb4_slave.
+Setting constant 1-bit at position 3 on $procdff$379 ($adff) from module apb4_slave.
+Setting constant 1-bit at position 4 on $procdff$379 ($adff) from module apb4_slave.
+Setting constant 1-bit at position 5 on $procdff$379 ($adff) from module apb4_slave.
+Setting constant 1-bit at position 6 on $procdff$379 ($adff) from module apb4_slave.
+Setting constant 1-bit at position 7 on $procdff$379 ($adff) from module apb4_slave.
+Setting constant 1-bit at position 8 on $procdff$379 ($adff) from module apb4_slave.
+Setting constant 1-bit at position 9 on $procdff$379 ($adff) from module apb4_slave.
+Setting constant 1-bit at position 10 on $procdff$379 ($adff) from module apb4_slave.
+Setting constant 1-bit at position 11 on $procdff$379 ($adff) from module apb4_slave.
+Setting constant 1-bit at position 12 on $procdff$379 ($adff) from module apb4_slave.
+Setting constant 1-bit at position 13 on $procdff$379 ($adff) from module apb4_slave.
+Setting constant 1-bit at position 14 on $procdff$379 ($adff) from module apb4_slave.
+Setting constant 1-bit at position 15 on $procdff$379 ($adff) from module apb4_slave.
+Setting constant 1-bit at position 16 on $procdff$379 ($adff) from module apb4_slave.
+Setting constant 1-bit at position 17 on $procdff$379 ($adff) from module apb4_slave.
+Setting constant 1-bit at position 18 on $procdff$379 ($adff) from module apb4_slave.
+Setting constant 1-bit at position 19 on $procdff$379 ($adff) from module apb4_slave.
+Setting constant 1-bit at position 20 on $procdff$379 ($adff) from module apb4_slave.
+Setting constant 1-bit at position 21 on $procdff$379 ($adff) from module apb4_slave.
+Setting constant 1-bit at position 22 on $procdff$379 ($adff) from module apb4_slave.
+Setting constant 1-bit at position 23 on $procdff$379 ($adff) from module apb4_slave.
+Setting constant 1-bit at position 24 on $procdff$379 ($adff) from module apb4_slave.
+Setting constant 1-bit at position 25 on $procdff$379 ($adff) from module apb4_slave.
+Setting constant 1-bit at position 26 on $procdff$379 ($adff) from module apb4_slave.
+Setting constant 1-bit at position 27 on $procdff$379 ($adff) from module apb4_slave.
+Setting constant 1-bit at position 28 on $procdff$379 ($adff) from module apb4_slave.
+Setting constant 1-bit at position 29 on $procdff$379 ($adff) from module apb4_slave.
+Setting constant 1-bit at position 30 on $procdff$379 ($adff) from module apb4_slave.
+Setting constant 1-bit at position 31 on $procdff$379 ($adff) from module apb4_slave.
+Setting constant 0-bit at position 0 on $auto$ff.cc:337:slice$432 ($adffe) from module apb4_slave.
+Setting constant 0-bit at position 1 on $auto$ff.cc:337:slice$432 ($adffe) from module apb4_slave.
+Setting constant 1-bit at position 2 on $auto$ff.cc:337:slice$432 ($adffe) from module apb4_slave.
+Setting constant 0-bit at position 3 on $auto$ff.cc:337:slice$432 ($adffe) from module apb4_slave.
+Setting constant 0-bit at position 4 on $auto$ff.cc:337:slice$432 ($adffe) from module apb4_slave.
+Setting constant 0-bit at position 5 on $auto$ff.cc:337:slice$432 ($adffe) from module apb4_slave.
+Setting constant 0-bit at position 6 on $auto$ff.cc:337:slice$432 ($adffe) from module apb4_slave.
+Setting constant 0-bit at position 7 on $auto$ff.cc:337:slice$432 ($adffe) from module apb4_slave.
+Setting constant 0-bit at position 8 on $auto$ff.cc:337:slice$432 ($adffe) from module apb4_slave.
+Setting constant 0-bit at position 9 on $auto$ff.cc:337:slice$432 ($adffe) from module apb4_slave.
+Setting constant 0-bit at position 10 on $auto$ff.cc:337:slice$432 ($adffe) from module apb4_slave.
+Setting constant 0-bit at position 11 on $auto$ff.cc:337:slice$432 ($adffe) from module apb4_slave.
+Setting constant 0-bit at position 12 on $auto$ff.cc:337:slice$432 ($adffe) from module apb4_slave.
+Setting constant 0-bit at position 13 on $auto$ff.cc:337:slice$432 ($adffe) from module apb4_slave.
+Setting constant 0-bit at position 14 on $auto$ff.cc:337:slice$432 ($adffe) from module apb4_slave.
+Setting constant 0-bit at position 15 on $auto$ff.cc:337:slice$432 ($adffe) from module apb4_slave.
+Setting constant 0-bit at position 16 on $auto$ff.cc:337:slice$432 ($adffe) from module apb4_slave.
+Setting constant 0-bit at position 17 on $auto$ff.cc:337:slice$432 ($adffe) from module apb4_slave.
+Setting constant 0-bit at position 18 on $auto$ff.cc:337:slice$432 ($adffe) from module apb4_slave.
+Setting constant 0-bit at position 19 on $auto$ff.cc:337:slice$432 ($adffe) from module apb4_slave.
+Setting constant 0-bit at position 20 on $auto$ff.cc:337:slice$432 ($adffe) from module apb4_slave.
+Setting constant 0-bit at position 21 on $auto$ff.cc:337:slice$432 ($adffe) from module apb4_slave.
+Setting constant 0-bit at position 22 on $auto$ff.cc:337:slice$432 ($adffe) from module apb4_slave.
+Setting constant 0-bit at position 23 on $auto$ff.cc:337:slice$432 ($adffe) from module apb4_slave.
+Setting constant 0-bit at position 24 on $auto$ff.cc:337:slice$432 ($adffe) from module apb4_slave.
+Setting constant 0-bit at position 25 on $auto$ff.cc:337:slice$432 ($adffe) from module apb4_slave.
+Setting constant 0-bit at position 26 on $auto$ff.cc:337:slice$432 ($adffe) from module apb4_slave.
+Setting constant 0-bit at position 27 on $auto$ff.cc:337:slice$432 ($adffe) from module apb4_slave.
+Setting constant 0-bit at position 28 on $auto$ff.cc:337:slice$432 ($adffe) from module apb4_slave.
+Setting constant 0-bit at position 29 on $auto$ff.cc:337:slice$432 ($adffe) from module apb4_slave.
+Setting constant 0-bit at position 30 on $auto$ff.cc:337:slice$432 ($adffe) from module apb4_slave.
+Setting constant 0-bit at position 31 on $auto$ff.cc:337:slice$432 ($adffe) from module apb4_slave.
+
+4.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \apb4_slave..
+Removed 51 unused cells and 263 unused wires.
+<suppressed ~52 debug messages>
+
+4.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module apb4_slave.
+
+4.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+4.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \apb4_slave..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~13 debug messages>
+
+4.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \apb4_slave.
+Performed a total of 0 changes.
+
+4.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\apb4_slave'.
+Computing hashes of 61 cells of `\apb4_slave'.
+Finding duplicate cells in `\apb4_slave'.
+Removed a total of 0 cells.
+
+4.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \apb4_slave..
+
+4.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module apb4_slave.
+
+4.16. Finished fast OPT passes. (There is nothing left to do.)
+
+5. Executing CHECK pass (checking for obvious problems).
+Checking module apb4_slave...
+Found and reported 0 problems.
+
+6. Printing statistics.
+
+=== apb4_slave ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       58 wires
+      344 wire bits
+       18 public wires
+      270 public wire bits
+       11 ports
+      107 port bits
+       61 cells
+        1   $add
+       17   $adffe
+        3   $eq
+        1   $ge
+        8   $logic_and
+        5   $logic_not
+        1   $lt
+        7   $mux
+        1   $ne
+        1   $pmux
+       16   $reduce_and
+
+7. Executing Verilog backend.
+
+7.1. Executing BMUXMAP pass.
+
+7.2. Executing DEMUXMAP pass.
+Dumping module `\apb4_slave'.
+
+Warnings: 1 unique messages, 1 total
+End of script. Logfile hash: e4a04ec6a6, time: 0.03s, user: 0.02s, system: 0.02s, MEM: 24.38 MB peak
+Yosys 0.68+ (git sha1 a5af9d690, Release, GNU /usr/bin/c++ 11.4.0) [github.com/The-OpenROAD-Project/yosys at HEAD]
+Time spent: 29% 2x read_verilog (0 sec), 12% 4x opt_expr (0 sec), ...

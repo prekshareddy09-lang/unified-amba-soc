@@ -1,0 +1,21 @@
+======================================
+AXI4 REAL DUT ASSERTION TEST
+======================================
+
+TEST 1: WRITE BACKPRESSURE
+Write data stalled for 3 cycles.
+WRITE TRANSACTION: PASS
+
+TEST 2: READ BACKPRESSURE
+Read data stalled for 3 cycles.
+READ TRANSACTION: PASS
+Read data matches written data.
+
+======================================
+AXI4 REAL DUT ASSERTION TEST: PASS
+Write backpressure: PASS
+Read backpressure: PASS
+Burst length checks: PASS
+WLAST/RLAST checks: PASS
+Data stability checks: PASS
+======================================

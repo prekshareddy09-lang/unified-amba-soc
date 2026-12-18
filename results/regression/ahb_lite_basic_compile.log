@@ -1,0 +1,1 @@
+rtl/ahb_lite/ahb_lite_slave.sv:143: warning: @* is sensitive to all 16 words in array 'memory'.

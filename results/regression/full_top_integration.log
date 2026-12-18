@@ -1,0 +1,21 @@
+VCD info: dumpfile sim/waves/unified_amba_soc_full_top.vcd opened for output.
+==========================================
+FULL UNIFIED AMBA SOC INTEGRATION TEST
+==========================================
+
+TEST 1: MAIN SOC AXI4 WRITE
+TEST 1: PASS - MAIN AXI WRITE
+TEST 2: MAIN SOC AXI4 READ
+TEST 2: PASS - READ DATA = deadbeef
+
+TEST 3: PERIPHERAL AXI4 WRITE
+TEST 3: PASS - PERIPHERAL WRITE
+
+TEST 4: PERIPHERAL AXI4 READ
+TEST 4: PASS - READ DATA = a5a55a5a
+
+==========================================
+FULL SOC HIERARCHICAL INTEGRATION: PASS
+MAIN AXI4 MEMORY PATH: PASS
+PERIPHERAL AXI4-APB4 PATH: PASS
+==========================================

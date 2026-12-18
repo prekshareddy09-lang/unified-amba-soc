@@ -1,0 +1,625 @@
+$date
+	Sat Dec 19 01:28:59 2026
+$end
+$version
+	Icarus Verilog
+$end
+$timescale
+	1ps
+$end
+$scope module ahb_lite_basic_tb $end
+$var wire 32 ! rdata [31:0] $end
+$var wire 1 " error $end
+$var wire 1 # done $end
+$var wire 1 $ HWRITE $end
+$var wire 32 % HWDATA [31:0] $end
+$var wire 2 & HTRANS [1:0] $end
+$var wire 3 ' HSIZE [2:0] $end
+$var wire 1 ( HRESP $end
+$var wire 1 ) HREADY $end
+$var wire 32 * HRDATA [31:0] $end
+$var wire 4 + HPROT [3:0] $end
+$var wire 3 , HBURST [2:0] $end
+$var wire 32 - HADDR [31:0] $end
+$var reg 1 . HCLK $end
+$var reg 1 / HRESETn $end
+$var reg 32 0 addr [31:0] $end
+$var reg 3 1 size [2:0] $end
+$var reg 1 2 start $end
+$var reg 32 3 wdata [31:0] $end
+$var reg 1 4 write $end
+$var integer 32 5 pass_count [31:0] $end
+$var integer 32 6 test_count [31:0] $end
+$var integer 32 7 wait_cycles [31:0] $end
+$scope module master $end
+$var wire 1 . HCLK $end
+$var wire 1 / HRESETn $end
+$var wire 32 8 addr [31:0] $end
+$var wire 3 9 size [2:0] $end
+$var wire 1 2 start $end
+$var wire 32 : wdata [31:0] $end
+$var wire 1 4 write $end
+$var wire 1 ( HRESP $end
+$var wire 1 ) HREADY $end
+$var wire 32 ; HRDATA [31:0] $end
+$var reg 32 < HADDR [31:0] $end
+$var reg 3 = HBURST [2:0] $end
+$var reg 4 > HPROT [3:0] $end
+$var reg 3 ? HSIZE [2:0] $end
+$var reg 2 @ HTRANS [1:0] $end
+$var reg 32 A HWDATA [31:0] $end
+$var reg 1 $ HWRITE $end
+$var reg 32 B addr_reg [31:0] $end
+$var reg 1 # done $end
+$var reg 1 " error $end
+$var reg 32 C rdata [31:0] $end
+$var reg 3 D size_reg [2:0] $end
+$var reg 2 E state [1:0] $end
+$var reg 32 F wdata_reg [31:0] $end
+$var reg 1 G write_reg $end
+$upscope $end
+$scope module slave $end
+$var wire 32 H HADDR [31:0] $end
+$var wire 1 . HCLK $end
+$var wire 1 / HRESETn $end
+$var wire 3 I HSIZE [2:0] $end
+$var wire 2 J HTRANS [1:0] $end
+$var wire 32 K HWDATA [31:0] $end
+$var wire 1 $ HWRITE $end
+$var reg 32 L HRDATA [31:0] $end
+$var reg 1 ) HREADY $end
+$var reg 1 ( HRESP $end
+$var reg 32 M saved_addr [31:0] $end
+$var reg 3 N saved_size [2:0] $end
+$var reg 1 O saved_write $end
+$var reg 3 P state [2:0] $end
+$var integer 32 Q i [31:0] $end
+$upscope $end
+$scope task ahb_transfer $end
+$upscope $end
+$upscope $end
+$enddefinitions $end
+#0
+$dumpvars
+b10000 Q
+b0 P
+0O
+b0 N
+b0 M
+b0 L
+b0 K
+b0 J
+b10 I
+b0 H
+0G
+b0 F
+b0 E
+b10 D
+b0 C
+b0 B
+b0 A
+b0 @
+b10 ?
+b11 >
+b0 =
+b0 <
+b0 ;
+b0 :
+b10 9
+b0 8
+b0 7
+b0 6
+b0 5
+04
+b0 3
+02
+b10 1
+b0 0
+0/
+0.
+b0 -
+b0 ,
+b11 +
+b0 *
+1)
+0(
+b10 '
+b0 &
+b0 %
+0$
+0#
+0"
+b0 !
+$end
+#5000
+b10000 Q
+1.
+#10000
+0.
+#15000
+b10000 Q
+1.
+#20000
+0.
+#25000
+b10000 Q
+1.
+#30000
+b1 6
+1/
+0.
+#35000
+1.
+#40000
+12
+b10010001101000101011001111000 3
+b10010001101000101011001111000 :
+14
+0.
+#45000
+b10 &
+b10 @
+b10 J
+1$
+b1 E
+1G
+b10010001101000101011001111000 F
+1.
+#50000
+02
+0.
+#55000
+b10010001101000101011001111000 %
+b10010001101000101011001111000 A
+b10010001101000101011001111000 K
+b0 &
+b0 @
+b0 J
+0)
+b10 E
+b1 P
+b10 N
+1O
+1.
+#60000
+0.
+#65000
+0)
+b10 P
+b1 7
+1.
+#70000
+0.
+#75000
+1)
+b11 P
+b10 7
+1.
+#80000
+0.
+#85000
+b0 %
+b0 A
+b0 K
+b0 P
+b0 E
+1#
+1.
+#90000
+0.
+#95000
+0#
+1.
+#100000
+12
+b0 3
+b0 :
+04
+0.
+#105000
+b10 &
+b10 @
+b10 J
+0$
+b1 E
+0G
+b0 F
+1.
+#110000
+02
+0.
+#115000
+b0 &
+b0 @
+b0 J
+0)
+b10 E
+b1 P
+0O
+1.
+#120000
+0.
+#125000
+0)
+b10 P
+b11 7
+1.
+#130000
+0.
+#135000
+b10010001101000101011001111000 *
+b10010001101000101011001111000 ;
+b10010001101000101011001111000 L
+1)
+b11 P
+b100 7
+1.
+#140000
+0.
+#145000
+b0 *
+b0 ;
+b0 L
+b0 P
+b0 E
+1#
+b10010001101000101011001111000 !
+b10010001101000101011001111000 C
+1.
+#150000
+0.
+#151000
+b10 6
+b1 5
+#155000
+0#
+1.
+#160000
+12
+b0 1
+b0 9
+b10101010 3
+b10101010 :
+b100 0
+b100 8
+14
+0.
+#165000
+b10 &
+b10 @
+b10 J
+b0 '
+b0 ?
+b0 I
+1$
+b100 -
+b100 <
+b100 H
+b1 E
+1G
+b0 D
+b10101010 F
+b100 B
+1.
+#170000
+02
+0.
+#175000
+b10101010 %
+b10101010 A
+b10101010 K
+b0 &
+b0 @
+b0 J
+0)
+b10 E
+b1 P
+b0 N
+1O
+b100 M
+1.
+#180000
+0.
+#185000
+0)
+b10 P
+b101 7
+1.
+#190000
+0.
+#195000
+1)
+b11 P
+b110 7
+1.
+#200000
+0.
+#205000
+b0 %
+b0 A
+b0 K
+b0 P
+b0 E
+1#
+1.
+#210000
+0.
+#215000
+0#
+1.
+#220000
+12
+b10 1
+b10 9
+b0 3
+b0 :
+04
+0.
+#225000
+b10 &
+b10 @
+b10 J
+b10 '
+b10 ?
+b10 I
+0$
+b1 E
+0G
+b10 D
+b0 F
+1.
+#230000
+02
+0.
+#235000
+b0 &
+b0 @
+b0 J
+0)
+b10 E
+b1 P
+b10 N
+0O
+1.
+#240000
+0.
+#245000
+0)
+b10 P
+b111 7
+1.
+#250000
+0.
+#255000
+b10101010 *
+b10101010 ;
+b10101010 L
+1)
+b11 P
+b1000 7
+1.
+#260000
+0.
+#265000
+b0 *
+b0 ;
+b0 L
+b0 P
+b0 E
+1#
+b10101010 !
+b10101010 C
+1.
+#270000
+0.
+#271000
+b11 6
+b10 5
+#275000
+0#
+1.
+#280000
+12
+b1 1
+b1 9
+b1011111011101111 3
+b1011111011101111 :
+b1000 0
+b1000 8
+14
+0.
+#285000
+b10 &
+b10 @
+b10 J
+b1 '
+b1 ?
+b1 I
+1$
+b1000 -
+b1000 <
+b1000 H
+b1 E
+1G
+b1 D
+b1011111011101111 F
+b1000 B
+1.
+#290000
+02
+0.
+#295000
+b1011111011101111 %
+b1011111011101111 A
+b1011111011101111 K
+b0 &
+b0 @
+b0 J
+0)
+b10 E
+b1 P
+b1 N
+1O
+b1000 M
+1.
+#300000
+0.
+#305000
+0)
+b10 P
+b1001 7
+1.
+#310000
+0.
+#315000
+1)
+b11 P
+b1010 7
+1.
+#320000
+0.
+#325000
+b0 %
+b0 A
+b0 K
+b0 P
+b0 E
+1#
+1.
+#330000
+0.
+#335000
+0#
+1.
+#340000
+12
+b10 1
+b10 9
+b0 3
+b0 :
+04
+0.
+#345000
+b10 &
+b10 @
+b10 J
+b10 '
+b10 ?
+b10 I
+0$
+b1 E
+0G
+b10 D
+b0 F
+1.
+#350000
+02
+0.
+#355000
+b0 &
+b0 @
+b0 J
+0)
+b10 E
+b1 P
+b10 N
+0O
+1.
+#360000
+0.
+#365000
+0)
+b10 P
+b1011 7
+1.
+#370000
+0.
+#375000
+b1011111011101111 *
+b1011111011101111 ;
+b1011111011101111 L
+1)
+b11 P
+b1100 7
+1.
+#380000
+0.
+#385000
+b0 *
+b0 ;
+b0 L
+b0 P
+b0 E
+1#
+b1011111011101111 !
+b1011111011101111 C
+1.
+#390000
+0.
+#391000
+b100 6
+b11 5
+#395000
+0#
+1.
+#400000
+12
+b1000000 0
+b1000000 8
+0.
+#405000
+b10 &
+b10 @
+b10 J
+b1000000 -
+b1000000 <
+b1000000 H
+b1 E
+b1000000 B
+1.
+#410000
+02
+0.
+#415000
+b0 &
+b0 @
+b0 J
+1(
+0)
+b10 E
+b100 P
+b1000000 M
+1.
+#420000
+0.
+#425000
+1(
+1)
+b101 P
+b1101 7
+1.
+#430000
+0.
+#435000
+0(
+b0 E
+1#
+1"
+b0 !
+b0 C
+b0 P
+1.
+#440000
+0.
+#441000
+b100 5
+#445000
+0#
+1.
+#450000
+0.
+#455000
+1.
+#460000
+0.
+#461000

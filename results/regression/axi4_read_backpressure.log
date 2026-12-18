@@ -1,0 +1,28 @@
+VCD info: dumpfile sim/waves/axi4_read_backpressure_wave.vcd opened for output.
+
+========================================
+    AXI4 READ BACKPRESSURE VERIFICATION
+========================================
+
+STEP 1: Initialize memory with four words
+Memory initialization: PASS
+
+STEP 2: Start read with RREADY LOW
+
+STEP 3: Verify read-channel backpressure
+STALL 1: RVALID=1 RREADY=0 RDATA=11111111 RLAST=0
+STALL 2: RVALID=1 RREADY=0 RDATA=11111111 RLAST=0
+STALL 3: RVALID=1 RREADY=0 RDATA=11111111 RLAST=0
+
+Backpressure released. RREADY is HIGH.
+
+TEST: PASS
+RVALID remained HIGH during backpressure.
+RREADY remained LOW for three cycles.
+RDATA remained stable at 11111111.
+Four-beat read completed after release.
+All four read data words matched.
+
+========================================
+READ BACKPRESSURE TESTS PASSED: 1 / 1
+========================================

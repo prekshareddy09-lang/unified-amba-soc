@@ -1,0 +1,282 @@
+
+ /----------------------------------------------------------------------------\
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |  Copyright (C) 2012 - 2026  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |  Distributed under an ISC-like license, type "license" to see terms        |
+ \----------------------------------------------------------------------------/
+ Yosys 0.68+ (git sha1 a5af9d690, Release, GNU /usr/bin/c++ 11.4.0) [github.com/The-OpenROAD-Project/yosys at HEAD]
+
+-- Running command `
+read_verilog -sv rtl/bridges/axi4_to_apb4/axi4_to_apb4_bridge.sv
+hierarchy -check -top axi4_to_apb4_bridge
+proc
+opt
+check
+stat
+write_verilog synthesis/yosys/axi4_to_apb4_bridge_netlist.v
+' --
+
+1. Executing Verilog-2005 frontend: rtl/bridges/axi4_to_apb4/axi4_to_apb4_bridge.sv
+Parsing SystemVerilog input from `rtl/bridges/axi4_to_apb4/axi4_to_apb4_bridge.sv' to AST representation.
+Generating RTLIL representation for module `\axi4_to_apb4_bridge'.
+Successfully finished Verilog frontend.
+
+2. Executing HIERARCHY pass (managing design hierarchy).
+
+2.1. Analyzing design hierarchy..
+Top module:  \axi4_to_apb4_bridge
+
+2.2. Analyzing design hierarchy..
+Top module:  \axi4_to_apb4_bridge
+Removed 0 unused modules.
+
+3. Executing PROC pass (convert processes to netlists).
+
+3.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+3.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 6 switch rules as full_case in process $proc$rtl/bridges/axi4_to_apb4/axi4_to_apb4_bridge.sv:111$13 in module axi4_to_apb4_bridge.
+Marked 2 switch rules as full_case in process $proc$rtl/bridges/axi4_to_apb4/axi4_to_apb4_bridge.sv:92$10 in module axi4_to_apb4_bridge.
+Removed a total of 0 dead cases.
+
+3.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 0 redundant assignments.
+Promoted 15 assignments to connections.
+
+3.4. Executing PROC_INIT pass (extract init attributes).
+
+3.5. Executing PROC_ARST pass (detect async resets in processes).
+Found async reset \ARESETn in `\axi4_to_apb4_bridge.$proc$rtl/bridges/axi4_to_apb4/axi4_to_apb4_bridge.sv:111$13'.
+
+3.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~14 debug messages>
+
+3.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\axi4_to_apb4_bridge.$proc$rtl/bridges/axi4_to_apb4/axi4_to_apb4_bridge.sv:111$13'.
+     1/7: $0\read_data_reg[31:0]
+     2/7: $0\transaction_error[0:0]
+     3/7: $0\transaction_write[0:0]
+     4/7: $0\strb_reg[3:0]
+     5/7: $0\wdata_reg[31:0]
+     6/7: $0\addr_reg[31:0]
+     7/7: $0\state[2:0]
+Creating decoders for process `\axi4_to_apb4_bridge.$proc$rtl/bridges/axi4_to_apb4/axi4_to_apb4_bridge.sv:92$10'.
+     1/4: $2\PENABLE[0:0]
+     2/4: $2\PSEL[0:0]
+     3/4: $1\PENABLE[0:0]
+     4/4: $1\PSEL[0:0]
+Creating decoders for process `\axi4_to_apb4_bridge.$proc$rtl/bridges/axi4_to_apb4/axi4_to_apb4_bridge.sv:77$1'.
+
+3.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `\axi4_to_apb4_bridge.\PSEL' from process `\axi4_to_apb4_bridge.$proc$rtl/bridges/axi4_to_apb4/axi4_to_apb4_bridge.sv:92$10'.
+No latch inferred for signal `\axi4_to_apb4_bridge.\PENABLE' from process `\axi4_to_apb4_bridge.$proc$rtl/bridges/axi4_to_apb4/axi4_to_apb4_bridge.sv:92$10'.
+No latch inferred for signal `\axi4_to_apb4_bridge.\PWRITE' from process `\axi4_to_apb4_bridge.$proc$rtl/bridges/axi4_to_apb4/axi4_to_apb4_bridge.sv:92$10'.
+No latch inferred for signal `\axi4_to_apb4_bridge.\PADDR' from process `\axi4_to_apb4_bridge.$proc$rtl/bridges/axi4_to_apb4/axi4_to_apb4_bridge.sv:92$10'.
+No latch inferred for signal `\axi4_to_apb4_bridge.\PWDATA' from process `\axi4_to_apb4_bridge.$proc$rtl/bridges/axi4_to_apb4/axi4_to_apb4_bridge.sv:92$10'.
+No latch inferred for signal `\axi4_to_apb4_bridge.\PSTRB' from process `\axi4_to_apb4_bridge.$proc$rtl/bridges/axi4_to_apb4/axi4_to_apb4_bridge.sv:92$10'.
+No latch inferred for signal `\axi4_to_apb4_bridge.\AWREADY' from process `\axi4_to_apb4_bridge.$proc$rtl/bridges/axi4_to_apb4/axi4_to_apb4_bridge.sv:77$1'.
+No latch inferred for signal `\axi4_to_apb4_bridge.\WREADY' from process `\axi4_to_apb4_bridge.$proc$rtl/bridges/axi4_to_apb4/axi4_to_apb4_bridge.sv:77$1'.
+No latch inferred for signal `\axi4_to_apb4_bridge.\BRESP' from process `\axi4_to_apb4_bridge.$proc$rtl/bridges/axi4_to_apb4/axi4_to_apb4_bridge.sv:77$1'.
+No latch inferred for signal `\axi4_to_apb4_bridge.\BVALID' from process `\axi4_to_apb4_bridge.$proc$rtl/bridges/axi4_to_apb4/axi4_to_apb4_bridge.sv:77$1'.
+No latch inferred for signal `\axi4_to_apb4_bridge.\ARREADY' from process `\axi4_to_apb4_bridge.$proc$rtl/bridges/axi4_to_apb4/axi4_to_apb4_bridge.sv:77$1'.
+No latch inferred for signal `\axi4_to_apb4_bridge.\RDATA' from process `\axi4_to_apb4_bridge.$proc$rtl/bridges/axi4_to_apb4/axi4_to_apb4_bridge.sv:77$1'.
+No latch inferred for signal `\axi4_to_apb4_bridge.\RRESP' from process `\axi4_to_apb4_bridge.$proc$rtl/bridges/axi4_to_apb4/axi4_to_apb4_bridge.sv:77$1'.
+No latch inferred for signal `\axi4_to_apb4_bridge.\RLAST' from process `\axi4_to_apb4_bridge.$proc$rtl/bridges/axi4_to_apb4/axi4_to_apb4_bridge.sv:77$1'.
+No latch inferred for signal `\axi4_to_apb4_bridge.\RVALID' from process `\axi4_to_apb4_bridge.$proc$rtl/bridges/axi4_to_apb4/axi4_to_apb4_bridge.sv:77$1'.
+
+3.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\axi4_to_apb4_bridge.\state' using process `\axi4_to_apb4_bridge.$proc$rtl/bridges/axi4_to_apb4/axi4_to_apb4_bridge.sv:111$13'.
+  created $adff cell `$procdff$179' with positive edge clock and positive level reset.
+Creating register for signal `\axi4_to_apb4_bridge.\addr_reg' using process `\axi4_to_apb4_bridge.$proc$rtl/bridges/axi4_to_apb4/axi4_to_apb4_bridge.sv:111$13'.
+  created $adff cell `$procdff$184' with positive edge clock and positive level reset.
+Creating register for signal `\axi4_to_apb4_bridge.\wdata_reg' using process `\axi4_to_apb4_bridge.$proc$rtl/bridges/axi4_to_apb4/axi4_to_apb4_bridge.sv:111$13'.
+  created $adff cell `$procdff$189' with positive edge clock and positive level reset.
+Creating register for signal `\axi4_to_apb4_bridge.\strb_reg' using process `\axi4_to_apb4_bridge.$proc$rtl/bridges/axi4_to_apb4/axi4_to_apb4_bridge.sv:111$13'.
+  created $adff cell `$procdff$194' with positive edge clock and positive level reset.
+Creating register for signal `\axi4_to_apb4_bridge.\transaction_write' using process `\axi4_to_apb4_bridge.$proc$rtl/bridges/axi4_to_apb4/axi4_to_apb4_bridge.sv:111$13'.
+  created $adff cell `$procdff$199' with positive edge clock and positive level reset.
+Creating register for signal `\axi4_to_apb4_bridge.\transaction_error' using process `\axi4_to_apb4_bridge.$proc$rtl/bridges/axi4_to_apb4/axi4_to_apb4_bridge.sv:111$13'.
+  created $adff cell `$procdff$204' with positive edge clock and positive level reset.
+Creating register for signal `\axi4_to_apb4_bridge.\read_data_reg' using process `\axi4_to_apb4_bridge.$proc$rtl/bridges/axi4_to_apb4/axi4_to_apb4_bridge.sv:111$13'.
+  created $adff cell `$procdff$209' with positive edge clock and positive level reset.
+
+3.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+3.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 12 empty switches in `\axi4_to_apb4_bridge.$proc$rtl/bridges/axi4_to_apb4/axi4_to_apb4_bridge.sv:111$13'.
+Removing empty process `axi4_to_apb4_bridge.$proc$rtl/bridges/axi4_to_apb4/axi4_to_apb4_bridge.sv:111$13'.
+Found and cleaned up 2 empty switches in `\axi4_to_apb4_bridge.$proc$rtl/bridges/axi4_to_apb4/axi4_to_apb4_bridge.sv:92$10'.
+Removing empty process `axi4_to_apb4_bridge.$proc$rtl/bridges/axi4_to_apb4/axi4_to_apb4_bridge.sv:92$10'.
+Removing empty process `axi4_to_apb4_bridge.$proc$rtl/bridges/axi4_to_apb4/axi4_to_apb4_bridge.sv:77$1'.
+Cleaned up 14 empty switches.
+
+3.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module axi4_to_apb4_bridge.
+<suppressed ~28 debug messages>
+
+4. Executing OPT pass (performing simple optimizations).
+
+4.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module axi4_to_apb4_bridge.
+
+4.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\axi4_to_apb4_bridge'.
+Computing hashes of 108 cells of `\axi4_to_apb4_bridge'.
+Finding duplicate cells in `\axi4_to_apb4_bridge'.
+Computing hashes of 81 cells of `\axi4_to_apb4_bridge'.
+Finding duplicate cells in `\axi4_to_apb4_bridge'.
+Computing hashes of 80 cells of `\axi4_to_apb4_bridge'.
+Finding duplicate cells in `\axi4_to_apb4_bridge'.
+Computing hashes of 79 cells of `\axi4_to_apb4_bridge'.
+Finding duplicate cells in `\axi4_to_apb4_bridge'.
+Computing hashes of 78 cells of `\axi4_to_apb4_bridge'.
+Finding duplicate cells in `\axi4_to_apb4_bridge'.
+<suppressed ~90 debug messages>
+Removed a total of 30 cells.
+
+4.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \axi4_to_apb4_bridge..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+    dead port 1/2 on $mux $procmux$167.
+    dead port 1/2 on $mux $procmux$161.
+Removed 2 multiplexer ports.
+<suppressed ~52 debug messages>
+
+4.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \axi4_to_apb4_bridge.
+Performed a total of 0 changes.
+
+4.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\axi4_to_apb4_bridge'.
+Computing hashes of 76 cells of `\axi4_to_apb4_bridge'.
+Finding duplicate cells in `\axi4_to_apb4_bridge'.
+Computing hashes of 74 cells of `\axi4_to_apb4_bridge'.
+Finding duplicate cells in `\axi4_to_apb4_bridge'.
+<suppressed ~6 debug messages>
+Removed a total of 2 cells.
+
+4.6. Executing OPT_DFF pass (perform DFF optimizations).
+Adding EN signal on $procdff$189 ($adff) from module axi4_to_apb4_bridge (D = \WDATA, Q = \wdata_reg).
+Adding EN signal on $procdff$199 ($adff) from module axi4_to_apb4_bridge (D = $procmux$92_Y, Q = \transaction_write).
+Adding EN signal on $procdff$179 ($adff) from module axi4_to_apb4_bridge (D = $procmux$130_Y, Q = \state).
+Adding EN signal on $procdff$204 ($adff) from module axi4_to_apb4_bridge (D = $procmux$69_Y, Q = \transaction_error).
+Adding EN signal on $procdff$184 ($adff) from module axi4_to_apb4_bridge (D = $procmux$123_Y, Q = \addr_reg).
+Adding EN signal on $procdff$194 ($adff) from module axi4_to_apb4_bridge (D = \WSTRB, Q = \strb_reg).
+Adding EN signal on $procdff$209 ($adff) from module axi4_to_apb4_bridge (D = $procmux$51_Y, Q = \read_data_reg).
+
+4.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \axi4_to_apb4_bridge..
+Removed 9 unused cells and 115 unused wires.
+<suppressed ~10 debug messages>
+
+4.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module axi4_to_apb4_bridge.
+<suppressed ~4 debug messages>
+
+4.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+4.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \axi4_to_apb4_bridge..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~42 debug messages>
+
+4.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \axi4_to_apb4_bridge.
+Performed a total of 0 changes.
+
+4.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\axi4_to_apb4_bridge'.
+Computing hashes of 90 cells of `\axi4_to_apb4_bridge'.
+Finding duplicate cells in `\axi4_to_apb4_bridge'.
+Computing hashes of 85 cells of `\axi4_to_apb4_bridge'.
+Finding duplicate cells in `\axi4_to_apb4_bridge'.
+Computing hashes of 84 cells of `\axi4_to_apb4_bridge'.
+Finding duplicate cells in `\axi4_to_apb4_bridge'.
+<suppressed ~18 debug messages>
+Removed a total of 6 cells.
+
+4.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \axi4_to_apb4_bridge..
+Removed 0 unused cells and 6 unused wires.
+<suppressed ~1 debug messages>
+
+4.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module axi4_to_apb4_bridge.
+
+4.16. Rerunning OPT passes. (Maybe there is more to do..)
+
+4.17. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \axi4_to_apb4_bridge..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~42 debug messages>
+
+4.18. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \axi4_to_apb4_bridge.
+Performed a total of 0 changes.
+
+4.19. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\axi4_to_apb4_bridge'.
+Computing hashes of 84 cells of `\axi4_to_apb4_bridge'.
+Finding duplicate cells in `\axi4_to_apb4_bridge'.
+Removed a total of 0 cells.
+
+4.20. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.21. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \axi4_to_apb4_bridge..
+
+4.22. Executing OPT_EXPR pass (perform const folding).
+Optimizing module axi4_to_apb4_bridge.
+
+4.23. Finished fast OPT passes. (There is nothing left to do.)
+
+5. Executing CHECK pass (checking for obvious problems).
+Checking module axi4_to_apb4_bridge...
+Found and reported 0 problems.
+
+6. Printing statistics.
+
+=== axi4_to_apb4_bridge ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      113 wires
+      724 wire bits
+       43 public wires
+      386 public wire bits
+       36 ports
+      281 port bits
+       84 cells
+        7   $adffe
+        5   $eq
+        5   $logic_and
+        2   $logic_not
+        7   $logic_or
+       28   $mux
+       15   $ne
+        3   $pmux
+        5   $reduce_and
+        7   $reduce_bool
+
+7. Executing Verilog backend.
+
+7.1. Executing BMUXMAP pass.
+
+7.2. Executing DEMUXMAP pass.
+Dumping module `\axi4_to_apb4_bridge'.
+
+End of script. Logfile hash: 89f4d5bf9d, time: 0.03s, user: 0.01s, system: 0.02s, MEM: 24.38 MB peak
+Yosys 0.68+ (git sha1 a5af9d690, Release, GNU /usr/bin/c++ 11.4.0) [github.com/The-OpenROAD-Project/yosys at HEAD]
+Time spent: 24% 2x read_verilog (0 sec), 16% 3x opt_dff (0 sec), ...

@@ -1,0 +1,1477 @@
+$date
+	Sat Dec 19 01:28:59 2026
+$end
+$version
+	Icarus Verilog
+$end
+$timescale
+	1ps
+$end
+$scope module unified_amba_soc_full_top_tb $end
+$var wire 1 ! periph_axi_wready $end
+$var wire 1 " periph_axi_rvalid $end
+$var wire 2 # periph_axi_rresp [1:0] $end
+$var wire 1 $ periph_axi_rlast $end
+$var wire 32 % periph_axi_rdata [31:0] $end
+$var wire 1 & periph_axi_bvalid $end
+$var wire 2 ' periph_axi_bresp [1:0] $end
+$var wire 1 ( periph_axi_awready $end
+$var wire 1 ) periph_axi_arready $end
+$var wire 128 * axi_rburst_data [127:0] $end
+$var wire 1 + axi_error $end
+$var wire 1 , axi_done $end
+$var reg 1 - ACLK $end
+$var reg 1 . ARESETn $end
+$var reg 32 / axi_addr [31:0] $end
+$var reg 2 0 axi_burst_len [1:0] $end
+$var reg 1 1 axi_rready_enable $end
+$var reg 1 2 axi_start $end
+$var reg 128 3 axi_wburst_data [127:0] $end
+$var reg 16 4 axi_wburst_strb [15:0] $end
+$var reg 1 5 axi_write $end
+$var reg 32 6 periph_axi_araddr [31:0] $end
+$var reg 2 7 periph_axi_arburst [1:0] $end
+$var reg 8 8 periph_axi_arlen [7:0] $end
+$var reg 3 9 periph_axi_arsize [2:0] $end
+$var reg 1 : periph_axi_arvalid $end
+$var reg 32 ; periph_axi_awaddr [31:0] $end
+$var reg 2 < periph_axi_awburst [1:0] $end
+$var reg 8 = periph_axi_awlen [7:0] $end
+$var reg 3 > periph_axi_awsize [2:0] $end
+$var reg 1 ? periph_axi_awvalid $end
+$var reg 1 @ periph_axi_bready $end
+$var reg 1 A periph_axi_rready $end
+$var reg 32 B periph_axi_wdata [31:0] $end
+$var reg 1 C periph_axi_wlast $end
+$var reg 4 D periph_axi_wstrb [3:0] $end
+$var reg 1 E periph_axi_wvalid $end
+$var integer 32 F timeout_count [31:0] $end
+$scope module dut $end
+$var wire 1 - ACLK $end
+$var wire 1 . ARESETn $end
+$var wire 1 G ace_cpu_req_valid $end
+$var wire 1 H ace_cpu_req_write $end
+$var wire 32 I ace_cpu_wdata [31:0] $end
+$var wire 32 J ace_memory_rdata [31:0] $end
+$var wire 2 K ace_snoop_op [1:0] $end
+$var wire 1 L ace_snoop_valid $end
+$var wire 32 M ahb_addr [31:0] $end
+$var wire 3 N ahb_size [2:0] $end
+$var wire 1 O ahb_start $end
+$var wire 32 P ahb_wdata [31:0] $end
+$var wire 1 Q ahb_write $end
+$var wire 32 R axi_addr [31:0] $end
+$var wire 2 S axi_burst_len [1:0] $end
+$var wire 1 1 axi_rready_enable $end
+$var wire 1 2 axi_start $end
+$var wire 128 T axi_wburst_data [127:0] $end
+$var wire 16 U axi_wburst_strb [15:0] $end
+$var wire 1 5 axi_write $end
+$var wire 32 V chi_req_addr [31:0] $end
+$var wire 4 W chi_req_txn_id [3:0] $end
+$var wire 1 X chi_req_valid $end
+$var wire 32 Y chi_req_wdata [31:0] $end
+$var wire 1 Z chi_req_write $end
+$var wire 1 [ chi_rsp_error $end
+$var wire 32 \ chi_rsp_rdata [31:0] $end
+$var wire 4 ] chi_rsp_txn_id [3:0] $end
+$var wire 1 ^ chi_rsp_valid $end
+$var wire 32 _ periph_ahb_haddr [31:0] $end
+$var wire 3 ` periph_ahb_hburst [2:0] $end
+$var wire 1 a periph_ahb_hready $end
+$var wire 1 b periph_ahb_hsel $end
+$var wire 3 c periph_ahb_hsize [2:0] $end
+$var wire 2 d periph_ahb_htrans [1:0] $end
+$var wire 32 e periph_ahb_hwdata [31:0] $end
+$var wire 1 f periph_ahb_hwrite $end
+$var wire 32 g periph_axi_araddr [31:0] $end
+$var wire 2 h periph_axi_arburst [1:0] $end
+$var wire 8 i periph_axi_arlen [7:0] $end
+$var wire 3 j periph_axi_arsize [2:0] $end
+$var wire 1 : periph_axi_arvalid $end
+$var wire 32 k periph_axi_awaddr [31:0] $end
+$var wire 2 l periph_axi_awburst [1:0] $end
+$var wire 8 m periph_axi_awlen [7:0] $end
+$var wire 3 n periph_axi_awsize [2:0] $end
+$var wire 1 ? periph_axi_awvalid $end
+$var wire 1 @ periph_axi_bready $end
+$var wire 1 A periph_axi_rready $end
+$var wire 32 o periph_axi_wdata [31:0] $end
+$var wire 1 C periph_axi_wlast $end
+$var wire 4 p periph_axi_wstrb [3:0] $end
+$var wire 1 E periph_axi_wvalid $end
+$var wire 1 ! periph_axi_wready $end
+$var wire 1 " periph_axi_rvalid $end
+$var wire 2 q periph_axi_rresp [1:0] $end
+$var wire 1 $ periph_axi_rlast $end
+$var wire 32 r periph_axi_rdata [31:0] $end
+$var wire 1 & periph_axi_bvalid $end
+$var wire 2 s periph_axi_bresp [1:0] $end
+$var wire 1 ( periph_axi_awready $end
+$var wire 1 ) periph_axi_arready $end
+$var wire 1 t periph_ahb_hresp $end
+$var wire 1 u periph_ahb_hreadyout $end
+$var wire 32 v periph_ahb_hrdata [31:0] $end
+$var wire 1 w chi_rsp_ready $end
+$var wire 1 x chi_req_ready $end
+$var wire 1 y chi_req_accept $end
+$var wire 1 z chi_protocol_error $end
+$var wire 3 { chi_outstanding_count [2:0] $end
+$var wire 1 | chi_completion_write $end
+$var wire 1 } chi_completion_valid $end
+$var wire 4 ~ chi_completion_txn_id [3:0] $end
+$var wire 32 !" chi_completion_rdata [31:0] $end
+$var wire 1 "" chi_completion_error $end
+$var wire 128 #" axi_rburst_data [127:0] $end
+$var wire 1 + axi_error $end
+$var wire 1 , axi_done $end
+$var wire 32 $" ahb_rdata [31:0] $end
+$var wire 1 %" ahb_error $end
+$var wire 1 &" ahb_done $end
+$var wire 1 '" ace_snoop_resp_valid $end
+$var wire 1 (" ace_snoop_ready $end
+$var wire 1 )" ace_snoop_dirty $end
+$var wire 32 *" ace_snoop_data [31:0] $end
+$var wire 1 +" ace_memory_writeback $end
+$var wire 1 ," ace_cpu_resp_valid $end
+$var wire 1 -" ace_cpu_req_ready $end
+$var wire 32 ." ace_cpu_rdata [31:0] $end
+$var wire 2 /" ace_cache_state [1:0] $end
+$var wire 32 0" ace_cache_data [31:0] $end
+$scope module u_unified_amba_peripheral_subsystem $end
+$var wire 1 - ACLK $end
+$var wire 32 1" AHB_HADDR [31:0] $end
+$var wire 3 2" AHB_HBURST [2:0] $end
+$var wire 1 a AHB_HREADY $end
+$var wire 1 b AHB_HSEL $end
+$var wire 3 3" AHB_HSIZE [2:0] $end
+$var wire 2 4" AHB_HTRANS [1:0] $end
+$var wire 32 5" AHB_HWDATA [31:0] $end
+$var wire 1 f AHB_HWRITE $end
+$var wire 1 . ARESETn $end
+$var wire 32 6" AXI_ARADDR [31:0] $end
+$var wire 2 7" AXI_ARBURST [1:0] $end
+$var wire 8 8" AXI_ARLEN [7:0] $end
+$var wire 3 9" AXI_ARSIZE [2:0] $end
+$var wire 1 : AXI_ARVALID $end
+$var wire 32 :" AXI_AWADDR [31:0] $end
+$var wire 2 ;" AXI_AWBURST [1:0] $end
+$var wire 8 <" AXI_AWLEN [7:0] $end
+$var wire 3 =" AXI_AWSIZE [2:0] $end
+$var wire 1 ? AXI_AWVALID $end
+$var wire 1 @ AXI_BREADY $end
+$var wire 1 A AXI_RREADY $end
+$var wire 32 >" AXI_WDATA [31:0] $end
+$var wire 1 C AXI_WLAST $end
+$var wire 4 ?" AXI_WSTRB [3:0] $end
+$var wire 1 E AXI_WVALID $end
+$var wire 1 @" axi_pwrite $end
+$var wire 32 A" axi_pwdata [31:0] $end
+$var wire 4 B" axi_pstrb [3:0] $end
+$var wire 1 C" axi_pslverr $end
+$var wire 1 D" axi_psel $end
+$var wire 1 E" axi_pready $end
+$var wire 32 F" axi_prdata [31:0] $end
+$var wire 1 G" axi_penable $end
+$var wire 32 H" axi_paddr [31:0] $end
+$var wire 1 I" ahb_pwrite $end
+$var wire 32 J" ahb_pwdata [31:0] $end
+$var wire 4 K" ahb_pstrb [3:0] $end
+$var wire 1 L" ahb_pslverr $end
+$var wire 1 M" ahb_psel $end
+$var wire 1 N" ahb_pready $end
+$var wire 32 O" ahb_prdata [31:0] $end
+$var wire 1 P" ahb_penable $end
+$var wire 32 Q" ahb_paddr [31:0] $end
+$var wire 1 ! AXI_WREADY $end
+$var wire 1 " AXI_RVALID $end
+$var wire 2 R" AXI_RRESP [1:0] $end
+$var wire 1 $ AXI_RLAST $end
+$var wire 32 S" AXI_RDATA [31:0] $end
+$var wire 1 & AXI_BVALID $end
+$var wire 2 T" AXI_BRESP [1:0] $end
+$var wire 1 ( AXI_AWREADY $end
+$var wire 1 ) AXI_ARREADY $end
+$var wire 1 t AHB_HRESP $end
+$var wire 1 u AHB_HREADYOUT $end
+$var wire 32 U" AHB_HRDATA [31:0] $end
+$scope module u_ahb_apb4_slave $end
+$var wire 1 - PCLK $end
+$var wire 1 . PRESETn $end
+$var wire 1 I" PWRITE $end
+$var wire 32 V" PWDATA [31:0] $end
+$var wire 4 W" PSTRB [3:0] $end
+$var wire 1 M" PSEL $end
+$var wire 1 P" PENABLE $end
+$var wire 32 X" PADDR [31:0] $end
+$var reg 32 Y" PRDATA [31:0] $end
+$var reg 1 N" PREADY $end
+$var reg 1 L" PSLVERR $end
+$var reg 1 Z" address_valid $end
+$var reg 2 [" wait_count [1:0] $end
+$var integer 32 \" i [31:0] $end
+$upscope $end
+$scope module u_ahb_lite_to_apb4_bridge $end
+$var wire 32 ]" HADDR [31:0] $end
+$var wire 3 ^" HBURST [2:0] $end
+$var wire 1 - HCLK $end
+$var wire 1 a HREADY $end
+$var wire 1 . HRESETn $end
+$var wire 1 b HSEL $end
+$var wire 3 _" HSIZE [2:0] $end
+$var wire 2 `" HTRANS [1:0] $end
+$var wire 32 a" HWDATA [31:0] $end
+$var wire 1 f HWRITE $end
+$var wire 32 b" PRDATA [31:0] $end
+$var wire 1 N" PREADY $end
+$var wire 1 L" PSLVERR $end
+$var reg 32 c" HRDATA [31:0] $end
+$var reg 1 u HREADYOUT $end
+$var reg 1 t HRESP $end
+$var reg 32 d" PADDR [31:0] $end
+$var reg 1 P" PENABLE $end
+$var reg 1 M" PSEL $end
+$var reg 4 e" PSTRB [3:0] $end
+$var reg 32 f" PWDATA [31:0] $end
+$var reg 1 I" PWRITE $end
+$var reg 32 g" addr_reg [31:0] $end
+$var reg 32 h" read_data_reg [31:0] $end
+$var reg 3 i" size_reg [2:0] $end
+$var reg 3 j" state [2:0] $end
+$var reg 4 k" strb [3:0] $end
+$var reg 1 l" transfer_error $end
+$var reg 1 m" transfer_valid $end
+$var reg 32 n" wdata_reg [31:0] $end
+$var reg 1 o" write_reg $end
+$upscope $end
+$scope module u_axi4_to_apb4_bridge $end
+$var wire 1 - ACLK $end
+$var wire 32 p" ARADDR [31:0] $end
+$var wire 2 q" ARBURST [1:0] $end
+$var wire 1 . ARESETn $end
+$var wire 8 r" ARLEN [7:0] $end
+$var wire 3 s" ARSIZE [2:0] $end
+$var wire 1 : ARVALID $end
+$var wire 32 t" AWADDR [31:0] $end
+$var wire 2 u" AWBURST [1:0] $end
+$var wire 8 v" AWLEN [7:0] $end
+$var wire 3 w" AWSIZE [2:0] $end
+$var wire 1 ? AWVALID $end
+$var wire 1 @ BREADY $end
+$var wire 1 A RREADY $end
+$var wire 32 x" WDATA [31:0] $end
+$var wire 1 C WLAST $end
+$var wire 4 y" WSTRB [3:0] $end
+$var wire 1 E WVALID $end
+$var wire 1 C" PSLVERR $end
+$var wire 1 E" PREADY $end
+$var wire 32 z" PRDATA [31:0] $end
+$var reg 1 ) ARREADY $end
+$var reg 1 ( AWREADY $end
+$var reg 2 {" BRESP [1:0] $end
+$var reg 1 & BVALID $end
+$var reg 32 |" PADDR [31:0] $end
+$var reg 1 G" PENABLE $end
+$var reg 1 D" PSEL $end
+$var reg 4 }" PSTRB [3:0] $end
+$var reg 32 ~" PWDATA [31:0] $end
+$var reg 1 @" PWRITE $end
+$var reg 32 !# RDATA [31:0] $end
+$var reg 1 $ RLAST $end
+$var reg 2 "# RRESP [1:0] $end
+$var reg 1 " RVALID $end
+$var reg 1 ! WREADY $end
+$var reg 32 ## addr_reg [31:0] $end
+$var reg 32 $# read_data_reg [31:0] $end
+$var reg 3 %# state [2:0] $end
+$var reg 4 &# strb_reg [3:0] $end
+$var reg 1 '# transaction_error $end
+$var reg 1 (# transaction_write $end
+$var reg 32 )# wdata_reg [31:0] $end
+$upscope $end
+$scope module u_axi_apb4_slave $end
+$var wire 32 *# PADDR [31:0] $end
+$var wire 1 - PCLK $end
+$var wire 1 G" PENABLE $end
+$var wire 1 . PRESETn $end
+$var wire 1 D" PSEL $end
+$var wire 4 +# PSTRB [3:0] $end
+$var wire 32 ,# PWDATA [31:0] $end
+$var wire 1 @" PWRITE $end
+$var reg 32 -# PRDATA [31:0] $end
+$var reg 1 E" PREADY $end
+$var reg 1 C" PSLVERR $end
+$var reg 1 .# address_valid $end
+$var reg 2 /# wait_count [1:0] $end
+$var integer 32 0# i [31:0] $end
+$upscope $end
+$upscope $end
+$scope module u_unified_amba_soc_top $end
+$var wire 1 - ACLK $end
+$var wire 1 . ARESETn $end
+$var wire 1 G ace_cpu_req_valid $end
+$var wire 1 H ace_cpu_req_write $end
+$var wire 32 1# ace_cpu_wdata [31:0] $end
+$var wire 32 2# ace_memory_rdata [31:0] $end
+$var wire 2 3# ace_snoop_op [1:0] $end
+$var wire 1 L ace_snoop_valid $end
+$var wire 32 4# ahb_addr [31:0] $end
+$var wire 3 5# ahb_size [2:0] $end
+$var wire 1 O ahb_start $end
+$var wire 32 6# ahb_wdata [31:0] $end
+$var wire 1 Q ahb_write $end
+$var wire 32 7# axi_addr [31:0] $end
+$var wire 2 8# axi_burst_len [1:0] $end
+$var wire 1 1 axi_rready_enable $end
+$var wire 1 2 axi_start $end
+$var wire 128 9# axi_wburst_data [127:0] $end
+$var wire 16 :# axi_wburst_strb [15:0] $end
+$var wire 1 5 axi_write $end
+$var wire 32 ;# chi_req_addr [31:0] $end
+$var wire 4 <# chi_req_txn_id [3:0] $end
+$var wire 1 X chi_req_valid $end
+$var wire 32 =# chi_req_wdata [31:0] $end
+$var wire 1 Z chi_req_write $end
+$var wire 1 [ chi_rsp_error $end
+$var wire 32 ># chi_rsp_rdata [31:0] $end
+$var wire 4 ?# chi_rsp_txn_id [3:0] $end
+$var wire 1 ^ chi_rsp_valid $end
+$var wire 1 w chi_rsp_ready $end
+$var wire 1 x chi_req_ready $end
+$var wire 1 y chi_req_accept $end
+$var wire 1 z chi_protocol_error $end
+$var wire 3 @# chi_outstanding_count [2:0] $end
+$var wire 1 | chi_completion_write $end
+$var wire 1 } chi_completion_valid $end
+$var wire 4 A# chi_completion_txn_id [3:0] $end
+$var wire 32 B# chi_completion_rdata [31:0] $end
+$var wire 1 "" chi_completion_error $end
+$var wire 128 C# axi_rburst_data [127:0] $end
+$var wire 1 + axi_error $end
+$var wire 1 , axi_done $end
+$var wire 32 D# ahb_rdata [31:0] $end
+$var wire 1 %" ahb_error $end
+$var wire 1 &" ahb_done $end
+$var wire 1 '" ace_snoop_resp_valid $end
+$var wire 1 (" ace_snoop_ready $end
+$var wire 1 )" ace_snoop_dirty $end
+$var wire 32 E# ace_snoop_data [31:0] $end
+$var wire 1 +" ace_memory_writeback $end
+$var wire 1 ," ace_cpu_resp_valid $end
+$var wire 1 -" ace_cpu_req_ready $end
+$var wire 32 F# ace_cpu_rdata [31:0] $end
+$var wire 2 G# ace_cache_state [1:0] $end
+$var wire 32 H# ace_cache_data [31:0] $end
+$var wire 1 I# WVALID $end
+$var wire 4 J# WSTRB [3:0] $end
+$var wire 1 K# WREADY $end
+$var wire 1 L# WLAST $end
+$var wire 32 M# WDATA [31:0] $end
+$var wire 1 N# RVALID $end
+$var wire 2 O# RRESP [1:0] $end
+$var wire 1 P# RREADY $end
+$var wire 1 Q# RLAST $end
+$var wire 32 R# RDATA [31:0] $end
+$var wire 1 S# HWRITE $end
+$var wire 32 T# HWDATA [31:0] $end
+$var wire 2 U# HTRANS [1:0] $end
+$var wire 3 V# HSIZE [2:0] $end
+$var wire 1 W# HRESP $end
+$var wire 1 X# HREADY $end
+$var wire 32 Y# HRDATA [31:0] $end
+$var wire 4 Z# HPROT [3:0] $end
+$var wire 3 [# HBURST [2:0] $end
+$var wire 32 \# HADDR [31:0] $end
+$var wire 1 ]# BVALID $end
+$var wire 2 ^# BRESP [1:0] $end
+$var wire 1 _# BREADY $end
+$var wire 1 `# AWVALID $end
+$var wire 3 a# AWSIZE [2:0] $end
+$var wire 1 b# AWREADY $end
+$var wire 8 c# AWLEN [7:0] $end
+$var wire 2 d# AWBURST [1:0] $end
+$var wire 32 e# AWADDR [31:0] $end
+$var wire 1 f# ARVALID $end
+$var wire 3 g# ARSIZE [2:0] $end
+$var wire 1 h# ARREADY $end
+$var wire 8 i# ARLEN [7:0] $end
+$var wire 2 j# ARBURST [1:0] $end
+$var wire 32 k# ARADDR [31:0] $end
+$scope module u_ace_controller $end
+$var wire 1 - ACLK $end
+$var wire 1 . ARESETn $end
+$var wire 32 l# cache_data [31:0] $end
+$var wire 2 m# cache_state [1:0] $end
+$var wire 1 G cpu_req_valid $end
+$var wire 1 H cpu_req_write $end
+$var wire 32 n# cpu_wdata [31:0] $end
+$var wire 32 o# memory_rdata [31:0] $end
+$var wire 2 p# snoop_op [1:0] $end
+$var wire 1 L snoop_valid $end
+$var reg 32 q# cpu_rdata [31:0] $end
+$var reg 1 -" cpu_req_ready $end
+$var reg 1 ," cpu_resp_valid $end
+$var reg 32 r# data_reg [31:0] $end
+$var reg 1 +" memory_writeback $end
+$var reg 32 s# snoop_data [31:0] $end
+$var reg 1 )" snoop_dirty $end
+$var reg 1 (" snoop_ready $end
+$var reg 1 '" snoop_resp_valid $end
+$var reg 2 t# state_reg [1:0] $end
+$upscope $end
+$scope module u_ahb_master $end
+$var wire 1 - HCLK $end
+$var wire 1 . HRESETn $end
+$var wire 32 u# addr [31:0] $end
+$var wire 3 v# size [2:0] $end
+$var wire 1 O start $end
+$var wire 32 w# wdata [31:0] $end
+$var wire 1 Q write $end
+$var wire 1 W# HRESP $end
+$var wire 1 X# HREADY $end
+$var wire 32 x# HRDATA [31:0] $end
+$var reg 32 y# HADDR [31:0] $end
+$var reg 3 z# HBURST [2:0] $end
+$var reg 4 {# HPROT [3:0] $end
+$var reg 3 |# HSIZE [2:0] $end
+$var reg 2 }# HTRANS [1:0] $end
+$var reg 32 ~# HWDATA [31:0] $end
+$var reg 1 S# HWRITE $end
+$var reg 32 !$ addr_reg [31:0] $end
+$var reg 1 &" done $end
+$var reg 1 %" error $end
+$var reg 32 "$ rdata [31:0] $end
+$var reg 3 #$ size_reg [2:0] $end
+$var reg 2 $$ state [1:0] $end
+$var reg 32 %$ wdata_reg [31:0] $end
+$var reg 1 &$ write_reg $end
+$upscope $end
+$scope module u_ahb_slave $end
+$var wire 32 '$ HADDR [31:0] $end
+$var wire 1 - HCLK $end
+$var wire 1 . HRESETn $end
+$var wire 3 ($ HSIZE [2:0] $end
+$var wire 2 )$ HTRANS [1:0] $end
+$var wire 32 *$ HWDATA [31:0] $end
+$var wire 1 S# HWRITE $end
+$var reg 32 +$ HRDATA [31:0] $end
+$var reg 1 X# HREADY $end
+$var reg 1 W# HRESP $end
+$var reg 32 ,$ saved_addr [31:0] $end
+$var reg 3 -$ saved_size [2:0] $end
+$var reg 1 .$ saved_write $end
+$var reg 3 /$ state [2:0] $end
+$var integer 32 0$ i [31:0] $end
+$upscope $end
+$scope module u_axi4_master $end
+$var wire 1 - ACLK $end
+$var wire 1 . ARESETn $end
+$var wire 32 1$ addr [31:0] $end
+$var wire 2 2$ burst_len [1:0] $end
+$var wire 1 1 rready_enable $end
+$var wire 1 2 start $end
+$var wire 128 3$ wburst_data [127:0] $end
+$var wire 16 4$ wburst_strb [15:0] $end
+$var wire 1 5 write $end
+$var wire 1 K# WREADY $end
+$var wire 1 N# RVALID $end
+$var wire 2 5$ RRESP [1:0] $end
+$var wire 1 Q# RLAST $end
+$var wire 32 6$ RDATA [31:0] $end
+$var wire 1 ]# BVALID $end
+$var wire 2 7$ BRESP [1:0] $end
+$var wire 1 b# AWREADY $end
+$var wire 1 h# ARREADY $end
+$var reg 32 8$ ARADDR [31:0] $end
+$var reg 2 9$ ARBURST [1:0] $end
+$var reg 8 :$ ARLEN [7:0] $end
+$var reg 3 ;$ ARSIZE [2:0] $end
+$var reg 1 f# ARVALID $end
+$var reg 32 <$ AWADDR [31:0] $end
+$var reg 2 =$ AWBURST [1:0] $end
+$var reg 8 >$ AWLEN [7:0] $end
+$var reg 3 ?$ AWSIZE [2:0] $end
+$var reg 1 `# AWVALID $end
+$var reg 1 _# BREADY $end
+$var reg 1 P# RREADY $end
+$var reg 32 @$ WDATA [31:0] $end
+$var reg 1 L# WLAST $end
+$var reg 4 A$ WSTRB [3:0] $end
+$var reg 1 I# WVALID $end
+$var reg 32 B$ addr_reg [31:0] $end
+$var reg 2 C$ beat_count [1:0] $end
+$var reg 1 , done $end
+$var reg 1 + error $end
+$var reg 2 D$ len_reg [1:0] $end
+$var reg 128 E$ rburst_data [127:0] $end
+$var reg 3 F$ state [2:0] $end
+$var reg 128 G$ write_data_reg [127:0] $end
+$var reg 16 H$ write_strb_reg [15:0] $end
+$upscope $end
+$scope module u_axi4_slave $end
+$var wire 1 - ACLK $end
+$var wire 32 I$ ARADDR [31:0] $end
+$var wire 2 J$ ARBURST [1:0] $end
+$var wire 1 . ARESETn $end
+$var wire 8 K$ ARLEN [7:0] $end
+$var wire 3 L$ ARSIZE [2:0] $end
+$var wire 1 f# ARVALID $end
+$var wire 32 M$ AWADDR [31:0] $end
+$var wire 2 N$ AWBURST [1:0] $end
+$var wire 8 O$ AWLEN [7:0] $end
+$var wire 3 P$ AWSIZE [2:0] $end
+$var wire 1 `# AWVALID $end
+$var wire 1 _# BREADY $end
+$var wire 1 P# RREADY $end
+$var wire 32 Q$ WDATA [31:0] $end
+$var wire 1 L# WLAST $end
+$var wire 4 R$ WSTRB [3:0] $end
+$var wire 1 I# WVALID $end
+$var wire 1 S$ wready_enable $end
+$var reg 1 h# ARREADY $end
+$var reg 1 b# AWREADY $end
+$var reg 2 T$ BRESP [1:0] $end
+$var reg 1 ]# BVALID $end
+$var reg 32 U$ RDATA [31:0] $end
+$var reg 1 Q# RLAST $end
+$var reg 2 V$ RRESP [1:0] $end
+$var reg 1 N# RVALID $end
+$var reg 1 K# WREADY $end
+$var reg 32 W$ read_addr [31:0] $end
+$var reg 8 X$ read_count [7:0] $end
+$var reg 1 Y$ read_error $end
+$var reg 8 Z$ read_len [7:0] $end
+$var reg 2 [$ state [1:0] $end
+$var reg 32 \$ write_addr [31:0] $end
+$var reg 8 ]$ write_count [7:0] $end
+$var reg 1 ^$ write_error $end
+$var reg 8 _$ write_len [7:0] $end
+$var integer 32 `$ i [31:0] $end
+$upscope $end
+$scope module u_chi_controller $end
+$var wire 1 - ACLK $end
+$var wire 1 . ARESETn $end
+$var wire 32 a$ req_addr [31:0] $end
+$var wire 4 b$ req_txn_id [3:0] $end
+$var wire 1 X req_valid $end
+$var wire 32 c$ req_wdata [31:0] $end
+$var wire 1 Z req_write $end
+$var wire 1 [ rsp_error $end
+$var wire 32 d$ rsp_rdata [31:0] $end
+$var wire 4 e$ rsp_txn_id [3:0] $end
+$var wire 1 ^ rsp_valid $end
+$var reg 1 "" completion_error $end
+$var reg 32 f$ completion_rdata [31:0] $end
+$var reg 4 g$ completion_txn_id [3:0] $end
+$var reg 1 } completion_valid $end
+$var reg 1 | completion_write $end
+$var reg 1 h$ duplicate_id $end
+$var reg 3 i$ outstanding_count [2:0] $end
+$var reg 1 z protocol_error $end
+$var reg 1 y req_accept $end
+$var reg 1 x req_ready $end
+$var reg 1 w rsp_ready $end
+$var reg 4 j$ txn_valid [3:0] $end
+$var integer 32 k$ active_count [31:0] $end
+$var integer 32 l$ free_slot [31:0] $end
+$var integer 32 m$ i [31:0] $end
+$var integer 32 n$ match_slot [31:0] $end
+$scope begin $ivl_for_loop0 $end
+$var integer 32 o$ k [31:0] $end
+$upscope $end
+$scope begin $ivl_for_loop1 $end
+$var integer 32 p$ k [31:0] $end
+$upscope $end
+$upscope $end
+$upscope $end
+$upscope $end
+$scope task main_axi_test $end
+$upscope $end
+$scope task peripheral_read_test $end
+$upscope $end
+$scope task peripheral_write_test $end
+$upscope $end
+$upscope $end
+$enddefinitions $end
+#0
+$dumpvars
+b100 p$
+b100 o$
+b11111111111111111111111111111111 n$
+bx m$
+b11111111111111111111111111111111 l$
+b0 k$
+bx j$
+bx i$
+0h$
+bx g$
+bx f$
+b0 e$
+b0 d$
+b0 c$
+b0 b$
+b0 a$
+bx `$
+bx _$
+x^$
+bx ]$
+bx \$
+bx [$
+bx Z$
+xY$
+bx X$
+bx W$
+b0 V$
+b0 U$
+b0 T$
+1S$
+b1111 R$
+b0 Q$
+b10 P$
+b0xx O$
+b1 N$
+bx M$
+b10 L$
+b0xx K$
+b1 J$
+bx I$
+bx H$
+bx G$
+bx F$
+bx E$
+bx D$
+bx C$
+bx B$
+b1111 A$
+b0 @$
+b10 ?$
+b0xx >$
+b1 =$
+bx <$
+b10 ;$
+b0xx :$
+b1 9$
+bx 8$
+b0 7$
+b0 6$
+b0 5$
+b0 4$
+b0 3$
+b0 2$
+b0 1$
+bx 0$
+bx /$
+x.$
+bx -$
+bx ,$
+bx +$
+bx *$
+bx )$
+bx ($
+bx '$
+x&$
+bx %$
+bx $$
+bx #$
+bx "$
+bx !$
+bx ~#
+bx }#
+bx |#
+bx {#
+bx z#
+bx y#
+bx x#
+b0 w#
+b10 v#
+b0 u#
+bx t#
+bx s#
+bx r#
+bx q#
+b0 p#
+b0 o#
+b0 n#
+bx m#
+bx l#
+bx k#
+b1 j#
+b0xx i#
+0h#
+b10 g#
+0f#
+bx e#
+b1 d#
+b0xx c#
+0b#
+b10 a#
+0`#
+0_#
+b0 ^#
+0]#
+bx \#
+bx [#
+bx Z#
+bx Y#
+xX#
+xW#
+bx V#
+bx U#
+bx T#
+xS#
+b0 R#
+0Q#
+0P#
+b0 O#
+0N#
+b0 M#
+0L#
+0K#
+b1111 J#
+0I#
+bx H#
+bx G#
+bx F#
+bx E#
+bx D#
+bx C#
+bx B#
+bx A#
+bx @#
+b0 ?#
+b0 >#
+b0 =#
+b0 <#
+b0 ;#
+b0 :#
+b0 9#
+b0 8#
+b0 7#
+b0 6#
+b10 5#
+b0 4#
+b0 3#
+b0 2#
+b0 1#
+bx 0#
+bx /#
+x.#
+bx -#
+bx ,#
+bx +#
+bx *#
+bx )#
+x(#
+x'#
+bx &#
+bx %#
+bx $#
+bx ##
+bx "#
+bx !#
+bx ~"
+bx }"
+bx |"
+bx {"
+bx z"
+b1111 y"
+b0 x"
+b10 w"
+b0 v"
+b1 u"
+b0 t"
+b10 s"
+b0 r"
+b1 q"
+b0 p"
+xo"
+bx n"
+0m"
+0l"
+bx k"
+bx j"
+bx i"
+bx h"
+bx g"
+bx f"
+bx e"
+bx d"
+bx c"
+bx b"
+b0 a"
+b0 `"
+b10 _"
+b0 ^"
+b0 ]"
+bx \"
+bx ["
+xZ"
+bx Y"
+bx X"
+bx W"
+bx V"
+bx U"
+bx T"
+bx S"
+bx R"
+bx Q"
+xP"
+bx O"
+xN"
+xM"
+xL"
+bx K"
+bx J"
+xI"
+bx H"
+xG"
+bx F"
+xE"
+xD"
+xC"
+bx B"
+bx A"
+x@"
+b1111 ?"
+b0 >"
+b10 ="
+b0 <"
+b1 ;"
+b0 :"
+b10 9"
+b0 8"
+b1 7"
+b0 6"
+b0 5"
+b0 4"
+b10 3"
+b0 2"
+b0 1"
+bx 0"
+bx /"
+bx ."
+0-"
+x,"
+x+"
+bx *"
+x)"
+0("
+x'"
+x&"
+x%"
+bx $"
+bx #"
+x""
+bx !"
+bx ~
+x}
+x|
+bx {
+xz
+xy
+0x
+0w
+bx v
+xu
+xt
+bx s
+bx r
+bx q
+b1111 p
+b0 o
+b10 n
+b0 m
+b1 l
+b0 k
+b10 j
+b0 i
+b1 h
+b0 g
+0f
+b0 e
+b0 d
+b10 c
+0b
+1a
+b0 `
+b0 _
+0^
+b0 ]
+b0 \
+0[
+0Z
+b0 Y
+0X
+b0 W
+b0 V
+b0 U
+b0 T
+b0 S
+b0 R
+0Q
+b0 P
+0O
+b10 N
+b0 M
+0L
+b0 K
+b0 J
+b0 I
+0H
+0G
+bx F
+0E
+b1111 D
+1C
+b0 B
+0A
+0@
+0?
+b10 >
+b0 =
+b1 <
+b0 ;
+0:
+b10 9
+b0 8
+b1 7
+b0 6
+05
+b0 4
+b0 3
+02
+11
+b0 0
+b0 /
+0.
+0-
+x,
+x+
+bx *
+x)
+x(
+bx '
+x&
+bx %
+x$
+bx #
+x"
+x!
+$end
+#5000
+1.#
+b1 K"
+b1 W"
+b1 e"
+1Z"
+b0 i#
+b0 :$
+b0 K$
+b0 k#
+b0 8$
+b0 I$
+b0 c#
+b0 >$
+b0 O$
+b0 e#
+b0 <$
+b0 M$
+1h#
+1b#
+b0 T#
+b0 ~#
+b0 *$
+b0 U#
+b0 }#
+b0 )$
+b11 Z#
+b11 {#
+b0 [#
+b0 z#
+b10 V#
+b10 |#
+b10 ($
+0S#
+b0 \#
+b0 y#
+b0 '$
+0W#
+1X#
+b0 Y#
+b0 x#
+b0 +$
+b100 p$
+b0 l$
+b100 o$
+b0 B"
+b0 }"
+b0 +#
+b0 A"
+b0 ~"
+b0 ,#
+b0 H"
+b0 |"
+b0 *#
+0@"
+0G"
+0D"
+0$
+b0 #
+b0 q
+b0 R"
+b0 "#
+b0 %
+b0 r
+b0 S"
+b0 !#
+0"
+b0 '
+b0 s
+b0 T"
+b0 {"
+0&
+0!
+1)
+1(
+0C"
+1E"
+b0 F"
+b0 z"
+b0 -#
+b1 k"
+b0 J"
+b0 V"
+b0 f"
+b0 Q"
+b0 X"
+b0 d"
+0I"
+0P"
+0M"
+1u
+0t
+b0 v
+b0 U"
+b0 c"
+0L"
+1N"
+b0 O"
+b0 Y"
+b0 b"
+0+
+0,
+b0 *
+b0 #"
+b0 C#
+b0 E$
+b0 C$
+b0 D$
+b1111111111111111 H$
+b0 G$
+b0 B$
+b0 F$
+0Y$
+0^$
+b0 X$
+b0 ]$
+b0 Z$
+b0 _$
+b0 W$
+b0 \$
+b0 [$
+0%"
+0&"
+b0 $"
+b0 D#
+b0 "$
+0&$
+b10 #$
+b0 %$
+b0 !$
+b0 $$
+b0 -$
+0.$
+b0 ,$
+b0 /$
+0+"
+0)"
+b0 *"
+b0 E#
+b0 s#
+0'"
+b0 ."
+b0 F#
+b0 q#
+0,"
+b0 0"
+b0 H#
+b0 l#
+b0 r#
+b0 /"
+b0 G#
+b0 m#
+b0 t#
+0z
+b0 {
+b0 @#
+b0 i$
+0""
+b0 !"
+b0 B#
+b0 f$
+0|
+b0 ~
+b0 A#
+b0 g$
+0}
+0y
+b0 j$
+b0 $#
+0'#
+0(#
+b0 &#
+b0 )#
+b0 ##
+b0 %#
+b0 /#
+b0 i"
+0o"
+b0 h"
+b0 n"
+b0 g"
+b0 j"
+b0 ["
+b1000000 `$
+b10000 0$
+b100 m$
+b100 0#
+b100 \"
+1-
+#10000
+0-
+#15000
+b100 \"
+b100 0#
+b100 m$
+b10000 0$
+b1000000 `$
+1-
+#20000
+0-
+#25000
+b1000000 `$
+b10000 0$
+b100 m$
+b100 0#
+b100 \"
+1-
+#30000
+0-
+#35000
+b100 \"
+b100 0#
+b100 m$
+b10000 0$
+b1000000 `$
+1-
+#40000
+0-
+#45000
+b1000000 `$
+b10000 0$
+b100 m$
+b100 0#
+b100 \"
+1-
+#50000
+1("
+1-"
+1x
+1.
+0-
+#55000
+1-
+#60000
+0-
+#65000
+1-
+#70000
+0-
+#75000
+1-
+#80000
+0-
+#85000
+1-
+#90000
+12
+b1111 4
+b1111 U
+b1111 :#
+b1111 4$
+b11011110101011011011111011101111 3
+b11011110101011011011111011101111 T
+b11011110101011011011111011101111 9#
+b11011110101011011011111011101111 3$
+15
+0-
+#95000
+1`#
+b1 F$
+b1111 H$
+b11011110101011011011111011101111 G$
+1-
+#100000
+b0 F
+02
+0-
+#105000
+1L#
+b11011110101011011011111011101111 M#
+b11011110101011011011111011101111 @$
+b11011110101011011011111011101111 Q$
+1I#
+0`#
+1K#
+0h#
+0b#
+b10 F$
+b1 [$
+1-
+#110000
+b1 F
+0-
+#115000
+1]#
+0K#
+1_#
+0I#
+0L#
+b0 M#
+b0 @$
+b0 Q$
+b10 [$
+b11 F$
+1-
+#120000
+b10 F
+0-
+#125000
+0_#
+1h#
+1b#
+0]#
+b0 F$
+1,
+b0 [$
+1-
+#130000
+b11 F
+0-
+#135000
+0,
+1-
+#140000
+12
+05
+0-
+#145000
+1f#
+b100 F$
+1-
+#150000
+b0 F
+02
+0-
+#155000
+b11011110101011011011111011101111 R#
+b11011110101011011011111011101111 6$
+b11011110101011011011111011101111 U$
+1Q#
+1N#
+0h#
+0b#
+1P#
+0f#
+b11 [$
+b101 F$
+1-
+#160000
+b1 F
+0-
+#165000
+0P#
+1h#
+1b#
+0N#
+0Q#
+b0 R#
+b0 6$
+b0 U$
+b0 F$
+1,
+b11011110101011011011111011101111 *
+b11011110101011011011111011101111 #"
+b11011110101011011011111011101111 C#
+b11011110101011011011111011101111 E$
+b0 [$
+1-
+#170000
+b10 F
+0-
+#175000
+0,
+1-
+#180000
+b0 F
+1?
+0-
+#185000
+1!
+0)
+0(
+1@"
+b1 %#
+1(#
+1-
+#190000
+1E
+b10100101101001010101101001011010 B
+b10100101101001010101101001011010 o
+b10100101101001010101101001011010 >"
+b10100101101001010101101001011010 x"
+0?
+0-
+#195000
+0!
+1D"
+b1111 B"
+b1111 }"
+b1111 +#
+b10100101101001010101101001011010 A"
+b10100101101001010101101001011010 ~"
+b10100101101001010101101001011010 ,#
+b10 %#
+b1111 &#
+b10100101101001010101101001011010 )#
+1-
+#200000
+1@
+0E
+0-
+#205000
+0E"
+1G"
+1D"
+b11 %#
+1-
+#210000
+b1 F
+0-
+#215000
+0E"
+b1 /#
+1-
+#220000
+b10 F
+0-
+#225000
+1E"
+b10 /#
+1-
+#230000
+b11 F
+0-
+#235000
+0G"
+0D"
+1&
+b100 %#
+b100 0#
+1-
+#240000
+b100 F
+0-
+#245000
+0&
+1)
+1(
+b0 %#
+b0 /#
+1-
+#250000
+0@
+0-
+#255000
+1-
+#260000
+b0 F
+1:
+0-
+#265000
+0)
+0(
+1D"
+0@"
+b10 %#
+0(#
+1-
+#270000
+1A
+0:
+0-
+#275000
+b10100101101001010101101001011010 F"
+b10100101101001010101101001011010 z"
+b10100101101001010101101001011010 -#
+0E"
+1G"
+1D"
+b11 %#
+1-
+#280000
+b1 F
+0-
+#285000
+0E"
+b1 /#
+1-
+#290000
+b10 F
+0-
+#295000
+1E"
+b10 /#
+1-
+#300000
+b11 F
+0-
+#305000
+b0 F"
+b0 z"
+b0 -#
+0G"
+0D"
+1$
+b10100101101001010101101001011010 %
+b10100101101001010101101001011010 r
+b10100101101001010101101001011010 S"
+b10100101101001010101101001011010 !#
+1"
+b101 %#
+b10100101101001010101101001011010 $#
+1-
+#310000
+b100 F
+0-
+#315000
+0$
+0"
+1)
+1(
+b0 /#
+b0 %#
+1-
+#320000
+0A
+0-

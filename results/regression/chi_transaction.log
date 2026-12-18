@@ -1,0 +1,18 @@
+====================================
+CHI TRANSACTION CONTROLLER TEST
+====================================
+TEST 1: READ REQUEST
+TEST 1: PASS - READ COMPLETION
+TEST 2: WRITE REQUEST
+TEST 2: PASS - WRITE COMPLETION
+TEST 3: MULTIPLE OUTSTANDING REQUESTS
+TEST 3: PASS - MULTIPLE TRANSACTIONS
+TEST 4: ERROR RESPONSE
+TEST 4: PASS - ERROR RESPONSE
+TEST 5: DUPLICATE TRANSACTION ID
+TEST 5: PASS - DUPLICATE ID REJECTED
+INFO: Protocol error flag detected as expected for duplicate request.
+------------------------------------
+CHI TESTS PASSED: 5 / 5
+CHI TRANSACTION CONTROLLER: PASS
+------------------------------------

@@ -1,0 +1,465 @@
+
+ /----------------------------------------------------------------------------\
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |  Copyright (C) 2012 - 2026  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |  Distributed under an ISC-like license, type "license" to see terms        |
+ \----------------------------------------------------------------------------/
+ Yosys 0.68+ (git sha1 a5af9d690, Release, GNU /usr/bin/c++ 11.4.0) [github.com/The-OpenROAD-Project/yosys at HEAD]
+
+-- Running command `
+read_verilog -sv rtl/axi4/axi4_master.sv
+hierarchy -check -top axi4_master
+proc
+opt
+check
+stat
+write_verilog synthesis/yosys/axi4_master_netlist.v
+' --
+
+1. Executing Verilog-2005 frontend: rtl/axi4/axi4_master.sv
+Parsing SystemVerilog input from `rtl/axi4/axi4_master.sv' to AST representation.
+Generating RTLIL representation for module `\axi4_master'.
+Successfully finished Verilog frontend.
+
+2. Executing HIERARCHY pass (managing design hierarchy).
+
+2.1. Analyzing design hierarchy..
+Top module:  \axi4_master
+
+2.2. Analyzing design hierarchy..
+Top module:  \axi4_master
+Removed 0 unused modules.
+
+3. Executing PROC pass (convert processes to netlists).
+
+3.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+3.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 1 switch rules as full_case in process $proc$rtl/axi4/axi4_master.sv:175$33 in module axi4_master.
+Marked 7 switch rules as full_case in process $proc$rtl/axi4/axi4_master.sv:78$3 in module axi4_master.
+Removed a total of 0 dead cases.
+
+3.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 1 redundant assignment.
+Promoted 19 assignments to connections.
+
+3.4. Executing PROC_INIT pass (extract init attributes).
+
+3.5. Executing PROC_ARST pass (detect async resets in processes).
+Found async reset \ARESETn in `\axi4_master.$proc$rtl/axi4/axi4_master.sv:78$3'.
+
+3.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~12 debug messages>
+
+3.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\axi4_master.$proc$rtl/axi4/axi4_master.sv:175$33'.
+     1/8: $1\AWVALID[0:0]
+     2/8: $1\RREADY[0:0]
+     3/8: $1\ARVALID[0:0]
+     4/8: $1\BREADY[0:0]
+     5/8: $1\WVALID[0:0]
+     6/8: $1\WLAST[0:0]
+     7/8: $1\WSTRB[3:0]
+     8/8: $1\WDATA[31:0]
+Creating decoders for process `\axi4_master.$proc$rtl/axi4/axi4_master.sv:78$3'.
+     1/15: $4$lookahead\rburst_data$2[127:0]$21
+     2/15: $3$bitselwrite$pos$rtl/axi4/axi4_master.sv:153$1[31:0]$20
+     3/15: $3$lookahead\rburst_data$2[127:0]$18
+     4/15: $2$lookahead\rburst_data$2[127:0]$10
+     5/15: $2$bitselwrite$pos$rtl/axi4/axi4_master.sv:153$1[31:0]$9
+     6/15: $1$lookahead\rburst_data$2[127:0]$8
+     7/15: $1$bitselwrite$pos$rtl/axi4/axi4_master.sv:153$1[31:0]$7
+     8/15: $0\done[0:0]
+     9/15: $0\beat_count[1:0]
+    10/15: $0\len_reg[1:0]
+    11/15: $0\write_strb_reg[15:0]
+    12/15: $0\write_data_reg[127:0]
+    13/15: $0\addr_reg[31:0]
+    14/15: $0\state[2:0]
+    15/15: $0\error[0:0]
+
+3.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `\axi4_master.\AWADDR' from process `\axi4_master.$proc$rtl/axi4/axi4_master.sv:175$33'.
+No latch inferred for signal `\axi4_master.\AWLEN' from process `\axi4_master.$proc$rtl/axi4/axi4_master.sv:175$33'.
+No latch inferred for signal `\axi4_master.\AWSIZE' from process `\axi4_master.$proc$rtl/axi4/axi4_master.sv:175$33'.
+No latch inferred for signal `\axi4_master.\AWBURST' from process `\axi4_master.$proc$rtl/axi4/axi4_master.sv:175$33'.
+No latch inferred for signal `\axi4_master.\AWVALID' from process `\axi4_master.$proc$rtl/axi4/axi4_master.sv:175$33'.
+No latch inferred for signal `\axi4_master.\WDATA' from process `\axi4_master.$proc$rtl/axi4/axi4_master.sv:175$33'.
+No latch inferred for signal `\axi4_master.\WSTRB' from process `\axi4_master.$proc$rtl/axi4/axi4_master.sv:175$33'.
+No latch inferred for signal `\axi4_master.\WLAST' from process `\axi4_master.$proc$rtl/axi4/axi4_master.sv:175$33'.
+No latch inferred for signal `\axi4_master.\WVALID' from process `\axi4_master.$proc$rtl/axi4/axi4_master.sv:175$33'.
+No latch inferred for signal `\axi4_master.\BREADY' from process `\axi4_master.$proc$rtl/axi4/axi4_master.sv:175$33'.
+No latch inferred for signal `\axi4_master.\ARADDR' from process `\axi4_master.$proc$rtl/axi4/axi4_master.sv:175$33'.
+No latch inferred for signal `\axi4_master.\ARLEN' from process `\axi4_master.$proc$rtl/axi4/axi4_master.sv:175$33'.
+No latch inferred for signal `\axi4_master.\ARSIZE' from process `\axi4_master.$proc$rtl/axi4/axi4_master.sv:175$33'.
+No latch inferred for signal `\axi4_master.\ARBURST' from process `\axi4_master.$proc$rtl/axi4/axi4_master.sv:175$33'.
+No latch inferred for signal `\axi4_master.\ARVALID' from process `\axi4_master.$proc$rtl/axi4/axi4_master.sv:175$33'.
+No latch inferred for signal `\axi4_master.\RREADY' from process `\axi4_master.$proc$rtl/axi4/axi4_master.sv:175$33'.
+
+3.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\axi4_master.\rburst_data' using process `\axi4_master.$proc$rtl/axi4/axi4_master.sv:78$3'.
+  created $adff cell `$procdff$242' with positive edge clock and positive level reset.
+Creating register for signal `\axi4_master.\done' using process `\axi4_master.$proc$rtl/axi4/axi4_master.sv:78$3'.
+  created $adff cell `$procdff$247' with positive edge clock and positive level reset.
+Creating register for signal `\axi4_master.\error' using process `\axi4_master.$proc$rtl/axi4/axi4_master.sv:78$3'.
+  created $adff cell `$procdff$252' with positive edge clock and positive level reset.
+Creating register for signal `\axi4_master.\state' using process `\axi4_master.$proc$rtl/axi4/axi4_master.sv:78$3'.
+  created $adff cell `$procdff$257' with positive edge clock and positive level reset.
+Creating register for signal `\axi4_master.\addr_reg' using process `\axi4_master.$proc$rtl/axi4/axi4_master.sv:78$3'.
+  created $adff cell `$procdff$262' with positive edge clock and positive level reset.
+Creating register for signal `\axi4_master.\write_data_reg' using process `\axi4_master.$proc$rtl/axi4/axi4_master.sv:78$3'.
+  created $adff cell `$procdff$267' with positive edge clock and positive level reset.
+Creating register for signal `\axi4_master.\write_strb_reg' using process `\axi4_master.$proc$rtl/axi4/axi4_master.sv:78$3'.
+  created $adff cell `$procdff$272' with positive edge clock and positive level reset.
+Creating register for signal `\axi4_master.\len_reg' using process `\axi4_master.$proc$rtl/axi4/axi4_master.sv:78$3'.
+  created $adff cell `$procdff$277' with positive edge clock and positive level reset.
+Creating register for signal `\axi4_master.\beat_count' using process `\axi4_master.$proc$rtl/axi4/axi4_master.sv:78$3'.
+  created $adff cell `$procdff$282' with positive edge clock and positive level reset.
+Creating register for signal `\axi4_master.$bitselwrite$pos$rtl/axi4/axi4_master.sv:153$1' using process `\axi4_master.$proc$rtl/axi4/axi4_master.sv:78$3'.
+  created $adff cell `$procdff$287' with positive edge clock and positive level reset.
+Creating register for signal `\axi4_master.$lookahead\rburst_data$2' using process `\axi4_master.$proc$rtl/axi4/axi4_master.sv:78$3'.
+  created $adff cell `$procdff$292' with positive edge clock and positive level reset.
+
+3.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+3.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 1 empty switch in `\axi4_master.$proc$rtl/axi4/axi4_master.sv:175$33'.
+Removing empty process `axi4_master.$proc$rtl/axi4/axi4_master.sv:175$33'.
+Found and cleaned up 11 empty switches in `\axi4_master.$proc$rtl/axi4/axi4_master.sv:78$3'.
+Removing empty process `axi4_master.$proc$rtl/axi4/axi4_master.sv:78$3'.
+Cleaned up 12 empty switches.
+
+3.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module axi4_master.
+<suppressed ~31 debug messages>
+
+4. Executing OPT pass (performing simple optimizations).
+
+4.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module axi4_master.
+<suppressed ~9 debug messages>
+
+4.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\axi4_master'.
+Computing hashes of 133 cells of `\axi4_master'.
+Finding duplicate cells in `\axi4_master'.
+Computing hashes of 91 cells of `\axi4_master'.
+Finding duplicate cells in `\axi4_master'.
+<suppressed ~126 debug messages>
+Removed a total of 42 cells.
+
+4.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \axi4_master..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+    dead port 1/2 on $mux $procmux$108.
+    dead port 2/2 on $mux $procmux$108.
+    dead port 2/2 on $mux $procmux$101.
+    dead port 1/2 on $mux $procmux$94.
+    dead port 2/2 on $mux $procmux$94.
+    dead port 1/2 on $mux $procmux$92.
+    dead port 2/2 on $mux $procmux$92.
+    dead port 2/2 on $mux $procmux$88.
+Removed 8 multiplexer ports.
+<suppressed ~67 debug messages>
+
+4.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \axi4_master.
+Performed a total of 0 changes.
+
+4.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\axi4_master'.
+Computing hashes of 86 cells of `\axi4_master'.
+Finding duplicate cells in `\axi4_master'.
+Removed a total of 0 cells.
+
+4.6. Executing OPT_DFF pass (perform DFF optimizations).
+Adding EN signal on $procdff$282 ($adff) from module axi4_master (D = $procmux$129_Y, Q = \beat_count).
+Adding EN signal on $procdff$272 ($adff) from module axi4_master (D = \wburst_strb, Q = \write_strb_reg).
+Adding EN signal on $procdff$252 ($adff) from module axi4_master (D = $procmux$230_Y, Q = \error).
+Adding EN signal on $procdff$262 ($adff) from module axi4_master (D = \addr, Q = \addr_reg).
+Adding EN signal on $procdff$267 ($adff) from module axi4_master (D = \wburst_data, Q = \write_data_reg).
+Adding EN signal on $procdff$242 ($adff) from module axi4_master (D = $procmux$104_Y, Q = \rburst_data).
+Adding EN signal on $procdff$257 ($adff) from module axi4_master (D = $procmux$200_Y, Q = \state).
+Adding EN signal on $procdff$277 ($adff) from module axi4_master (D = \burst_len, Q = \len_reg).
+Setting constant 1-bit at position 0 on $procdff$287 ($adff) from module axi4_master.
+Setting constant 1-bit at position 1 on $procdff$287 ($adff) from module axi4_master.
+Setting constant 1-bit at position 2 on $procdff$287 ($adff) from module axi4_master.
+Setting constant 1-bit at position 3 on $procdff$287 ($adff) from module axi4_master.
+Setting constant 1-bit at position 4 on $procdff$287 ($adff) from module axi4_master.
+Setting constant 1-bit at position 5 on $procdff$287 ($adff) from module axi4_master.
+Setting constant 1-bit at position 6 on $procdff$287 ($adff) from module axi4_master.
+Setting constant 1-bit at position 7 on $procdff$287 ($adff) from module axi4_master.
+Setting constant 1-bit at position 8 on $procdff$287 ($adff) from module axi4_master.
+Setting constant 1-bit at position 9 on $procdff$287 ($adff) from module axi4_master.
+Setting constant 1-bit at position 10 on $procdff$287 ($adff) from module axi4_master.
+Setting constant 1-bit at position 11 on $procdff$287 ($adff) from module axi4_master.
+Setting constant 1-bit at position 12 on $procdff$287 ($adff) from module axi4_master.
+Setting constant 1-bit at position 13 on $procdff$287 ($adff) from module axi4_master.
+Setting constant 1-bit at position 14 on $procdff$287 ($adff) from module axi4_master.
+Setting constant 1-bit at position 15 on $procdff$287 ($adff) from module axi4_master.
+Setting constant 1-bit at position 16 on $procdff$287 ($adff) from module axi4_master.
+Setting constant 1-bit at position 17 on $procdff$287 ($adff) from module axi4_master.
+Setting constant 1-bit at position 18 on $procdff$287 ($adff) from module axi4_master.
+Setting constant 1-bit at position 19 on $procdff$287 ($adff) from module axi4_master.
+Setting constant 1-bit at position 20 on $procdff$287 ($adff) from module axi4_master.
+Setting constant 1-bit at position 21 on $procdff$287 ($adff) from module axi4_master.
+Setting constant 1-bit at position 22 on $procdff$287 ($adff) from module axi4_master.
+Setting constant 1-bit at position 23 on $procdff$287 ($adff) from module axi4_master.
+Setting constant 1-bit at position 24 on $procdff$287 ($adff) from module axi4_master.
+Setting constant 1-bit at position 25 on $procdff$287 ($adff) from module axi4_master.
+Setting constant 1-bit at position 26 on $procdff$287 ($adff) from module axi4_master.
+Setting constant 1-bit at position 27 on $procdff$287 ($adff) from module axi4_master.
+Setting constant 1-bit at position 28 on $procdff$287 ($adff) from module axi4_master.
+Setting constant 1-bit at position 29 on $procdff$287 ($adff) from module axi4_master.
+Setting constant 1-bit at position 30 on $procdff$287 ($adff) from module axi4_master.
+Setting constant 1-bit at position 31 on $procdff$287 ($adff) from module axi4_master.
+Setting constant 1-bit at position 0 on $procdff$292 ($adff) from module axi4_master.
+Setting constant 1-bit at position 1 on $procdff$292 ($adff) from module axi4_master.
+Setting constant 1-bit at position 2 on $procdff$292 ($adff) from module axi4_master.
+Setting constant 1-bit at position 3 on $procdff$292 ($adff) from module axi4_master.
+Setting constant 1-bit at position 4 on $procdff$292 ($adff) from module axi4_master.
+Setting constant 1-bit at position 5 on $procdff$292 ($adff) from module axi4_master.
+Setting constant 1-bit at position 6 on $procdff$292 ($adff) from module axi4_master.
+Setting constant 1-bit at position 7 on $procdff$292 ($adff) from module axi4_master.
+Setting constant 1-bit at position 8 on $procdff$292 ($adff) from module axi4_master.
+Setting constant 1-bit at position 9 on $procdff$292 ($adff) from module axi4_master.
+Setting constant 1-bit at position 10 on $procdff$292 ($adff) from module axi4_master.
+Setting constant 1-bit at position 11 on $procdff$292 ($adff) from module axi4_master.
+Setting constant 1-bit at position 12 on $procdff$292 ($adff) from module axi4_master.
+Setting constant 1-bit at position 13 on $procdff$292 ($adff) from module axi4_master.
+Setting constant 1-bit at position 14 on $procdff$292 ($adff) from module axi4_master.
+Setting constant 1-bit at position 15 on $procdff$292 ($adff) from module axi4_master.
+Setting constant 1-bit at position 16 on $procdff$292 ($adff) from module axi4_master.
+Setting constant 1-bit at position 17 on $procdff$292 ($adff) from module axi4_master.
+Setting constant 1-bit at position 18 on $procdff$292 ($adff) from module axi4_master.
+Setting constant 1-bit at position 19 on $procdff$292 ($adff) from module axi4_master.
+Setting constant 1-bit at position 20 on $procdff$292 ($adff) from module axi4_master.
+Setting constant 1-bit at position 21 on $procdff$292 ($adff) from module axi4_master.
+Setting constant 1-bit at position 22 on $procdff$292 ($adff) from module axi4_master.
+Setting constant 1-bit at position 23 on $procdff$292 ($adff) from module axi4_master.
+Setting constant 1-bit at position 24 on $procdff$292 ($adff) from module axi4_master.
+Setting constant 1-bit at position 25 on $procdff$292 ($adff) from module axi4_master.
+Setting constant 1-bit at position 26 on $procdff$292 ($adff) from module axi4_master.
+Setting constant 1-bit at position 27 on $procdff$292 ($adff) from module axi4_master.
+Setting constant 1-bit at position 28 on $procdff$292 ($adff) from module axi4_master.
+Setting constant 1-bit at position 29 on $procdff$292 ($adff) from module axi4_master.
+Setting constant 1-bit at position 30 on $procdff$292 ($adff) from module axi4_master.
+Setting constant 1-bit at position 31 on $procdff$292 ($adff) from module axi4_master.
+Setting constant 1-bit at position 32 on $procdff$292 ($adff) from module axi4_master.
+Setting constant 1-bit at position 33 on $procdff$292 ($adff) from module axi4_master.
+Setting constant 1-bit at position 34 on $procdff$292 ($adff) from module axi4_master.
+Setting constant 1-bit at position 35 on $procdff$292 ($adff) from module axi4_master.
+Setting constant 1-bit at position 36 on $procdff$292 ($adff) from module axi4_master.
+Setting constant 1-bit at position 37 on $procdff$292 ($adff) from module axi4_master.
+Setting constant 1-bit at position 38 on $procdff$292 ($adff) from module axi4_master.
+Setting constant 1-bit at position 39 on $procdff$292 ($adff) from module axi4_master.
+Setting constant 1-bit at position 40 on $procdff$292 ($adff) from module axi4_master.
+Setting constant 1-bit at position 41 on $procdff$292 ($adff) from module axi4_master.
+Setting constant 1-bit at position 42 on $procdff$292 ($adff) from module axi4_master.
+Setting constant 1-bit at position 43 on $procdff$292 ($adff) from module axi4_master.
+Setting constant 1-bit at position 44 on $procdff$292 ($adff) from module axi4_master.
+Setting constant 1-bit at position 45 on $procdff$292 ($adff) from module axi4_master.
+Setting constant 1-bit at position 46 on $procdff$292 ($adff) from module axi4_master.
+Setting constant 1-bit at position 47 on $procdff$292 ($adff) from module axi4_master.
+Setting constant 1-bit at position 48 on $procdff$292 ($adff) from module axi4_master.
+Setting constant 1-bit at position 49 on $procdff$292 ($adff) from module axi4_master.
+Setting constant 1-bit at position 50 on $procdff$292 ($adff) from module axi4_master.
+Setting constant 1-bit at position 51 on $procdff$292 ($adff) from module axi4_master.
+Setting constant 1-bit at position 52 on $procdff$292 ($adff) from module axi4_master.
+Setting constant 1-bit at position 53 on $procdff$292 ($adff) from module axi4_master.
+Setting constant 1-bit at position 54 on $procdff$292 ($adff) from module axi4_master.
+Setting constant 1-bit at position 55 on $procdff$292 ($adff) from module axi4_master.
+Setting constant 1-bit at position 56 on $procdff$292 ($adff) from module axi4_master.
+Setting constant 1-bit at position 57 on $procdff$292 ($adff) from module axi4_master.
+Setting constant 1-bit at position 58 on $procdff$292 ($adff) from module axi4_master.
+Setting constant 1-bit at position 59 on $procdff$292 ($adff) from module axi4_master.
+Setting constant 1-bit at position 60 on $procdff$292 ($adff) from module axi4_master.
+Setting constant 1-bit at position 61 on $procdff$292 ($adff) from module axi4_master.
+Setting constant 1-bit at position 62 on $procdff$292 ($adff) from module axi4_master.
+Setting constant 1-bit at position 63 on $procdff$292 ($adff) from module axi4_master.
+Setting constant 1-bit at position 64 on $procdff$292 ($adff) from module axi4_master.
+Setting constant 1-bit at position 65 on $procdff$292 ($adff) from module axi4_master.
+Setting constant 1-bit at position 66 on $procdff$292 ($adff) from module axi4_master.
+Setting constant 1-bit at position 67 on $procdff$292 ($adff) from module axi4_master.
+Setting constant 1-bit at position 68 on $procdff$292 ($adff) from module axi4_master.
+Setting constant 1-bit at position 69 on $procdff$292 ($adff) from module axi4_master.
+Setting constant 1-bit at position 70 on $procdff$292 ($adff) from module axi4_master.
+Setting constant 1-bit at position 71 on $procdff$292 ($adff) from module axi4_master.
+Setting constant 1-bit at position 72 on $procdff$292 ($adff) from module axi4_master.
+Setting constant 1-bit at position 73 on $procdff$292 ($adff) from module axi4_master.
+Setting constant 1-bit at position 74 on $procdff$292 ($adff) from module axi4_master.
+Setting constant 1-bit at position 75 on $procdff$292 ($adff) from module axi4_master.
+Setting constant 1-bit at position 76 on $procdff$292 ($adff) from module axi4_master.
+Setting constant 1-bit at position 77 on $procdff$292 ($adff) from module axi4_master.
+Setting constant 1-bit at position 78 on $procdff$292 ($adff) from module axi4_master.
+Setting constant 1-bit at position 79 on $procdff$292 ($adff) from module axi4_master.
+Setting constant 1-bit at position 80 on $procdff$292 ($adff) from module axi4_master.
+Setting constant 1-bit at position 81 on $procdff$292 ($adff) from module axi4_master.
+Setting constant 1-bit at position 82 on $procdff$292 ($adff) from module axi4_master.
+Setting constant 1-bit at position 83 on $procdff$292 ($adff) from module axi4_master.
+Setting constant 1-bit at position 84 on $procdff$292 ($adff) from module axi4_master.
+Setting constant 1-bit at position 85 on $procdff$292 ($adff) from module axi4_master.
+Setting constant 1-bit at position 86 on $procdff$292 ($adff) from module axi4_master.
+Setting constant 1-bit at position 87 on $procdff$292 ($adff) from module axi4_master.
+Setting constant 1-bit at position 88 on $procdff$292 ($adff) from module axi4_master.
+Setting constant 1-bit at position 89 on $procdff$292 ($adff) from module axi4_master.
+Setting constant 1-bit at position 90 on $procdff$292 ($adff) from module axi4_master.
+Setting constant 1-bit at position 91 on $procdff$292 ($adff) from module axi4_master.
+Setting constant 1-bit at position 92 on $procdff$292 ($adff) from module axi4_master.
+Setting constant 1-bit at position 93 on $procdff$292 ($adff) from module axi4_master.
+Setting constant 1-bit at position 94 on $procdff$292 ($adff) from module axi4_master.
+Setting constant 1-bit at position 95 on $procdff$292 ($adff) from module axi4_master.
+Setting constant 1-bit at position 96 on $procdff$292 ($adff) from module axi4_master.
+Setting constant 1-bit at position 97 on $procdff$292 ($adff) from module axi4_master.
+Setting constant 1-bit at position 98 on $procdff$292 ($adff) from module axi4_master.
+Setting constant 1-bit at position 99 on $procdff$292 ($adff) from module axi4_master.
+Setting constant 1-bit at position 100 on $procdff$292 ($adff) from module axi4_master.
+Setting constant 1-bit at position 101 on $procdff$292 ($adff) from module axi4_master.
+Setting constant 1-bit at position 102 on $procdff$292 ($adff) from module axi4_master.
+Setting constant 1-bit at position 103 on $procdff$292 ($adff) from module axi4_master.
+Setting constant 1-bit at position 104 on $procdff$292 ($adff) from module axi4_master.
+Setting constant 1-bit at position 105 on $procdff$292 ($adff) from module axi4_master.
+Setting constant 1-bit at position 106 on $procdff$292 ($adff) from module axi4_master.
+Setting constant 1-bit at position 107 on $procdff$292 ($adff) from module axi4_master.
+Setting constant 1-bit at position 108 on $procdff$292 ($adff) from module axi4_master.
+Setting constant 1-bit at position 109 on $procdff$292 ($adff) from module axi4_master.
+Setting constant 1-bit at position 110 on $procdff$292 ($adff) from module axi4_master.
+Setting constant 1-bit at position 111 on $procdff$292 ($adff) from module axi4_master.
+Setting constant 1-bit at position 112 on $procdff$292 ($adff) from module axi4_master.
+Setting constant 1-bit at position 113 on $procdff$292 ($adff) from module axi4_master.
+Setting constant 1-bit at position 114 on $procdff$292 ($adff) from module axi4_master.
+Setting constant 1-bit at position 115 on $procdff$292 ($adff) from module axi4_master.
+Setting constant 1-bit at position 116 on $procdff$292 ($adff) from module axi4_master.
+Setting constant 1-bit at position 117 on $procdff$292 ($adff) from module axi4_master.
+Setting constant 1-bit at position 118 on $procdff$292 ($adff) from module axi4_master.
+Setting constant 1-bit at position 119 on $procdff$292 ($adff) from module axi4_master.
+Setting constant 1-bit at position 120 on $procdff$292 ($adff) from module axi4_master.
+Setting constant 1-bit at position 121 on $procdff$292 ($adff) from module axi4_master.
+Setting constant 1-bit at position 122 on $procdff$292 ($adff) from module axi4_master.
+Setting constant 1-bit at position 123 on $procdff$292 ($adff) from module axi4_master.
+Setting constant 1-bit at position 124 on $procdff$292 ($adff) from module axi4_master.
+Setting constant 1-bit at position 125 on $procdff$292 ($adff) from module axi4_master.
+Setting constant 1-bit at position 126 on $procdff$292 ($adff) from module axi4_master.
+Setting constant 1-bit at position 127 on $procdff$292 ($adff) from module axi4_master.
+
+4.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \axi4_master..
+Removed 12 unused cells and 159 unused wires.
+<suppressed ~15 debug messages>
+
+4.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module axi4_master.
+<suppressed ~3 debug messages>
+
+4.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+4.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \axi4_master..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~51 debug messages>
+
+4.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \axi4_master.
+Performed a total of 0 changes.
+
+4.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\axi4_master'.
+Computing hashes of 102 cells of `\axi4_master'.
+Finding duplicate cells in `\axi4_master'.
+Computing hashes of 90 cells of `\axi4_master'.
+Finding duplicate cells in `\axi4_master'.
+<suppressed ~36 debug messages>
+Removed a total of 12 cells.
+
+4.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \axi4_master..
+Removed 0 unused cells and 12 unused wires.
+<suppressed ~1 debug messages>
+
+4.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module axi4_master.
+
+4.16. Rerunning OPT passes. (Maybe there is more to do..)
+
+4.17. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \axi4_master..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~51 debug messages>
+
+4.18. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \axi4_master.
+Performed a total of 0 changes.
+
+4.19. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\axi4_master'.
+Computing hashes of 90 cells of `\axi4_master'.
+Finding duplicate cells in `\axi4_master'.
+Removed a total of 0 cells.
+
+4.20. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.21. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \axi4_master..
+
+4.22. Executing OPT_EXPR pass (perform const folding).
+Optimizing module axi4_master.
+
+4.23. Finished fast OPT passes. (There is nothing left to do.)
+
+5. Executing CHECK pass (checking for obvious problems).
+Checking module axi4_master...
+Found and reported 0 problems.
+
+6. Printing statistics.
+
+=== axi4_master ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      116 wires
+     1854 wire bits
+       43 public wires
+      670 public wire bits
+       37 ports
+      487 port bits
+       90 cells
+        1   $add
+        1   $adff
+        8   $adffe
+        1   $and
+        6   $eq
+        5   $logic_and
+        1   $logic_not
+       33   $mux
+       11   $ne
+        1   $neg
+        1   $not
+        1   $or
+        5   $pmux
+        6   $reduce_and
+        5   $reduce_bool
+        2   $shift
+        2   $shiftx
+
+7. Executing Verilog backend.
+
+7.1. Executing BMUXMAP pass.
+
+7.2. Executing DEMUXMAP pass.
+Dumping module `\axi4_master'.
+
+End of script. Logfile hash: c3538144ba, time: 0.07s, user: 0.02s, system: 0.04s, MEM: 25.75 MB peak
+Yosys 0.68+ (git sha1 a5af9d690, Release, GNU /usr/bin/c++ 11.4.0) [github.com/The-OpenROAD-Project/yosys at HEAD]
+Time spent: 31% 2x read_verilog (0 sec), 16% 3x opt_dff (0 sec), ...

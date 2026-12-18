@@ -1,0 +1,17 @@
+# Simulation executables
+*.out
+*.vvp
+
+# Temporary files
+*.tmp
+*.bak
+*~
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Editor and OS files
+.vscode/
+.idea/
+.DS_Store

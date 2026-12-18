@@ -1,0 +1,1 @@
+rtl/axi4/axi4_slave.sv:213: warning: @* is sensitive to all 64 words in array 'memory'.

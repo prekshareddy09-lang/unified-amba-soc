@@ -1,0 +1,16 @@
+VCD info: dumpfile sim/waves/axi4_backpressure_wave.vcd opened for output.
+
+TEST: WRITE DATA BACKPRESSURE
+STALL 1: WVALID=1 WREADY=0 WDATA=11111111
+STALL 2: WVALID=1 WREADY=0 WDATA=11111111
+STALL 3: WVALID=1 WREADY=0 WDATA=11111111
+Backpressure released.
+TEST: PASS
+WVALID remained HIGH during backpressure.
+WREADY remained LOW for three cycles.
+WDATA, WSTRB and WLAST remained stable.
+Four-beat write completed successfully.
+
+========================================
+WRITE BACKPRESSURE TESTS PASSED: 1 / 1
+========================================

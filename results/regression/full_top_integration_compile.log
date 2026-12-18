@@ -1,0 +1,8 @@
+rtl/unified_amba_soc_top.sv:2: warning: timescale for unified_amba_soc_top inherited from another file.
+rtl/bridges/ahb_lite_to_apb4/ahb_lite_to_apb4_bridge.sv:2: ...: The inherited timescale is here.
+rtl/axi4/axi4_slave.sv:213: warning: @* is sensitive to all 64 words in array 'memory'.
+rtl/ahb_lite/ahb_lite_slave.sv:143: warning: @* is sensitive to all 16 words in array 'memory'.
+rtl/chi/chi_transaction_controller.sv:66: warning: @* is sensitive to all 4 words in array 'txn_ids'.
+rtl/chi/chi_transaction_controller.sv:80: warning: @* is sensitive to all 4 words in array 'txn_ids'.
+rtl/apb4/apb4_slave.sv:127: warning: @* is sensitive to all 4 words in array 'registers'.
+rtl/apb4/apb4_slave.sv:127: warning: @* is sensitive to all 4 words in array 'registers'.

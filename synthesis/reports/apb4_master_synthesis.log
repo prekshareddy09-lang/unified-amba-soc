@@ -1,0 +1,262 @@
+
+ /----------------------------------------------------------------------------\
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |  Copyright (C) 2012 - 2026  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |  Distributed under an ISC-like license, type "license" to see terms        |
+ \----------------------------------------------------------------------------/
+ Yosys 0.68+ (git sha1 a5af9d690, Release, GNU /usr/bin/c++ 11.4.0) [github.com/The-OpenROAD-Project/yosys at HEAD]
+
+-- Running command `
+read_verilog -sv rtl/apb4/apb4_master.sv
+hierarchy -check -top apb4_master
+proc
+opt
+check
+stat
+write_verilog synthesis/yosys/apb4_master_netlist.v
+' --
+
+1. Executing Verilog-2005 frontend: rtl/apb4/apb4_master.sv
+Parsing SystemVerilog input from `rtl/apb4/apb4_master.sv' to AST representation.
+Generating RTLIL representation for module `\apb4_master'.
+Successfully finished Verilog frontend.
+
+2. Executing HIERARCHY pass (managing design hierarchy).
+
+2.1. Analyzing design hierarchy..
+Top module:  \apb4_master
+
+2.2. Analyzing design hierarchy..
+Top module:  \apb4_master
+Removed 0 unused modules.
+
+3. Executing PROC pass (convert processes to netlists).
+
+3.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+3.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 1 switch rules as full_case in process $proc$rtl/apb4/apb4_master.sv:123$4 in module apb4_master.
+Marked 2 switch rules as full_case in process $proc$rtl/apb4/apb4_master.sv:51$1 in module apb4_master.
+Removed a total of 0 dead cases.
+
+3.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 1 redundant assignment.
+Promoted 6 assignments to connections.
+
+3.4. Executing PROC_INIT pass (extract init attributes).
+
+3.5. Executing PROC_ARST pass (detect async resets in processes).
+Found async reset \PRESETn in `\apb4_master.$proc$rtl/apb4/apb4_master.sv:51$1'.
+
+3.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~5 debug messages>
+
+3.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\apb4_master.$proc$rtl/apb4/apb4_master.sv:123$4'.
+     1/2: $1\PENABLE[0:0]
+     2/2: $1\PSEL[0:0]
+Creating decoders for process `\apb4_master.$proc$rtl/apb4/apb4_master.sv:51$1'.
+     1/8: $0\done[0:0]
+     2/8: $0\write_reg[0:0]
+     3/8: $0\strb_reg[3:0]
+     4/8: $0\wdata_reg[31:0]
+     5/8: $0\addr_reg[31:0]
+     6/8: $0\state[1:0]
+     7/8: $0\error[0:0]
+     8/8: $0\rdata[31:0]
+
+3.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `\apb4_master.\PSEL' from process `\apb4_master.$proc$rtl/apb4/apb4_master.sv:123$4'.
+No latch inferred for signal `\apb4_master.\PENABLE' from process `\apb4_master.$proc$rtl/apb4/apb4_master.sv:123$4'.
+No latch inferred for signal `\apb4_master.\PWRITE' from process `\apb4_master.$proc$rtl/apb4/apb4_master.sv:123$4'.
+No latch inferred for signal `\apb4_master.\PADDR' from process `\apb4_master.$proc$rtl/apb4/apb4_master.sv:123$4'.
+No latch inferred for signal `\apb4_master.\PWDATA' from process `\apb4_master.$proc$rtl/apb4/apb4_master.sv:123$4'.
+No latch inferred for signal `\apb4_master.\PSTRB' from process `\apb4_master.$proc$rtl/apb4/apb4_master.sv:123$4'.
+
+3.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\apb4_master.\rdata' using process `\apb4_master.$proc$rtl/apb4/apb4_master.sv:51$1'.
+  created $adff cell `$procdff$73' with positive edge clock and positive level reset.
+Creating register for signal `\apb4_master.\done' using process `\apb4_master.$proc$rtl/apb4/apb4_master.sv:51$1'.
+  created $adff cell `$procdff$78' with positive edge clock and positive level reset.
+Creating register for signal `\apb4_master.\error' using process `\apb4_master.$proc$rtl/apb4/apb4_master.sv:51$1'.
+  created $adff cell `$procdff$83' with positive edge clock and positive level reset.
+Creating register for signal `\apb4_master.\state' using process `\apb4_master.$proc$rtl/apb4/apb4_master.sv:51$1'.
+  created $adff cell `$procdff$88' with positive edge clock and positive level reset.
+Creating register for signal `\apb4_master.\addr_reg' using process `\apb4_master.$proc$rtl/apb4/apb4_master.sv:51$1'.
+  created $adff cell `$procdff$93' with positive edge clock and positive level reset.
+Creating register for signal `\apb4_master.\wdata_reg' using process `\apb4_master.$proc$rtl/apb4/apb4_master.sv:51$1'.
+  created $adff cell `$procdff$98' with positive edge clock and positive level reset.
+Creating register for signal `\apb4_master.\strb_reg' using process `\apb4_master.$proc$rtl/apb4/apb4_master.sv:51$1'.
+  created $adff cell `$procdff$103' with positive edge clock and positive level reset.
+Creating register for signal `\apb4_master.\write_reg' using process `\apb4_master.$proc$rtl/apb4/apb4_master.sv:51$1'.
+  created $adff cell `$procdff$108' with positive edge clock and positive level reset.
+
+3.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+3.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 1 empty switch in `\apb4_master.$proc$rtl/apb4/apb4_master.sv:123$4'.
+Removing empty process `apb4_master.$proc$rtl/apb4/apb4_master.sv:123$4'.
+Found and cleaned up 4 empty switches in `\apb4_master.$proc$rtl/apb4/apb4_master.sv:51$1'.
+Removing empty process `apb4_master.$proc$rtl/apb4/apb4_master.sv:51$1'.
+Cleaned up 5 empty switches.
+
+3.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module apb4_master.
+<suppressed ~23 debug messages>
+
+4. Executing OPT pass (performing simple optimizations).
+
+4.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module apb4_master.
+
+4.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\apb4_master'.
+Computing hashes of 53 cells of `\apb4_master'.
+Finding duplicate cells in `\apb4_master'.
+Computing hashes of 35 cells of `\apb4_master'.
+Finding duplicate cells in `\apb4_master'.
+<suppressed ~54 debug messages>
+Removed a total of 18 cells.
+
+4.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \apb4_master..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~31 debug messages>
+
+4.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \apb4_master.
+    New ctrl vector for $pmux cell $procmux$9: $auto$opt_reduce.cc:137:opt_pmux$110
+  Optimizing cells in module \apb4_master.
+Performed a total of 1 changes.
+
+4.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\apb4_master'.
+Computing hashes of 36 cells of `\apb4_master'.
+Finding duplicate cells in `\apb4_master'.
+Removed a total of 0 cells.
+
+4.6. Executing OPT_DFF pass (perform DFF optimizations).
+Adding EN signal on $procdff$93 ($adff) from module apb4_master (D = \addr, Q = \addr_reg).
+Adding EN signal on $procdff$108 ($adff) from module apb4_master (D = \write, Q = \write_reg).
+Adding EN signal on $procdff$73 ($adff) from module apb4_master (D = \PRDATA, Q = \rdata).
+Adding EN signal on $procdff$88 ($adff) from module apb4_master (D = $procmux$48_Y, Q = \state).
+Adding EN signal on $procdff$98 ($adff) from module apb4_master (D = \wdata, Q = \wdata_reg).
+Adding EN signal on $procdff$103 ($adff) from module apb4_master (D = \strb, Q = \strb_reg).
+Adding EN signal on $procdff$83 ($adff) from module apb4_master (D = $procmux$57_Y, Q = \error).
+
+4.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \apb4_master..
+Removed 14 unused cells and 69 unused wires.
+<suppressed ~15 debug messages>
+
+4.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module apb4_master.
+<suppressed ~1 debug messages>
+
+4.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+4.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \apb4_master..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~15 debug messages>
+
+4.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \apb4_master.
+Performed a total of 0 changes.
+
+4.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\apb4_master'.
+Computing hashes of 35 cells of `\apb4_master'.
+Finding duplicate cells in `\apb4_master'.
+Computing hashes of 30 cells of `\apb4_master'.
+Finding duplicate cells in `\apb4_master'.
+<suppressed ~15 debug messages>
+Removed a total of 5 cells.
+
+4.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \apb4_master..
+Removed 0 unused cells and 5 unused wires.
+<suppressed ~1 debug messages>
+
+4.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module apb4_master.
+
+4.16. Rerunning OPT passes. (Maybe there is more to do..)
+
+4.17. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \apb4_master..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~15 debug messages>
+
+4.18. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \apb4_master.
+Performed a total of 0 changes.
+
+4.19. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\apb4_master'.
+Computing hashes of 30 cells of `\apb4_master'.
+Finding duplicate cells in `\apb4_master'.
+Removed a total of 0 cells.
+
+4.20. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.21. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \apb4_master..
+
+4.22. Executing OPT_EXPR pass (perform const folding).
+Optimizing module apb4_master.
+
+4.23. Finished fast OPT passes. (There is nothing left to do.)
+
+5. Executing CHECK pass (checking for obvious problems).
+Checking module apb4_master...
+Found and reported 0 problems.
+
+6. Printing statistics.
+
+=== apb4_master ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       44 wires
+      305 wire bits
+       24 public wires
+      282 public wire bits
+       19 ports
+      211 port bits
+       30 cells
+        1   $adff
+        7   $adffe
+        2   $eq
+        1   $logic_not
+        8   $mux
+        2   $ne
+        1   $not
+        2   $pmux
+        4   $reduce_and
+        1   $reduce_bool
+        1   $reduce_or
+
+7. Executing Verilog backend.
+
+7.1. Executing BMUXMAP pass.
+
+7.2. Executing DEMUXMAP pass.
+Dumping module `\apb4_master'.
+
+End of script. Logfile hash: f9a9ffd20f, time: 0.02s, user: 0.02s, system: 0.01s, MEM: 23.75 MB peak
+Yosys 0.68+ (git sha1 a5af9d690, Release, GNU /usr/bin/c++ 11.4.0) [github.com/The-OpenROAD-Project/yosys at HEAD]
+Time spent: 21% 2x read_verilog (0 sec), 13% 4x opt_merge (0 sec), ...

@@ -1,0 +1,3 @@
+tb/tests/axi4_backpressure_tb.sv:1: warning: timescale for axi4_backpressure_tb inherited from another file.
+rtl/axi4/axi4_slave.sv:2: ...: The inherited timescale is here.
+rtl/axi4/axi4_slave.sv:213: warning: @* is sensitive to all 64 words in array 'memory'.

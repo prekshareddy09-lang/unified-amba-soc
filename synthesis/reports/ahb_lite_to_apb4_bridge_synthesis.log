@@ -1,0 +1,341 @@
+
+ /----------------------------------------------------------------------------\
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |  Copyright (C) 2012 - 2026  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |  Distributed under an ISC-like license, type "license" to see terms        |
+ \----------------------------------------------------------------------------/
+ Yosys 0.68+ (git sha1 a5af9d690, Release, GNU /usr/bin/c++ 11.4.0) [github.com/The-OpenROAD-Project/yosys at HEAD]
+
+-- Running command `
+read_verilog -sv rtl/bridges/ahb_lite_to_apb4/ahb_lite_to_apb4_bridge.sv
+hierarchy -check -top ahb_lite_to_apb4_bridge
+proc
+opt
+check
+stat
+write_verilog synthesis/yosys/ahb_lite_to_apb4_bridge_netlist.v
+' --
+
+1. Executing Verilog-2005 frontend: rtl/bridges/ahb_lite_to_apb4/ahb_lite_to_apb4_bridge.sv
+Parsing SystemVerilog input from `rtl/bridges/ahb_lite_to_apb4/ahb_lite_to_apb4_bridge.sv' to AST representation.
+Generating RTLIL representation for module `\ahb_lite_to_apb4_bridge'.
+Successfully finished Verilog frontend.
+
+2. Executing HIERARCHY pass (managing design hierarchy).
+
+2.1. Analyzing design hierarchy..
+Top module:  \ahb_lite_to_apb4_bridge
+
+2.2. Analyzing design hierarchy..
+Top module:  \ahb_lite_to_apb4_bridge
+Removed 0 unused modules.
+
+3. Executing PROC pass (convert processes to netlists).
+
+3.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+3.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 8 switch rules as full_case in process $proc$rtl/bridges/ahb_lite_to_apb4/ahb_lite_to_apb4_bridge.sv:162$28 in module ahb_lite_to_apb4_bridge.
+Marked 2 switch rules as full_case in process $proc$rtl/bridges/ahb_lite_to_apb4/ahb_lite_to_apb4_bridge.sv:124$17 in module ahb_lite_to_apb4_bridge.
+Removed 1 dead cases from process $proc$rtl/bridges/ahb_lite_to_apb4/ahb_lite_to_apb4_bridge.sv:90$15 in module ahb_lite_to_apb4_bridge.
+Marked 2 switch rules as full_case in process $proc$rtl/bridges/ahb_lite_to_apb4/ahb_lite_to_apb4_bridge.sv:90$15 in module ahb_lite_to_apb4_bridge.
+Marked 5 switch rules as full_case in process $proc$rtl/bridges/ahb_lite_to_apb4/ahb_lite_to_apb4_bridge.sv:63$1 in module ahb_lite_to_apb4_bridge.
+Removed a total of 1 dead cases.
+
+3.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 0 redundant assignments.
+Promoted 12 assignments to connections.
+
+3.4. Executing PROC_INIT pass (extract init attributes).
+
+3.5. Executing PROC_ARST pass (detect async resets in processes).
+Found async reset \HRESETn in `\ahb_lite_to_apb4_bridge.$proc$rtl/bridges/ahb_lite_to_apb4/ahb_lite_to_apb4_bridge.sv:162$28'.
+
+3.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~19 debug messages>
+
+3.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\ahb_lite_to_apb4_bridge.$proc$rtl/bridges/ahb_lite_to_apb4/ahb_lite_to_apb4_bridge.sv:162$28'.
+     1/6: $0\size_reg[2:0]
+     2/6: $0\write_reg[0:0]
+     3/6: $0\read_data_reg[31:0]
+     4/6: $0\wdata_reg[31:0]
+     5/6: $0\addr_reg[31:0]
+     6/6: $0\state[2:0]
+Creating decoders for process `\ahb_lite_to_apb4_bridge.$proc$rtl/bridges/ahb_lite_to_apb4/ahb_lite_to_apb4_bridge.sv:124$17'.
+     1/4: $2\PENABLE[0:0]
+     2/4: $2\PSEL[0:0]
+     3/4: $1\PENABLE[0:0]
+     4/4: $1\PSEL[0:0]
+Creating decoders for process `\ahb_lite_to_apb4_bridge.$proc$rtl/bridges/ahb_lite_to_apb4/ahb_lite_to_apb4_bridge.sv:90$15'.
+     1/2: $2\strb[3:0]
+     2/2: $1\strb[3:0]
+Creating decoders for process `\ahb_lite_to_apb4_bridge.$proc$rtl/bridges/ahb_lite_to_apb4/ahb_lite_to_apb4_bridge.sv:63$1'.
+     1/5: $5\transfer_error[0:0]
+     2/5: $4\transfer_error[0:0]
+     3/5: $3\transfer_error[0:0]
+     4/5: $2\transfer_error[0:0]
+     5/5: $1\transfer_error[0:0]
+
+3.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `\ahb_lite_to_apb4_bridge.\HRDATA' from process `\ahb_lite_to_apb4_bridge.$proc$rtl/bridges/ahb_lite_to_apb4/ahb_lite_to_apb4_bridge.sv:124$17'.
+No latch inferred for signal `\ahb_lite_to_apb4_bridge.\HREADYOUT' from process `\ahb_lite_to_apb4_bridge.$proc$rtl/bridges/ahb_lite_to_apb4/ahb_lite_to_apb4_bridge.sv:124$17'.
+No latch inferred for signal `\ahb_lite_to_apb4_bridge.\HRESP' from process `\ahb_lite_to_apb4_bridge.$proc$rtl/bridges/ahb_lite_to_apb4/ahb_lite_to_apb4_bridge.sv:124$17'.
+No latch inferred for signal `\ahb_lite_to_apb4_bridge.\PSEL' from process `\ahb_lite_to_apb4_bridge.$proc$rtl/bridges/ahb_lite_to_apb4/ahb_lite_to_apb4_bridge.sv:124$17'.
+No latch inferred for signal `\ahb_lite_to_apb4_bridge.\PENABLE' from process `\ahb_lite_to_apb4_bridge.$proc$rtl/bridges/ahb_lite_to_apb4/ahb_lite_to_apb4_bridge.sv:124$17'.
+No latch inferred for signal `\ahb_lite_to_apb4_bridge.\PWRITE' from process `\ahb_lite_to_apb4_bridge.$proc$rtl/bridges/ahb_lite_to_apb4/ahb_lite_to_apb4_bridge.sv:124$17'.
+No latch inferred for signal `\ahb_lite_to_apb4_bridge.\PADDR' from process `\ahb_lite_to_apb4_bridge.$proc$rtl/bridges/ahb_lite_to_apb4/ahb_lite_to_apb4_bridge.sv:124$17'.
+No latch inferred for signal `\ahb_lite_to_apb4_bridge.\PWDATA' from process `\ahb_lite_to_apb4_bridge.$proc$rtl/bridges/ahb_lite_to_apb4/ahb_lite_to_apb4_bridge.sv:124$17'.
+No latch inferred for signal `\ahb_lite_to_apb4_bridge.\PSTRB' from process `\ahb_lite_to_apb4_bridge.$proc$rtl/bridges/ahb_lite_to_apb4/ahb_lite_to_apb4_bridge.sv:124$17'.
+No latch inferred for signal `\ahb_lite_to_apb4_bridge.\strb' from process `\ahb_lite_to_apb4_bridge.$proc$rtl/bridges/ahb_lite_to_apb4/ahb_lite_to_apb4_bridge.sv:90$15'.
+No latch inferred for signal `\ahb_lite_to_apb4_bridge.\transfer_valid' from process `\ahb_lite_to_apb4_bridge.$proc$rtl/bridges/ahb_lite_to_apb4/ahb_lite_to_apb4_bridge.sv:63$1'.
+No latch inferred for signal `\ahb_lite_to_apb4_bridge.\transfer_error' from process `\ahb_lite_to_apb4_bridge.$proc$rtl/bridges/ahb_lite_to_apb4/ahb_lite_to_apb4_bridge.sv:63$1'.
+
+3.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\ahb_lite_to_apb4_bridge.\state' using process `\ahb_lite_to_apb4_bridge.$proc$rtl/bridges/ahb_lite_to_apb4/ahb_lite_to_apb4_bridge.sv:162$28'.
+  created $adff cell `$procdff$216' with positive edge clock and positive level reset.
+Creating register for signal `\ahb_lite_to_apb4_bridge.\addr_reg' using process `\ahb_lite_to_apb4_bridge.$proc$rtl/bridges/ahb_lite_to_apb4/ahb_lite_to_apb4_bridge.sv:162$28'.
+  created $adff cell `$procdff$221' with positive edge clock and positive level reset.
+Creating register for signal `\ahb_lite_to_apb4_bridge.\wdata_reg' using process `\ahb_lite_to_apb4_bridge.$proc$rtl/bridges/ahb_lite_to_apb4/ahb_lite_to_apb4_bridge.sv:162$28'.
+  created $adff cell `$procdff$226' with positive edge clock and positive level reset.
+Creating register for signal `\ahb_lite_to_apb4_bridge.\read_data_reg' using process `\ahb_lite_to_apb4_bridge.$proc$rtl/bridges/ahb_lite_to_apb4/ahb_lite_to_apb4_bridge.sv:162$28'.
+  created $adff cell `$procdff$231' with positive edge clock and positive level reset.
+Creating register for signal `\ahb_lite_to_apb4_bridge.\write_reg' using process `\ahb_lite_to_apb4_bridge.$proc$rtl/bridges/ahb_lite_to_apb4/ahb_lite_to_apb4_bridge.sv:162$28'.
+  created $adff cell `$procdff$236' with positive edge clock and positive level reset.
+Creating register for signal `\ahb_lite_to_apb4_bridge.\size_reg' using process `\ahb_lite_to_apb4_bridge.$proc$rtl/bridges/ahb_lite_to_apb4/ahb_lite_to_apb4_bridge.sv:162$28'.
+  created $adff cell `$procdff$241' with positive edge clock and positive level reset.
+
+3.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+3.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 10 empty switches in `\ahb_lite_to_apb4_bridge.$proc$rtl/bridges/ahb_lite_to_apb4/ahb_lite_to_apb4_bridge.sv:162$28'.
+Removing empty process `ahb_lite_to_apb4_bridge.$proc$rtl/bridges/ahb_lite_to_apb4/ahb_lite_to_apb4_bridge.sv:162$28'.
+Found and cleaned up 2 empty switches in `\ahb_lite_to_apb4_bridge.$proc$rtl/bridges/ahb_lite_to_apb4/ahb_lite_to_apb4_bridge.sv:124$17'.
+Removing empty process `ahb_lite_to_apb4_bridge.$proc$rtl/bridges/ahb_lite_to_apb4/ahb_lite_to_apb4_bridge.sv:124$17'.
+Found and cleaned up 2 empty switches in `\ahb_lite_to_apb4_bridge.$proc$rtl/bridges/ahb_lite_to_apb4/ahb_lite_to_apb4_bridge.sv:90$15'.
+Removing empty process `ahb_lite_to_apb4_bridge.$proc$rtl/bridges/ahb_lite_to_apb4/ahb_lite_to_apb4_bridge.sv:90$15'.
+Found and cleaned up 5 empty switches in `\ahb_lite_to_apb4_bridge.$proc$rtl/bridges/ahb_lite_to_apb4/ahb_lite_to_apb4_bridge.sv:63$1'.
+Removing empty process `ahb_lite_to_apb4_bridge.$proc$rtl/bridges/ahb_lite_to_apb4/ahb_lite_to_apb4_bridge.sv:63$1'.
+Cleaned up 19 empty switches.
+
+3.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module ahb_lite_to_apb4_bridge.
+<suppressed ~24 debug messages>
+
+4. Executing OPT pass (performing simple optimizations).
+
+4.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module ahb_lite_to_apb4_bridge.
+
+4.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\ahb_lite_to_apb4_bridge'.
+Computing hashes of 113 cells of `\ahb_lite_to_apb4_bridge'.
+Finding duplicate cells in `\ahb_lite_to_apb4_bridge'.
+Computing hashes of 91 cells of `\ahb_lite_to_apb4_bridge'.
+Finding duplicate cells in `\ahb_lite_to_apb4_bridge'.
+Computing hashes of 90 cells of `\ahb_lite_to_apb4_bridge'.
+Finding duplicate cells in `\ahb_lite_to_apb4_bridge'.
+<suppressed ~69 debug messages>
+Removed a total of 23 cells.
+
+4.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \ahb_lite_to_apb4_bridge..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+    dead port 1/2 on $mux $procmux$178.
+    dead port 1/2 on $mux $procmux$175.
+    dead port 1/2 on $mux $procmux$172.
+    dead port 2/2 on $mux $procmux$160.
+    dead port 1/2 on $mux $procmux$144.
+    dead port 1/2 on $mux $procmux$138.
+    dead port 2/2 on $mux $procmux$207.
+    dead port 2/2 on $mux $procmux$201.
+    dead port 1/2 on $mux $procmux$199.
+    dead port 2/2 on $mux $procmux$192.
+    dead port 1/2 on $mux $procmux$190.
+    dead port 2/2 on $mux $procmux$180.
+    dead port 1/2 on $mux $procmux$187.
+Removed 13 multiplexer ports.
+<suppressed ~64 debug messages>
+
+4.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \ahb_lite_to_apb4_bridge.
+Performed a total of 0 changes.
+
+4.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\ahb_lite_to_apb4_bridge'.
+Computing hashes of 77 cells of `\ahb_lite_to_apb4_bridge'.
+Finding duplicate cells in `\ahb_lite_to_apb4_bridge'.
+Computing hashes of 72 cells of `\ahb_lite_to_apb4_bridge'.
+Finding duplicate cells in `\ahb_lite_to_apb4_bridge'.
+Computing hashes of 68 cells of `\ahb_lite_to_apb4_bridge'.
+Finding duplicate cells in `\ahb_lite_to_apb4_bridge'.
+<suppressed ~27 debug messages>
+Removed a total of 9 cells.
+
+4.6. Executing OPT_DFF pass (perform DFF optimizations).
+Adding EN signal on $procdff$236 ($adff) from module ahb_lite_to_apb4_bridge (D = $procmux$57_Y, Q = \write_reg).
+Adding EN signal on $procdff$226 ($adff) from module ahb_lite_to_apb4_bridge (D = \HWDATA, Q = \wdata_reg).
+Adding EN signal on $procdff$216 ($adff) from module ahb_lite_to_apb4_bridge (D = $procmux$105_Y, Q = \state).
+Adding EN signal on $procdff$231 ($adff) from module ahb_lite_to_apb4_bridge (D = \PRDATA, Q = \read_data_reg).
+Adding EN signal on $procdff$241 ($adff) from module ahb_lite_to_apb4_bridge (D = $procmux$40_Y, Q = \size_reg).
+Adding EN signal on $procdff$221 ($adff) from module ahb_lite_to_apb4_bridge (D = $procmux$95_Y, Q = \addr_reg).
+
+4.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \ahb_lite_to_apb4_bridge..
+Removed 8 unused cells and 139 unused wires.
+<suppressed ~9 debug messages>
+
+4.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module ahb_lite_to_apb4_bridge.
+<suppressed ~3 debug messages>
+
+4.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+4.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \ahb_lite_to_apb4_bridge..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~58 debug messages>
+
+4.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \ahb_lite_to_apb4_bridge.
+    New ctrl vector for $pmux cell $procmux$95: $auto$opt_reduce.cc:137:opt_pmux$267
+    New ctrl vector for $pmux cell $procmux$57: $auto$opt_reduce.cc:137:opt_pmux$269
+    New ctrl vector for $pmux cell $procmux$40: $auto$opt_reduce.cc:137:opt_pmux$271
+  Optimizing cells in module \ahb_lite_to_apb4_bridge.
+Performed a total of 3 changes.
+
+4.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\ahb_lite_to_apb4_bridge'.
+Computing hashes of 72 cells of `\ahb_lite_to_apb4_bridge'.
+Finding duplicate cells in `\ahb_lite_to_apb4_bridge'.
+Computing hashes of 68 cells of `\ahb_lite_to_apb4_bridge'.
+Finding duplicate cells in `\ahb_lite_to_apb4_bridge'.
+<suppressed ~12 debug messages>
+Removed a total of 4 cells.
+
+4.13. Executing OPT_DFF pass (perform DFF optimizations).
+Adding EN signal on $auto$ff.cc:337:slice$242 ($adffe) from module ahb_lite_to_apb4_bridge (D = $0\write_reg[0:0], Q = \write_reg).
+Adding EN signal on $auto$ff.cc:337:slice$260 ($adffe) from module ahb_lite_to_apb4_bridge (D = $0\size_reg[2:0], Q = \size_reg).
+Adding EN signal on $auto$ff.cc:337:slice$263 ($adffe) from module ahb_lite_to_apb4_bridge (D = $0\addr_reg[31:0], Q = \addr_reg).
+
+4.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \ahb_lite_to_apb4_bridge..
+Removed 0 unused cells and 4 unused wires.
+<suppressed ~1 debug messages>
+
+4.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module ahb_lite_to_apb4_bridge.
+
+4.16. Rerunning OPT passes. (Maybe there is more to do..)
+
+4.17. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \ahb_lite_to_apb4_bridge..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~43 debug messages>
+
+4.18. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \ahb_lite_to_apb4_bridge.
+Performed a total of 0 changes.
+
+4.19. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\ahb_lite_to_apb4_bridge'.
+Computing hashes of 77 cells of `\ahb_lite_to_apb4_bridge'.
+Finding duplicate cells in `\ahb_lite_to_apb4_bridge'.
+Computing hashes of 73 cells of `\ahb_lite_to_apb4_bridge'.
+Finding duplicate cells in `\ahb_lite_to_apb4_bridge'.
+Computing hashes of 71 cells of `\ahb_lite_to_apb4_bridge'.
+Finding duplicate cells in `\ahb_lite_to_apb4_bridge'.
+<suppressed ~18 debug messages>
+Removed a total of 6 cells.
+
+4.20. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.21. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \ahb_lite_to_apb4_bridge..
+Removed 0 unused cells and 6 unused wires.
+<suppressed ~1 debug messages>
+
+4.22. Executing OPT_EXPR pass (perform const folding).
+Optimizing module ahb_lite_to_apb4_bridge.
+
+4.23. Rerunning OPT passes. (Maybe there is more to do..)
+
+4.24. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \ahb_lite_to_apb4_bridge..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~43 debug messages>
+
+4.25. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \ahb_lite_to_apb4_bridge.
+Performed a total of 0 changes.
+
+4.26. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\ahb_lite_to_apb4_bridge'.
+Computing hashes of 71 cells of `\ahb_lite_to_apb4_bridge'.
+Finding duplicate cells in `\ahb_lite_to_apb4_bridge'.
+Removed a total of 0 cells.
+
+4.27. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.28. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \ahb_lite_to_apb4_bridge..
+
+4.29. Executing OPT_EXPR pass (perform const folding).
+Optimizing module ahb_lite_to_apb4_bridge.
+
+4.30. Finished fast OPT passes. (There is nothing left to do.)
+
+5. Executing CHECK pass (checking for obvious problems).
+Checking module ahb_lite_to_apb4_bridge...
+Found and reported 0 problems.
+
+6. Printing statistics.
+
+=== ahb_lite_to_apb4_bridge ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       89 wires
+      502 wire bits
+       31 public wires
+      325 public wire bits
+       22 ports
+      216 port bits
+       71 cells
+        6   $adffe
+       13   $eq
+        1   $gt
+        5   $logic_and
+        3   $logic_not
+        3   $logic_or
+       24   $mux
+        4   $ne
+        2   $not
+        3   $pmux
+        3   $reduce_and
+        3   $reduce_bool
+        1   $reduce_or
+
+7. Executing Verilog backend.
+
+7.1. Executing BMUXMAP pass.
+
+7.2. Executing DEMUXMAP pass.
+Dumping module `\ahb_lite_to_apb4_bridge'.
+
+End of script. Logfile hash: 785a56483d, time: 0.03s, user: 0.03s, system: 0.01s, MEM: 24.25 MB peak
+Yosys 0.68+ (git sha1 a5af9d690, Release, GNU /usr/bin/c++ 11.4.0) [github.com/The-OpenROAD-Project/yosys at HEAD]
+Time spent: 30% 2x read_verilog (0 sec), 13% 4x opt_clean (0 sec), ...

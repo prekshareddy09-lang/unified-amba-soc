@@ -1,0 +1,524 @@
+
+ /----------------------------------------------------------------------------\
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |  Copyright (C) 2012 - 2026  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |  Distributed under an ISC-like license, type "license" to see terms        |
+ \----------------------------------------------------------------------------/
+ Yosys 0.68+ (git sha1 a5af9d690, Release, GNU /usr/bin/c++ 11.4.0) [github.com/The-OpenROAD-Project/yosys at HEAD]
+
+-- Running command `
+read_verilog -sv rtl/chi/chi_transaction_controller.sv
+hierarchy -check -top chi_transaction_controller
+proc
+opt
+check
+stat
+write_verilog synthesis/yosys/chi_transaction_controller_netlist.v
+' --
+
+1. Executing Verilog-2005 frontend: rtl/chi/chi_transaction_controller.sv
+Parsing SystemVerilog input from `rtl/chi/chi_transaction_controller.sv' to AST representation.
+Generating RTLIL representation for module `\chi_transaction_controller'.
+Warning: Replacing memory \txn_wdata with list of registers. See rtl/chi/chi_transaction_controller.sv:115
+Warning: Replacing memory \txn_addr with list of registers. See rtl/chi/chi_transaction_controller.sv:114
+Warning: Replacing memory \txn_write with list of registers. See rtl/chi/chi_transaction_controller.sv:113
+Warning: Replacing memory \txn_ids with list of registers. See rtl/chi/chi_transaction_controller.sv:112
+Successfully finished Verilog frontend.
+
+2. Executing HIERARCHY pass (managing design hierarchy).
+
+2.1. Analyzing design hierarchy..
+Top module:  \chi_transaction_controller
+
+2.2. Analyzing design hierarchy..
+Top module:  \chi_transaction_controller
+Removed 0 unused modules.
+
+3. Executing PROC pass (convert processes to netlists).
+
+3.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+3.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Removed 1 dead cases from process $proc$rtl/chi/chi_transaction_controller.sv:96$53 in module chi_transaction_controller.
+Marked 9 switch rules as full_case in process $proc$rtl/chi/chi_transaction_controller.sv:96$53 in module chi_transaction_controller.
+Marked 4 switch rules as full_case in process $proc$rtl/chi/chi_transaction_controller.sv:76$35 in module chi_transaction_controller.
+Marked 12 switch rules as full_case in process $proc$rtl/chi/chi_transaction_controller.sv:58$13 in module chi_transaction_controller.
+Removed a total of 1 dead cases.
+
+3.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 3 redundant assignments.
+Promoted 23 assignments to connections.
+
+3.4. Executing PROC_INIT pass (extract init attributes).
+
+3.5. Executing PROC_ARST pass (detect async resets in processes).
+Found async reset \ARESETn in `\chi_transaction_controller.$proc$rtl/chi/chi_transaction_controller.sv:96$53'.
+
+3.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~26 debug messages>
+
+3.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\chi_transaction_controller.$proc$rtl/chi/chi_transaction_controller.sv:96$53'.
+     1/53: $0\outstanding_count[2:0]
+     2/53: $3$mem2reg_rd$\txn_write$rtl/chi/chi_transaction_controller.sv:142$12_DATA[0:0]$113
+     3/53: $2$mem2reg_rd$\txn_write$rtl/chi/chi_transaction_controller.sv:142$12_DATA[0:0]$104
+     4/53: $2$mem2reg_rd$\txn_write$rtl/chi/chi_transaction_controller.sv:142$12_ADDR[1:0]$103
+     5/53: $3$lookahead\txn_valid$52[3:0]$105
+     6/53: $2$bitselwrite$pos$rtl/chi/chi_transaction_controller.sv:138$7[31:0]$102
+     7/53: $2$mem2reg_wr$\txn_wdata$rtl/chi/chi_transaction_controller.sv:128$11_ADDR[1:0]$89
+     8/53: $2$mem2reg_wr$\txn_wdata$rtl/chi/chi_transaction_controller.sv:128$11_DATA[31:0]$90
+     9/53: $2$mem2reg_wr$\txn_addr$rtl/chi/chi_transaction_controller.sv:127$10_ADDR[1:0]$87
+    10/53: $2$mem2reg_wr$\txn_addr$rtl/chi/chi_transaction_controller.sv:127$10_DATA[31:0]$88
+    11/53: $2$mem2reg_wr$\txn_write$rtl/chi/chi_transaction_controller.sv:126$9_ADDR[1:0]$85
+    12/53: $2$mem2reg_wr$\txn_write$rtl/chi/chi_transaction_controller.sv:126$9_DATA[0:0]$86
+    13/53: $2$mem2reg_wr$\txn_ids$rtl/chi/chi_transaction_controller.sv:125$8_ADDR[1:0]$83
+    14/53: $2$mem2reg_wr$\txn_ids$rtl/chi/chi_transaction_controller.sv:125$8_DATA[3:0]$84
+    15/53: $2$lookahead\txn_valid$52[3:0]$91
+    16/53: $2$bitselwrite$pos$rtl/chi/chi_transaction_controller.sv:124$6[31:0]$82
+    17/53: $1$lookahead\txn_valid$52[3:0]$80
+    18/53: $1$mem2reg_rd$\txn_write$rtl/chi/chi_transaction_controller.sv:142$12_DATA[0:0]$79
+    19/53: $1$mem2reg_rd$\txn_write$rtl/chi/chi_transaction_controller.sv:142$12_ADDR[1:0]$78
+    20/53: $1$bitselwrite$pos$rtl/chi/chi_transaction_controller.sv:138$7[31:0]$69
+    21/53: $1$mem2reg_wr$\txn_wdata$rtl/chi/chi_transaction_controller.sv:128$11_DATA[31:0]$77
+    22/53: $1$mem2reg_wr$\txn_wdata$rtl/chi/chi_transaction_controller.sv:128$11_ADDR[1:0]$76
+    23/53: $1$mem2reg_wr$\txn_addr$rtl/chi/chi_transaction_controller.sv:127$10_DATA[31:0]$75
+    24/53: $1$mem2reg_wr$\txn_addr$rtl/chi/chi_transaction_controller.sv:127$10_ADDR[1:0]$74
+    25/53: $1$mem2reg_wr$\txn_write$rtl/chi/chi_transaction_controller.sv:126$9_DATA[0:0]$73
+    26/53: $1$mem2reg_wr$\txn_write$rtl/chi/chi_transaction_controller.sv:126$9_ADDR[1:0]$72
+    27/53: $1$mem2reg_wr$\txn_ids$rtl/chi/chi_transaction_controller.sv:125$8_DATA[3:0]$71
+    28/53: $1$mem2reg_wr$\txn_ids$rtl/chi/chi_transaction_controller.sv:125$8_ADDR[1:0]$70
+    29/53: $1$bitselwrite$pos$rtl/chi/chi_transaction_controller.sv:124$6[31:0]$68
+    30/53: $0\completion_valid[0:0]
+    31/53: $0\req_accept[0:0]
+    32/53: $1\i[31:0]
+    33/53: $0\txn_wdata[3][31:0]
+    34/53: $0\txn_wdata[2][31:0]
+    35/53: $0\txn_wdata[1][31:0]
+    36/53: $0\txn_wdata[0][31:0]
+    37/53: $0\txn_addr[3][31:0]
+    38/53: $0\txn_addr[2][31:0]
+    39/53: $0\txn_addr[1][31:0]
+    40/53: $0\txn_addr[0][31:0]
+    41/53: $0\txn_write[3][0:0]
+    42/53: $0\txn_write[2][0:0]
+    43/53: $0\txn_write[1][0:0]
+    44/53: $0\txn_write[0][0:0]
+    45/53: $0\txn_ids[3][3:0]
+    46/53: $0\txn_ids[2][3:0]
+    47/53: $0\txn_ids[1][3:0]
+    48/53: $0\txn_ids[0][3:0]
+    49/53: $0\protocol_error[0:0]
+    50/53: $0\completion_error[0:0]
+    51/53: $0\completion_rdata[31:0]
+    52/53: $0\completion_write[0:0]
+    53/53: $0\completion_txn_id[3:0]
+Creating decoders for process `\chi_transaction_controller.$proc$rtl/chi/chi_transaction_controller.sv:86$45'.
+Creating decoders for process `\chi_transaction_controller.$proc$rtl/chi/chi_transaction_controller.sv:76$35'.
+     1/4: $4\match_slot[31:0]
+     2/4: $3\match_slot[31:0]
+     3/4: $2\match_slot[31:0]
+     4/4: $1\match_slot[31:0]
+Creating decoders for process `\chi_transaction_controller.$proc$rtl/chi/chi_transaction_controller.sv:58$13'.
+     1/16: $4\free_slot[31:0]
+     2/16: $8\duplicate_id[0:0]
+     3/16: $7\duplicate_id[0:0]
+     4/16: $4\active_count[31:0]
+     5/16: $3\free_slot[31:0]
+     6/16: $6\duplicate_id[0:0]
+     7/16: $5\duplicate_id[0:0]
+     8/16: $3\active_count[31:0]
+     9/16: $2\free_slot[31:0]
+    10/16: $4\duplicate_id[0:0]
+    11/16: $3\duplicate_id[0:0]
+    12/16: $2\active_count[31:0]
+    13/16: $1\free_slot[31:0]
+    14/16: $2\duplicate_id[0:0]
+    15/16: $1\duplicate_id[0:0]
+    16/16: $1\active_count[31:0]
+
+3.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `\chi_transaction_controller.\req_ready' from process `\chi_transaction_controller.$proc$rtl/chi/chi_transaction_controller.sv:86$45'.
+No latch inferred for signal `\chi_transaction_controller.\rsp_ready' from process `\chi_transaction_controller.$proc$rtl/chi/chi_transaction_controller.sv:86$45'.
+No latch inferred for signal `\chi_transaction_controller.\match_slot' from process `\chi_transaction_controller.$proc$rtl/chi/chi_transaction_controller.sv:76$35'.
+No latch inferred for signal `\chi_transaction_controller.$fordecl_block$3.k' from process `\chi_transaction_controller.$proc$rtl/chi/chi_transaction_controller.sv:76$35'.
+No latch inferred for signal `\chi_transaction_controller.\free_slot' from process `\chi_transaction_controller.$proc$rtl/chi/chi_transaction_controller.sv:58$13'.
+No latch inferred for signal `\chi_transaction_controller.\active_count' from process `\chi_transaction_controller.$proc$rtl/chi/chi_transaction_controller.sv:58$13'.
+No latch inferred for signal `\chi_transaction_controller.\duplicate_id' from process `\chi_transaction_controller.$proc$rtl/chi/chi_transaction_controller.sv:58$13'.
+No latch inferred for signal `\chi_transaction_controller.$fordecl_block$1.k' from process `\chi_transaction_controller.$proc$rtl/chi/chi_transaction_controller.sv:58$13'.
+
+3.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\chi_transaction_controller.\i' using process `\chi_transaction_controller.$proc$rtl/chi/chi_transaction_controller.sv:96$53'.
+  created $adff cell `$procdff$382' with positive edge clock and positive level reset.
+Creating register for signal `\chi_transaction_controller.\req_accept' using process `\chi_transaction_controller.$proc$rtl/chi/chi_transaction_controller.sv:96$53'.
+  created $adff cell `$procdff$387' with positive edge clock and positive level reset.
+Creating register for signal `\chi_transaction_controller.\completion_valid' using process `\chi_transaction_controller.$proc$rtl/chi/chi_transaction_controller.sv:96$53'.
+  created $adff cell `$procdff$392' with positive edge clock and positive level reset.
+Creating register for signal `\chi_transaction_controller.\completion_txn_id' using process `\chi_transaction_controller.$proc$rtl/chi/chi_transaction_controller.sv:96$53'.
+  created $adff cell `$procdff$397' with positive edge clock and positive level reset.
+Creating register for signal `\chi_transaction_controller.\completion_write' using process `\chi_transaction_controller.$proc$rtl/chi/chi_transaction_controller.sv:96$53'.
+  created $adff cell `$procdff$402' with positive edge clock and positive level reset.
+Creating register for signal `\chi_transaction_controller.\completion_rdata' using process `\chi_transaction_controller.$proc$rtl/chi/chi_transaction_controller.sv:96$53'.
+  created $adff cell `$procdff$407' with positive edge clock and positive level reset.
+Creating register for signal `\chi_transaction_controller.\completion_error' using process `\chi_transaction_controller.$proc$rtl/chi/chi_transaction_controller.sv:96$53'.
+  created $adff cell `$procdff$412' with positive edge clock and positive level reset.
+Creating register for signal `\chi_transaction_controller.\outstanding_count' using process `\chi_transaction_controller.$proc$rtl/chi/chi_transaction_controller.sv:96$53'.
+  created $adff cell `$procdff$417' with positive edge clock and positive level reset.
+Creating register for signal `\chi_transaction_controller.\protocol_error' using process `\chi_transaction_controller.$proc$rtl/chi/chi_transaction_controller.sv:96$53'.
+  created $adff cell `$procdff$422' with positive edge clock and positive level reset.
+Creating register for signal `\chi_transaction_controller.\txn_valid' using process `\chi_transaction_controller.$proc$rtl/chi/chi_transaction_controller.sv:96$53'.
+  created $adff cell `$procdff$427' with positive edge clock and positive level reset.
+Creating register for signal `\chi_transaction_controller.$bitselwrite$pos$rtl/chi/chi_transaction_controller.sv:124$6' using process `\chi_transaction_controller.$proc$rtl/chi/chi_transaction_controller.sv:96$53'.
+  created $adff cell `$procdff$432' with positive edge clock and positive level reset.
+Creating register for signal `\chi_transaction_controller.$bitselwrite$pos$rtl/chi/chi_transaction_controller.sv:138$7' using process `\chi_transaction_controller.$proc$rtl/chi/chi_transaction_controller.sv:96$53'.
+  created $adff cell `$procdff$437' with positive edge clock and positive level reset.
+Creating register for signal `\chi_transaction_controller.\txn_ids[0]' using process `\chi_transaction_controller.$proc$rtl/chi/chi_transaction_controller.sv:96$53'.
+  created $adff cell `$procdff$442' with positive edge clock and positive level reset.
+Creating register for signal `\chi_transaction_controller.\txn_ids[1]' using process `\chi_transaction_controller.$proc$rtl/chi/chi_transaction_controller.sv:96$53'.
+  created $adff cell `$procdff$447' with positive edge clock and positive level reset.
+Creating register for signal `\chi_transaction_controller.\txn_ids[2]' using process `\chi_transaction_controller.$proc$rtl/chi/chi_transaction_controller.sv:96$53'.
+  created $adff cell `$procdff$452' with positive edge clock and positive level reset.
+Creating register for signal `\chi_transaction_controller.\txn_ids[3]' using process `\chi_transaction_controller.$proc$rtl/chi/chi_transaction_controller.sv:96$53'.
+  created $adff cell `$procdff$457' with positive edge clock and positive level reset.
+Creating register for signal `\chi_transaction_controller.\txn_write[0]' using process `\chi_transaction_controller.$proc$rtl/chi/chi_transaction_controller.sv:96$53'.
+  created $adff cell `$procdff$462' with positive edge clock and positive level reset.
+Creating register for signal `\chi_transaction_controller.\txn_write[1]' using process `\chi_transaction_controller.$proc$rtl/chi/chi_transaction_controller.sv:96$53'.
+  created $adff cell `$procdff$467' with positive edge clock and positive level reset.
+Creating register for signal `\chi_transaction_controller.\txn_write[2]' using process `\chi_transaction_controller.$proc$rtl/chi/chi_transaction_controller.sv:96$53'.
+  created $adff cell `$procdff$472' with positive edge clock and positive level reset.
+Creating register for signal `\chi_transaction_controller.\txn_write[3]' using process `\chi_transaction_controller.$proc$rtl/chi/chi_transaction_controller.sv:96$53'.
+  created $adff cell `$procdff$477' with positive edge clock and positive level reset.
+Creating register for signal `\chi_transaction_controller.\txn_addr[0]' using process `\chi_transaction_controller.$proc$rtl/chi/chi_transaction_controller.sv:96$53'.
+  created $adff cell `$procdff$482' with positive edge clock and positive level reset.
+Creating register for signal `\chi_transaction_controller.\txn_addr[1]' using process `\chi_transaction_controller.$proc$rtl/chi/chi_transaction_controller.sv:96$53'.
+  created $adff cell `$procdff$487' with positive edge clock and positive level reset.
+Creating register for signal `\chi_transaction_controller.\txn_addr[2]' using process `\chi_transaction_controller.$proc$rtl/chi/chi_transaction_controller.sv:96$53'.
+  created $adff cell `$procdff$492' with positive edge clock and positive level reset.
+Creating register for signal `\chi_transaction_controller.\txn_addr[3]' using process `\chi_transaction_controller.$proc$rtl/chi/chi_transaction_controller.sv:96$53'.
+  created $adff cell `$procdff$497' with positive edge clock and positive level reset.
+Creating register for signal `\chi_transaction_controller.\txn_wdata[0]' using process `\chi_transaction_controller.$proc$rtl/chi/chi_transaction_controller.sv:96$53'.
+  created $adff cell `$procdff$502' with positive edge clock and positive level reset.
+Creating register for signal `\chi_transaction_controller.\txn_wdata[1]' using process `\chi_transaction_controller.$proc$rtl/chi/chi_transaction_controller.sv:96$53'.
+  created $adff cell `$procdff$507' with positive edge clock and positive level reset.
+Creating register for signal `\chi_transaction_controller.\txn_wdata[2]' using process `\chi_transaction_controller.$proc$rtl/chi/chi_transaction_controller.sv:96$53'.
+  created $adff cell `$procdff$512' with positive edge clock and positive level reset.
+Creating register for signal `\chi_transaction_controller.\txn_wdata[3]' using process `\chi_transaction_controller.$proc$rtl/chi/chi_transaction_controller.sv:96$53'.
+  created $adff cell `$procdff$517' with positive edge clock and positive level reset.
+Creating register for signal `\chi_transaction_controller.$mem2reg_wr$\txn_ids$rtl/chi/chi_transaction_controller.sv:125$8_ADDR' using process `\chi_transaction_controller.$proc$rtl/chi/chi_transaction_controller.sv:96$53'.
+  created $adff cell `$procdff$522' with positive edge clock and positive level reset.
+Creating register for signal `\chi_transaction_controller.$mem2reg_wr$\txn_ids$rtl/chi/chi_transaction_controller.sv:125$8_DATA' using process `\chi_transaction_controller.$proc$rtl/chi/chi_transaction_controller.sv:96$53'.
+  created $adff cell `$procdff$527' with positive edge clock and positive level reset.
+Creating register for signal `\chi_transaction_controller.$mem2reg_wr$\txn_write$rtl/chi/chi_transaction_controller.sv:126$9_ADDR' using process `\chi_transaction_controller.$proc$rtl/chi/chi_transaction_controller.sv:96$53'.
+  created $adff cell `$procdff$532' with positive edge clock and positive level reset.
+Creating register for signal `\chi_transaction_controller.$mem2reg_wr$\txn_write$rtl/chi/chi_transaction_controller.sv:126$9_DATA' using process `\chi_transaction_controller.$proc$rtl/chi/chi_transaction_controller.sv:96$53'.
+  created $adff cell `$procdff$537' with positive edge clock and positive level reset.
+Creating register for signal `\chi_transaction_controller.$mem2reg_wr$\txn_addr$rtl/chi/chi_transaction_controller.sv:127$10_ADDR' using process `\chi_transaction_controller.$proc$rtl/chi/chi_transaction_controller.sv:96$53'.
+  created $adff cell `$procdff$542' with positive edge clock and positive level reset.
+Creating register for signal `\chi_transaction_controller.$mem2reg_wr$\txn_addr$rtl/chi/chi_transaction_controller.sv:127$10_DATA' using process `\chi_transaction_controller.$proc$rtl/chi/chi_transaction_controller.sv:96$53'.
+  created $adff cell `$procdff$547' with positive edge clock and positive level reset.
+Creating register for signal `\chi_transaction_controller.$mem2reg_wr$\txn_wdata$rtl/chi/chi_transaction_controller.sv:128$11_ADDR' using process `\chi_transaction_controller.$proc$rtl/chi/chi_transaction_controller.sv:96$53'.
+  created $adff cell `$procdff$552' with positive edge clock and positive level reset.
+Creating register for signal `\chi_transaction_controller.$mem2reg_wr$\txn_wdata$rtl/chi/chi_transaction_controller.sv:128$11_DATA' using process `\chi_transaction_controller.$proc$rtl/chi/chi_transaction_controller.sv:96$53'.
+  created $adff cell `$procdff$557' with positive edge clock and positive level reset.
+Creating register for signal `\chi_transaction_controller.$mem2reg_rd$\txn_write$rtl/chi/chi_transaction_controller.sv:142$12_ADDR' using process `\chi_transaction_controller.$proc$rtl/chi/chi_transaction_controller.sv:96$53'.
+  created $adff cell `$procdff$562' with positive edge clock and positive level reset.
+Creating register for signal `\chi_transaction_controller.$mem2reg_rd$\txn_write$rtl/chi/chi_transaction_controller.sv:142$12_DATA' using process `\chi_transaction_controller.$proc$rtl/chi/chi_transaction_controller.sv:96$53'.
+  created $adff cell `$procdff$567' with positive edge clock and positive level reset.
+Creating register for signal `\chi_transaction_controller.$lookahead\txn_valid$52' using process `\chi_transaction_controller.$proc$rtl/chi/chi_transaction_controller.sv:96$53'.
+  created $adff cell `$procdff$572' with positive edge clock and positive level reset.
+
+3.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+3.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 10 empty switches in `\chi_transaction_controller.$proc$rtl/chi/chi_transaction_controller.sv:96$53'.
+Removing empty process `chi_transaction_controller.$proc$rtl/chi/chi_transaction_controller.sv:96$53'.
+Removing empty process `chi_transaction_controller.$proc$rtl/chi/chi_transaction_controller.sv:86$45'.
+Found and cleaned up 4 empty switches in `\chi_transaction_controller.$proc$rtl/chi/chi_transaction_controller.sv:76$35'.
+Removing empty process `chi_transaction_controller.$proc$rtl/chi/chi_transaction_controller.sv:76$35'.
+Found and cleaned up 12 empty switches in `\chi_transaction_controller.$proc$rtl/chi/chi_transaction_controller.sv:58$13'.
+Removing empty process `chi_transaction_controller.$proc$rtl/chi/chi_transaction_controller.sv:58$13'.
+Cleaned up 26 empty switches.
+
+3.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module chi_transaction_controller.
+<suppressed ~87 debug messages>
+
+4. Executing OPT pass (performing simple optimizations).
+
+4.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module chi_transaction_controller.
+
+4.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\chi_transaction_controller'.
+Computing hashes of 239 cells of `\chi_transaction_controller'.
+Finding duplicate cells in `\chi_transaction_controller'.
+Computing hashes of 176 cells of `\chi_transaction_controller'.
+Finding duplicate cells in `\chi_transaction_controller'.
+Computing hashes of 175 cells of `\chi_transaction_controller'.
+Finding duplicate cells in `\chi_transaction_controller'.
+<suppressed ~192 debug messages>
+Removed a total of 64 cells.
+
+4.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \chi_transaction_controller..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+    dead port 2/2 on $mux $procmux$370.
+    dead port 2/2 on $mux $procmux$355.
+    dead port 2/2 on $mux $procmux$340.
+    dead port 1/2 on $mux $procmux$331.
+    dead port 2/2 on $mux $procmux$331.
+    dead port 2/2 on $mux $procmux$325.
+    dead port 1/2 on $mux $procmux$172.
+    dead port 2/2 on $mux $procmux$172.
+    dead port 1/2 on $mux $procmux$166.
+    dead port 2/2 on $mux $procmux$166.
+    dead port 1/2 on $mux $procmux$163.
+    dead port 2/2 on $mux $procmux$163.
+    dead port 1/2 on $mux $procmux$160.
+    dead port 2/2 on $mux $procmux$160.
+    dead port 1/2 on $mux $procmux$157.
+    dead port 2/2 on $mux $procmux$157.
+    dead port 1/2 on $mux $procmux$154.
+    dead port 2/2 on $mux $procmux$154.
+    dead port 1/2 on $mux $procmux$151.
+    dead port 2/2 on $mux $procmux$151.
+    dead port 1/2 on $mux $procmux$148.
+    dead port 2/2 on $mux $procmux$148.
+    dead port 1/2 on $mux $procmux$145.
+    dead port 2/2 on $mux $procmux$145.
+    dead port 1/2 on $mux $procmux$142.
+    dead port 2/2 on $mux $procmux$142.
+    dead port 1/2 on $mux $procmux$136.
+    dead port 2/2 on $mux $procmux$136.
+    dead port 1/2 on $mux $procmux$133.
+    dead port 2/2 on $mux $procmux$133.
+    dead port 2/2 on $mux $procmux$130.
+Removed 31 multiplexer ports.
+<suppressed ~182 debug messages>
+
+4.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \chi_transaction_controller.
+Performed a total of 0 changes.
+
+4.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\chi_transaction_controller'.
+Computing hashes of 157 cells of `\chi_transaction_controller'.
+Finding duplicate cells in `\chi_transaction_controller'.
+Removed a total of 0 cells.
+
+4.6. Executing OPT_DFF pass (perform DFF optimizations).
+Adding EN signal on $procdff$507 ($adff) from module chi_transaction_controller (D = \req_wdata, Q = \txn_wdata[1]).
+Adding EN signal on $procdff$442 ($adff) from module chi_transaction_controller (D = \req_txn_id, Q = \txn_ids[0]).
+Adding EN signal on $procdff$402 ($adff) from module chi_transaction_controller (D = $3$mem2reg_rd$\txn_write$rtl/chi/chi_transaction_controller.sv:142$12_DATA[0:0]$113, Q = \completion_write).
+Adding EN signal on $procdff$487 ($adff) from module chi_transaction_controller (D = \req_addr, Q = \txn_addr[1]).
+Adding EN signal on $procdff$397 ($adff) from module chi_transaction_controller (D = \rsp_txn_id, Q = \completion_txn_id).
+Adding EN signal on $procdff$517 ($adff) from module chi_transaction_controller (D = \req_wdata, Q = \txn_wdata[3]).
+Adding EN signal on $procdff$407 ($adff) from module chi_transaction_controller (D = \rsp_rdata, Q = \completion_rdata).
+Adding EN signal on $procdff$467 ($adff) from module chi_transaction_controller (D = \req_write, Q = \txn_write[1]).
+Adding EN signal on $procdff$482 ($adff) from module chi_transaction_controller (D = \req_addr, Q = \txn_addr[0]).
+Handling D = Q on $procdff$382 ($adff) from module chi_transaction_controller (removing D path).
+Adding EN signal on $procdff$462 ($adff) from module chi_transaction_controller (D = \req_write, Q = \txn_write[0]).
+Adding EN signal on $procdff$472 ($adff) from module chi_transaction_controller (D = \req_write, Q = \txn_write[2]).
+Adding EN signal on $procdff$447 ($adff) from module chi_transaction_controller (D = \req_txn_id, Q = \txn_ids[1]).
+Adding EN signal on $procdff$412 ($adff) from module chi_transaction_controller (D = \rsp_error, Q = \completion_error).
+Adding EN signal on $procdff$497 ($adff) from module chi_transaction_controller (D = \req_addr, Q = \txn_addr[3]).
+Adding EN signal on $procdff$502 ($adff) from module chi_transaction_controller (D = \req_wdata, Q = \txn_wdata[0]).
+Adding EN signal on $procdff$417 ($adff) from module chi_transaction_controller (D = $procmux$121_Y, Q = \outstanding_count).
+Adding EN signal on $procdff$452 ($adff) from module chi_transaction_controller (D = \req_txn_id, Q = \txn_ids[2]).
+Adding EN signal on $procdff$477 ($adff) from module chi_transaction_controller (D = \req_write, Q = \txn_write[3]).
+Adding EN signal on $procdff$492 ($adff) from module chi_transaction_controller (D = \req_addr, Q = \txn_addr[2]).
+Adding EN signal on $procdff$457 ($adff) from module chi_transaction_controller (D = \req_txn_id, Q = \txn_ids[3]).
+Adding EN signal on $procdff$512 ($adff) from module chi_transaction_controller (D = \req_wdata, Q = \txn_wdata[2]).
+Setting constant 0-bit at position 0 on $procdff$382 ($dlatch) from module chi_transaction_controller.
+Setting constant 0-bit at position 1 on $procdff$382 ($dlatch) from module chi_transaction_controller.
+Setting constant 1-bit at position 2 on $procdff$382 ($dlatch) from module chi_transaction_controller.
+Setting constant 0-bit at position 3 on $procdff$382 ($dlatch) from module chi_transaction_controller.
+Setting constant 0-bit at position 4 on $procdff$382 ($dlatch) from module chi_transaction_controller.
+Setting constant 0-bit at position 5 on $procdff$382 ($dlatch) from module chi_transaction_controller.
+Setting constant 0-bit at position 6 on $procdff$382 ($dlatch) from module chi_transaction_controller.
+Setting constant 0-bit at position 7 on $procdff$382 ($dlatch) from module chi_transaction_controller.
+Setting constant 0-bit at position 8 on $procdff$382 ($dlatch) from module chi_transaction_controller.
+Setting constant 0-bit at position 9 on $procdff$382 ($dlatch) from module chi_transaction_controller.
+Setting constant 0-bit at position 10 on $procdff$382 ($dlatch) from module chi_transaction_controller.
+Setting constant 0-bit at position 11 on $procdff$382 ($dlatch) from module chi_transaction_controller.
+Setting constant 0-bit at position 12 on $procdff$382 ($dlatch) from module chi_transaction_controller.
+Setting constant 0-bit at position 13 on $procdff$382 ($dlatch) from module chi_transaction_controller.
+Setting constant 0-bit at position 14 on $procdff$382 ($dlatch) from module chi_transaction_controller.
+Setting constant 0-bit at position 15 on $procdff$382 ($dlatch) from module chi_transaction_controller.
+Setting constant 0-bit at position 16 on $procdff$382 ($dlatch) from module chi_transaction_controller.
+Setting constant 0-bit at position 17 on $procdff$382 ($dlatch) from module chi_transaction_controller.
+Setting constant 0-bit at position 18 on $procdff$382 ($dlatch) from module chi_transaction_controller.
+Setting constant 0-bit at position 19 on $procdff$382 ($dlatch) from module chi_transaction_controller.
+Setting constant 0-bit at position 20 on $procdff$382 ($dlatch) from module chi_transaction_controller.
+Setting constant 0-bit at position 21 on $procdff$382 ($dlatch) from module chi_transaction_controller.
+Setting constant 0-bit at position 22 on $procdff$382 ($dlatch) from module chi_transaction_controller.
+Setting constant 0-bit at position 23 on $procdff$382 ($dlatch) from module chi_transaction_controller.
+Setting constant 0-bit at position 24 on $procdff$382 ($dlatch) from module chi_transaction_controller.
+Setting constant 0-bit at position 25 on $procdff$382 ($dlatch) from module chi_transaction_controller.
+Setting constant 0-bit at position 26 on $procdff$382 ($dlatch) from module chi_transaction_controller.
+Setting constant 0-bit at position 27 on $procdff$382 ($dlatch) from module chi_transaction_controller.
+Setting constant 0-bit at position 28 on $procdff$382 ($dlatch) from module chi_transaction_controller.
+Setting constant 0-bit at position 29 on $procdff$382 ($dlatch) from module chi_transaction_controller.
+Setting constant 0-bit at position 30 on $procdff$382 ($dlatch) from module chi_transaction_controller.
+Setting constant 0-bit at position 31 on $procdff$382 ($dlatch) from module chi_transaction_controller.
+Setting constant 1-bit at position 0 on $procdff$537 ($adff) from module chi_transaction_controller.
+Setting constant 1-bit at position 0 on $procdff$527 ($adff) from module chi_transaction_controller.
+Setting constant 1-bit at position 1 on $procdff$527 ($adff) from module chi_transaction_controller.
+Setting constant 1-bit at position 2 on $procdff$527 ($adff) from module chi_transaction_controller.
+Setting constant 1-bit at position 3 on $procdff$527 ($adff) from module chi_transaction_controller.
+Setting constant 1-bit at position 0 on $procdff$542 ($adff) from module chi_transaction_controller.
+Setting constant 1-bit at position 1 on $procdff$542 ($adff) from module chi_transaction_controller.
+Setting constant 1-bit at position 0 on $procdff$547 ($adff) from module chi_transaction_controller.
+Setting constant 1-bit at position 1 on $procdff$547 ($adff) from module chi_transaction_controller.
+Setting constant 1-bit at position 2 on $procdff$547 ($adff) from module chi_transaction_controller.
+Setting constant 1-bit at position 3 on $procdff$547 ($adff) from module chi_transaction_controller.
+Setting constant 1-bit at position 4 on $procdff$547 ($adff) from module chi_transaction_controller.
+Setting constant 1-bit at position 5 on $procdff$547 ($adff) from module chi_transaction_controller.
+Setting constant 1-bit at position 6 on $procdff$547 ($adff) from module chi_transaction_controller.
+Setting constant 1-bit at position 7 on $procdff$547 ($adff) from module chi_transaction_controller.
+Setting constant 1-bit at position 8 on $procdff$547 ($adff) from module chi_transaction_controller.
+Setting constant 1-bit at position 9 on $procdff$547 ($adff) from module chi_transaction_controller.
+Setting constant 1-bit at position 10 on $procdff$547 ($adff) from module chi_transaction_controller.
+Setting constant 1-bit at position 11 on $procdff$547 ($adff) from module chi_transaction_controller.
+Setting constant 1-bit at position 12 on $procdff$547 ($adff) from module chi_transaction_controller.
+Setting constant 1-bit at position 13 on $procdff$547 ($adff) from module chi_transaction_controller.
+Setting constant 1-bit at position 14 on $procdff$547 ($adff) from module chi_transaction_controller.
+Setting constant 1-bit at position 15 on $procdff$547 ($adff) from module chi_transaction_controller.
+Setting constant 1-bit at position 16 on $procdff$547 ($adff) from module chi_transaction_controller.
+Setting constant 1-bit at position 17 on $procdff$547 ($adff) from module chi_transaction_controller.
+Setting constant 1-bit at position 18 on $procdff$547 ($adff) from module chi_transaction_controller.
+Setting constant 1-bit at position 19 on $procdff$547 ($adff) from module chi_transaction_controller.
+Setting constant 1-bit at position 20 on $procdff$547 ($adff) from module chi_transaction_controller.
+Setting constant 1-bit at position 21 on $procdff$547 ($adff) from module chi_transaction_controller.
+Setting constant 1-bit at position 22 on $procdff$547 ($adff) from module chi_transaction_controller.
+Setting constant 1-bit at position 23 on $procdff$547 ($adff) from module chi_transaction_controller.
+Setting constant 1-bit at position 24 on $procdff$547 ($adff) from module chi_transaction_controller.
+Setting constant 1-bit at position 25 on $procdff$547 ($adff) from module chi_transaction_controller.
+Setting constant 1-bit at position 26 on $procdff$547 ($adff) from module chi_transaction_controller.
+Setting constant 1-bit at position 27 on $procdff$547 ($adff) from module chi_transaction_controller.
+Setting constant 1-bit at position 28 on $procdff$547 ($adff) from module chi_transaction_controller.
+Setting constant 1-bit at position 29 on $procdff$547 ($adff) from module chi_transaction_controller.
+Setting constant 1-bit at position 30 on $procdff$547 ($adff) from module chi_transaction_controller.
+Setting constant 1-bit at position 31 on $procdff$547 ($adff) from module chi_transaction_controller.
+
+4.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \chi_transaction_controller..
+Removed 61 unused cells and 358 unused wires.
+<suppressed ~71 debug messages>
+
+4.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module chi_transaction_controller.
+<suppressed ~1 debug messages>
+
+4.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+4.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \chi_transaction_controller..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~91 debug messages>
+
+4.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \chi_transaction_controller.
+Performed a total of 0 changes.
+
+4.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\chi_transaction_controller'.
+Computing hashes of 108 cells of `\chi_transaction_controller'.
+Finding duplicate cells in `\chi_transaction_controller'.
+Computing hashes of 104 cells of `\chi_transaction_controller'.
+Finding duplicate cells in `\chi_transaction_controller'.
+<suppressed ~12 debug messages>
+Removed a total of 4 cells.
+
+4.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \chi_transaction_controller..
+Removed 0 unused cells and 4 unused wires.
+<suppressed ~1 debug messages>
+
+4.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module chi_transaction_controller.
+
+4.16. Rerunning OPT passes. (Maybe there is more to do..)
+
+4.17. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \chi_transaction_controller..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~91 debug messages>
+
+4.18. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \chi_transaction_controller.
+Performed a total of 0 changes.
+
+4.19. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\chi_transaction_controller'.
+Computing hashes of 104 cells of `\chi_transaction_controller'.
+Finding duplicate cells in `\chi_transaction_controller'.
+Removed a total of 0 cells.
+
+4.20. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.21. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \chi_transaction_controller..
+
+4.22. Executing OPT_EXPR pass (perform const folding).
+Optimizing module chi_transaction_controller.
+
+4.23. Finished fast OPT passes. (There is nothing left to do.)
+
+5. Executing CHECK pass (checking for obvious problems).
+Checking module chi_transaction_controller...
+Found and reported 0 problems.
+
+6. Printing statistics.
+
+=== chi_transaction_controller ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      116 wires
+      648 wire bits
+       34 public wires
+      277 public wire bits
+       21 ports
+      156 port bits
+      104 cells
+        1   $add
+        4   $adff
+       13   $adffe
+        2   $and
+       19   $eq
+       14   $logic_and
+        8   $logic_not
+       24   $mux
+        2   $ne
+        2   $neg
+        2   $not
+        2   $or
+        2   $pmux
+        4   $reduce_and
+        1   $reduce_bool
+        3   $shift
+        1   $sub
+
+7. Executing Verilog backend.
+
+7.1. Executing BMUXMAP pass.
+
+7.2. Executing DEMUXMAP pass.
+Dumping module `\chi_transaction_controller'.
+
+Warnings: 4 unique messages, 4 total
+End of script. Logfile hash: 7d4546bfb2, time: 0.05s, user: 0.02s, system: 0.02s, MEM: 25.38 MB peak
+Yosys 0.68+ (git sha1 a5af9d690, Release, GNU /usr/bin/c++ 11.4.0) [github.com/The-OpenROAD-Project/yosys at HEAD]
+Time spent: 32% 2x read_verilog (0 sec), 14% 5x opt_expr (0 sec), ...

@@ -1,0 +1,16 @@
+====================================
+ACE COHERENCY CONTROLLER TEST
+====================================
+TEST 1: LOCAL READ MISS
+TEST 1: PASS - EXCLUSIVE STATE
+TEST 2: LOCAL WRITE
+TEST 2: PASS - MODIFIED STATE
+TEST 3: SNOOP READ SHARED
+TEST 3: PASS - MODIFIED TO SHARED
+TEST 4: SNOOP INVALIDATE
+TEST 4: PASS - INVALID STATE
+TEST 5: CLEAN INVALIDATE
+TEST 5: PASS
+------------------------------------
+ACE COHERENCY TESTS: PASS
+------------------------------------

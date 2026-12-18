@@ -1,0 +1,420 @@
+$date
+	Sat Dec 19 01:28:59 2026
+$end
+$version
+	Icarus Verilog
+$end
+$timescale
+	1ps
+$end
+$scope module axi4_backpressure_tb $end
+$var wire 1 ! wready_enable $end
+$var wire 128 " rburst_data [127:0] $end
+$var wire 1 # error $end
+$var wire 1 $ done $end
+$var wire 1 % WVALID $end
+$var wire 4 & WSTRB [3:0] $end
+$var wire 1 ' WREADY $end
+$var wire 1 ( WLAST $end
+$var wire 32 ) WDATA [31:0] $end
+$var wire 1 * RVALID $end
+$var wire 2 + RRESP [1:0] $end
+$var wire 1 , RREADY $end
+$var wire 1 - RLAST $end
+$var wire 32 . RDATA [31:0] $end
+$var wire 1 / BVALID $end
+$var wire 2 0 BRESP [1:0] $end
+$var wire 1 1 BREADY $end
+$var wire 1 2 AWVALID $end
+$var wire 3 3 AWSIZE [2:0] $end
+$var wire 1 4 AWREADY $end
+$var wire 8 5 AWLEN [7:0] $end
+$var wire 2 6 AWBURST [1:0] $end
+$var wire 32 7 AWADDR [31:0] $end
+$var wire 1 8 ARVALID $end
+$var wire 3 9 ARSIZE [2:0] $end
+$var wire 1 : ARREADY $end
+$var wire 8 ; ARLEN [7:0] $end
+$var wire 2 < ARBURST [1:0] $end
+$var wire 32 = ARADDR [31:0] $end
+$var reg 1 > ACLK $end
+$var reg 1 ? ARESETn $end
+$var reg 32 @ addr [31:0] $end
+$var reg 2 A burst_len [1:0] $end
+$var reg 1 B start $end
+$var reg 128 C wburst_data [127:0] $end
+$var reg 16 D wburst_strb [15:0] $end
+$var reg 1 E wready_enable_driver $end
+$var reg 1 F write $end
+$var integer 32 G passed [31:0] $end
+$var integer 32 H stall_cycles [31:0] $end
+$var integer 32 I timeout_count [31:0] $end
+$scope module master $end
+$var wire 1 > ACLK $end
+$var wire 1 ? ARESETn $end
+$var wire 32 J addr [31:0] $end
+$var wire 2 K burst_len [1:0] $end
+$var wire 1 L rready_enable $end
+$var wire 1 B start $end
+$var wire 128 M wburst_data [127:0] $end
+$var wire 16 N wburst_strb [15:0] $end
+$var wire 1 F write $end
+$var wire 1 ' WREADY $end
+$var wire 1 * RVALID $end
+$var wire 2 O RRESP [1:0] $end
+$var wire 1 - RLAST $end
+$var wire 32 P RDATA [31:0] $end
+$var wire 1 / BVALID $end
+$var wire 2 Q BRESP [1:0] $end
+$var wire 1 4 AWREADY $end
+$var wire 1 : ARREADY $end
+$var reg 32 R ARADDR [31:0] $end
+$var reg 2 S ARBURST [1:0] $end
+$var reg 8 T ARLEN [7:0] $end
+$var reg 3 U ARSIZE [2:0] $end
+$var reg 1 8 ARVALID $end
+$var reg 32 V AWADDR [31:0] $end
+$var reg 2 W AWBURST [1:0] $end
+$var reg 8 X AWLEN [7:0] $end
+$var reg 3 Y AWSIZE [2:0] $end
+$var reg 1 2 AWVALID $end
+$var reg 1 1 BREADY $end
+$var reg 1 , RREADY $end
+$var reg 32 Z WDATA [31:0] $end
+$var reg 1 ( WLAST $end
+$var reg 4 [ WSTRB [3:0] $end
+$var reg 1 % WVALID $end
+$var reg 32 \ addr_reg [31:0] $end
+$var reg 2 ] beat_count [1:0] $end
+$var reg 1 $ done $end
+$var reg 1 # error $end
+$var reg 2 ^ len_reg [1:0] $end
+$var reg 128 _ rburst_data [127:0] $end
+$var reg 3 ` state [2:0] $end
+$var reg 128 a write_data_reg [127:0] $end
+$var reg 16 b write_strb_reg [15:0] $end
+$upscope $end
+$scope module slave $end
+$var wire 1 > ACLK $end
+$var wire 32 c ARADDR [31:0] $end
+$var wire 2 d ARBURST [1:0] $end
+$var wire 1 ? ARESETn $end
+$var wire 8 e ARLEN [7:0] $end
+$var wire 3 f ARSIZE [2:0] $end
+$var wire 1 8 ARVALID $end
+$var wire 32 g AWADDR [31:0] $end
+$var wire 2 h AWBURST [1:0] $end
+$var wire 8 i AWLEN [7:0] $end
+$var wire 3 j AWSIZE [2:0] $end
+$var wire 1 2 AWVALID $end
+$var wire 1 1 BREADY $end
+$var wire 1 , RREADY $end
+$var wire 32 k WDATA [31:0] $end
+$var wire 1 ( WLAST $end
+$var wire 4 l WSTRB [3:0] $end
+$var wire 1 % WVALID $end
+$var wire 1 ! wready_enable $end
+$var reg 1 : ARREADY $end
+$var reg 1 4 AWREADY $end
+$var reg 2 m BRESP [1:0] $end
+$var reg 1 / BVALID $end
+$var reg 32 n RDATA [31:0] $end
+$var reg 1 - RLAST $end
+$var reg 2 o RRESP [1:0] $end
+$var reg 1 * RVALID $end
+$var reg 1 ' WREADY $end
+$var reg 32 p read_addr [31:0] $end
+$var reg 8 q read_count [7:0] $end
+$var reg 1 r read_error $end
+$var reg 8 s read_len [7:0] $end
+$var reg 2 t state [1:0] $end
+$var reg 32 u write_addr [31:0] $end
+$var reg 8 v write_count [7:0] $end
+$var reg 1 w write_error $end
+$var reg 8 x write_len [7:0] $end
+$var integer 32 y i [31:0] $end
+$upscope $end
+$upscope $end
+$enddefinitions $end
+#0
+$dumpvars
+bx y
+bx x
+xw
+bx v
+bx u
+bx t
+bx s
+xr
+bx q
+bx p
+b0 o
+b0 n
+b0 m
+b1111 l
+b0 k
+b10 j
+b0xx i
+b1 h
+bx g
+b10 f
+b0xx e
+b1 d
+bx c
+bx b
+bx a
+bx `
+bx _
+bx ^
+bx ]
+bx \
+b1111 [
+b0 Z
+b10 Y
+b0xx X
+b1 W
+bx V
+b10 U
+b0xx T
+b1 S
+bx R
+b0 Q
+b0 P
+b0 O
+b1111111111111111 N
+b1000100010001000100010001000100001100110011001100110011001100110010001000100010001000100010001000010001000100010001000100010001 M
+1L
+b11 K
+b110000 J
+bx I
+b0 H
+b0 G
+1F
+0E
+b1111111111111111 D
+b1000100010001000100010001000100001100110011001100110011001100110010001000100010001000100010001000010001000100010001000100010001 C
+0B
+b11 A
+b110000 @
+0?
+0>
+bx =
+b1 <
+b0xx ;
+0:
+b10 9
+08
+bx 7
+b1 6
+b0xx 5
+04
+b10 3
+02
+01
+b0 0
+0/
+b0 .
+0-
+0,
+b0 +
+0*
+b0 )
+0(
+0'
+b1111 &
+0%
+x$
+x#
+bx "
+0!
+$end
+#5000
+b0 ;
+b0 T
+b0 e
+b0 =
+b0 R
+b0 c
+b0 5
+b0 X
+b0 i
+b0 7
+b0 V
+b0 g
+1:
+14
+0#
+0$
+b0 "
+b0 _
+b0 ]
+b0 ^
+b1111111111111111 b
+b0 a
+b0 \
+b0 `
+0r
+0w
+b0 q
+b0 v
+b0 s
+b0 x
+b0 p
+b0 u
+b0 t
+b1000000 y
+1>
+#10000
+0>
+#15000
+b1000000 y
+1>
+#20000
+0>
+#25000
+b1000000 y
+1>
+#30000
+1?
+0>
+#35000
+1>
+#40000
+1B
+0>
+#45000
+12
+b11 ;
+b11 T
+b11 e
+b110000 =
+b110000 R
+b110000 c
+b11 5
+b11 X
+b11 i
+b110000 7
+b110000 V
+b110000 g
+b1 `
+b1000100010001000100010001000100001100110011001100110011001100110010001000100010001000100010001000010001000100010001000100010001 a
+b11 ^
+b110000 \
+1>
+#50000
+0B
+0>
+#55000
+0:
+04
+b10001000100010001000100010001 )
+b10001000100010001000100010001 Z
+b10001000100010001000100010001 k
+1%
+02
+b1 t
+b11 x
+b110000 u
+b10 `
+1>
+#60000
+0>
+#65000
+1>
+#66000
+b1 H
+#70000
+0>
+#75000
+1>
+#76000
+b10 H
+#80000
+0>
+#85000
+1>
+#86000
+b11 H
+#90000
+1'
+b0 I
+1!
+1E
+0>
+#95000
+1'
+1%
+b100010001000100010001000100010 )
+b100010001000100010001000100010 Z
+b100010001000100010001000100010 k
+b110100 u
+b1 v
+b1 ]
+1>
+#100000
+b1 I
+0>
+#105000
+1%
+b110011001100110011001100110011 )
+b110011001100110011001100110011 Z
+b110011001100110011001100110011 k
+1'
+b10 ]
+b111000 u
+b10 v
+1>
+#110000
+b10 I
+0>
+#115000
+1'
+1(
+1%
+b1000100010001000100010001000100 )
+b1000100010001000100010001000100 Z
+b1000100010001000100010001000100 k
+b111100 u
+b11 v
+b11 ]
+1>
+#120000
+b11 I
+0>
+#125000
+11
+0%
+0(
+b0 )
+b0 Z
+b0 k
+1/
+0'
+b11 `
+b10 t
+1>
+#130000
+b100 I
+0>
+#135000
+1:
+14
+0/
+01
+b0 t
+b0 `
+1$
+1>
+#140000
+b1 G
+b101 I
+0>
+#145000
+0$
+1>
+#150000
+0>
+#155000
+1>
+#160000
+0>

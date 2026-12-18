@@ -1,0 +1,20 @@
+
+========================================
+UNIFIED AMBA PERIPHERAL SUBSYSTEM TEST
+========================================
+
+TEST 1: AXI4 TO APB4 WRITE
+AXI WRITE RESPONSE: PASS
+TEST 2: AXI4 TO APB4 READ
+TEST 2: PASS - DATA = a5a55a5a
+
+TEST 3: AHB-LITE TO APB4 WRITE
+AHB WRITE RESPONSE: PASS
+TEST 4: AHB-LITE TO APB4 READ
+TEST 4: PASS - DATA = 1234abcd
+
+========================================
+PERIPHERAL SUBSYSTEM TEST: PASS
+AXI4-TO-APB4: PASS
+AHB-LITE-TO-APB4: PASS
+========================================
